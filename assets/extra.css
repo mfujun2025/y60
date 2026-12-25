@@ -118,3 +118,20 @@
   .news-list{grid-template-columns:1fr}
   .related{padding:18px 18px}
 }
+
+/* 最近更新（每日长尾词轮转） */
+.update-log{margin:0 0 34px;padding:20px 24px;background:#f6f9ff;border:1px solid #dce7fb;border-radius:16px}
+.update-log h2{font-size:19px;margin:0 0 16px;padding:0;border:0;color:#0f1c2e;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.update-log h2 small{font-size:12.5px;font-weight:400;color:#6f819b}
+.update-day{display:flex;gap:16px;align-items:flex-start;padding:10px 0;border-top:1px dashed #dbe4f4}
+.update-day:first-of-type{border-top:0;padding-top:0}
+.update-date{flex:0 0 116px;font-size:14px;font-weight:700;color:#0b63f6;line-height:1.9}
+.update-today{display:inline-block;margin-left:6px;font-size:11px;color:#fff;background:#0b63f6;border-radius:5px;padding:1px 6px;vertical-align:middle}
+.update-day ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-wrap:wrap;gap:6px 10px}
+.update-day li{margin:0}
+.update-day li a{display:inline-block;font-size:14px;color:#1f3a5f;background:#fff;border:1px solid #e2eaf8;border-radius:8px;padding:4px 11px;text-decoration:none}
+.update-day li a:hover{color:#0b63f6;border-color:#0b63f6;text-decoration:none}
+@media (max-width:760px){
+  .update-day{flex-direction:column;gap:6px}
+  .update-date{flex:none}
+}

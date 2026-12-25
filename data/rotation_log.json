@@ -17,24 +17,5 @@
         "slug": "taocan-jiagebiao"
       }
     ]
-  },
-  {
-    "date": "2026-12-25",
-    "round": 1,
-    "cursor": 0,
-    "items": [
-      {
-        "kw": "XX宽带办理",
-        "slug": "kuandai-banli"
-      },
-      {
-        "kw": "XX宽带多少钱",
-        "slug": "kuandai-duoshao-qian"
-      },
-      {
-        "kw": "宽带套餐价格表",
-        "slug": "taocan-jiagebiao"
-      }
-    ]
   }
 ]

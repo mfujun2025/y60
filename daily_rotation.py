@@ -198,6 +198,8 @@ def main():
     log = []
     if os.path.exists(LOG):
         log = json.load(open(LOG, encoding="utf-8"))
+    log = [r for r in log
+           if not (r.get("date") == TODAY and r.get("round") == q["round"] and r.get("cursor") == cursor)]
     log.append({
         "date": TODAY, "round": q["round"], "cursor": cursor,
         "items": [{"kw": it["kw"], "slug": it["slug"]} for it in picked],

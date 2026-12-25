@@ -473,6 +473,42 @@ PROV_HINT = {
 }
 
 
+def recent_updates_block(arts):
+    """从每日轮询日志生成「最近更新」置顶区块，按日期列出当天发布的 3 个长尾词。"""
+    log_path = os.path.join(ROOT, "data", "rotation_log.json")
+    if not os.path.exists(log_path):
+        return ""
+    try:
+        log = json.load(open(log_path, encoding="utf-8"))
+    except Exception:
+        return ""
+    by_date = {}
+    for rec in log:
+        if isinstance(rec, dict) and rec.get("date") and rec.get("items"):
+            by_date[rec["date"]] = rec
+    days = [by_date[d] for d in sorted(by_date, reverse=True)[:7]]
+    if not days:
+        return ""
+    titles = {m["slug"]: m["title"] for m, _ in arts}
+    out = ['<div class="update-log"><h2>最近更新 <small>每日 3 篇长尾词 · 按日期可核对</small></h2>']
+    for i, rec in enumerate(days):
+        lis = []
+        for it in rec["items"]:
+            slug, kw = it.get("slug", ""), it.get("kw", "")
+            if not slug or not os.path.exists(os.path.join(ROOT, "news", slug + ".html")):
+                continue
+            label = html.escape(kw or titles.get(slug, slug))
+            tip = html.escape(titles.get(slug, ""))
+            lis.append('<li><a href="/news/%s.html" title="%s">%s</a></li>' % (slug, tip, label))
+        if not lis:
+            continue
+        badge = '<span class="update-today">今日</span>' if i == 0 and rec["date"] == TODAY else ''
+        out.append('<div class="update-day"><div class="update-date">%s%s</div><ul>%s</ul></div>'
+                   % (rec["date"], badge, "".join(lis)))
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def ranking_box(ranking_pages, slugs):
     by_slug = {m["slug"]: m["title"] for m, _, _ in ranking_pages}
     lis = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(by_slug[s]))
@@ -672,6 +708,7 @@ def main():
     <h1>宽带资讯：资费、套餐对比与各地办理指南</h1>
     <p class="meta">共 {len(pages)} 篇 · 更新于 {TODAY}</p>
     <p>这里按主题整理宽带相关的实用文章：先看价格怎么算，再看你所在城市实际能办什么。各地办理页均按套餐发货范围逐一核对，同一放号范围的城市已合并，避免看到「套城市名」的重复内容。所有数字来自本站收录的 119 款在售宽带，按月更新。</p>
+    {recent_updates_block(arts)}
     {"".join(blocks)}
     <p class="notice">※ 资费随运营商政策调整，下单前以办理页面当期说明为准。</p>
   </div>
