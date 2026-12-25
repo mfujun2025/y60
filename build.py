@@ -33,11 +33,24 @@ def card_html(p):
     region = short_region(p["region"])
     speed_txt = ("%dM" % p["speed"]) if p["speed"] else "以页面为准"
     if p["total"] and p["months"]:
-        spec = "%s 元%s · %s" % (num(p["total"]), p["termText"], html.escape(p["subtitle"]))
-        save = "折合月租"
+        # 一次性付费：主数字=实付总价，小字=折算月租
+        big, unit = num(p["total"]), "元"
+        chip = "实付总价"
+        sub_bits = [p["termText"], "折合 %s 元/月" % num(p["avg"])]
     else:
-        spec = "%s · 月付" % html.escape(p["subtitle"])
-        save = ("原价 %s 元" % num(p["originalMonthly"])) if p["originalMonthly"] and p["originalMonthly"] > (p["monthly"] or 0) else "月付"
+        # 按月付费：主数字=月租
+        big, unit = num(p["monthly"]), "元/月"
+        chip = "月付"
+        sub_bits = []
+        if p["originalMonthly"] and p["originalMonthly"] > (p["monthly"] or 0):
+            sub_bits.append("原价 %s 元/月" % num(p["originalMonthly"]))
+        if p["condition"] and "首充" in p["condition"]:
+            sub_bits.append("需首充 200 元")
+        sub_bits.append("按月扣费")
+        if len(sub_bits) == 1 and p["condition"]:
+            cond = p["condition"]
+            sub_bits.insert(0, html.escape(cond[:14]) + ("…" if len(cond) > 14 else ""))
+    price_sub = " · ".join(sub_bits)
     tags = "".join("<span>%s</span>" % html.escape(t) for t in p["tags"][:2])
     fee = "%s 元" % num(p["debugFee"])
     hot = ''
@@ -45,7 +58,7 @@ def card_html(p):
     meta_right = html.escape(p["condition"]) if p["condition"] else "详情见办理页"
     if len(meta_right) > 16:
         meta_right = meta_right[:16] + "…"
-    return f"""        <article class="card" data-isp="{html.escape(p['isp'])}" data-region="{html.escape(p['region'])}" data-speed="{p['speed']}" data-type="{p['type']}" data-avg="{p['avg']}" data-name="{html.escape(p['title'])}">
+    return f"""        <article class="card" data-isp="{html.escape(p['isp'])}" data-region="{html.escape(p['region'])}" data-speed="{p['speed']}" data-type="{p['type']}" data-avg="{p['avg']}" data-total="{p['total'] or p['monthly'] or 0}" data-name="{html.escape(p['title'])}">
           <div class="card-media">
             <img src="{p['img']}" alt="{html.escape(p['title'])} 套餐海报" loading="lazy">
             <span class="badge-isp">{html.escape(isp)}</span>
@@ -53,10 +66,10 @@ def card_html(p):
           </div>
           <div class="card-body">
             <h3>{html.escape(p['title'])}</h3>
-            <p class="spec">{spec}</p>
             <div class="price-row">
-              <span class="num">{num(p['avg'])}</span><span class="unit">元/月</span><span class="save">{save}</span>{hotprice}
+              <span class="num">{big}</span><span class="unit">{unit}</span><span class="save">{chip}</span>{hotprice}
             </div>
+            <p class="price-sub">{price_sub}</p>
             <div class="specs">
               <div><b>{speed_txt}</b><span>速率</span></div>
               <div><b>{p['termText'].replace(' ', '')}</b><span>合约</span></div>

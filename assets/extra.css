@@ -95,3 +95,9 @@
 .price-row{display:flex;align-items:baseline;gap:2px}
 .price-row .save{margin-left:6px}
 .card-media{border-bottom:1px solid #eaf0f9}
+
+/* 实付总价为主，折算月租为小字 */
+.price-sub{font-size:12.5px;color:#7b8aa0;line-height:1.55;margin:-2px 0 10px}
+.price-row .num{font-size:28px;letter-spacing:-.5px}
+.price-row .unit{font-size:13px;color:#5d6d84;margin-left:2px}
+.price-row .save{font-size:11px;color:#0b63f6;background:#eef4ff;border-radius:6px;padding:2px 7px;font-weight:700}

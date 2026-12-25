@@ -53,6 +53,8 @@
       var arr = list.slice();
       if (state.sort === 'avg') {
         arr.sort(function (a, b) { return num(a, 'data-avg') - num(b, 'data-avg'); });
+      } else if (state.sort === 'total') {
+        arr.sort(function (a, b) { return num(a, 'data-total') - num(b, 'data-total'); });
       } else if (state.sort === 'avgdesc') {
         arr.sort(function (a, b) { return num(b, 'data-avg') - num(a, 'data-avg'); });
       } else if (state.sort === 'speed') {

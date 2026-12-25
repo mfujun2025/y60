@@ -62,7 +62,7 @@
       <div class="section-head">
         <div class="eyebrow">Packages</div>
         <h2>在售宽带套餐（{{COUNT}} 款）</h2>
-        <p>「折算月租」＝合约总价 ÷ 合约月数，用来横向比较不同合约期哪个更划算。融合宽带按月扣费，折算月租就是优惠月租。</p>
+        <p>卡片上的大数字是<strong>你实际要掏的钱</strong>：包年/包多年的单宽带显示实付总价，融合宽带显示月租。小字里的「折合 X 元/月」＝总价 ÷ 合约月数，用来跨合约期比价。</p>
       </div>
 
       <div class="filters">
@@ -98,6 +98,7 @@
           <span class="label">排序</span>
           <select id="fSort" class="select">
             <option value="avg">折算月租 低→高</option>
+            <option value="total">实付总价 低→高</option>
             <option value="avgdesc">折算月租 高→低</option>
             <option value="speed">速率 高→低</option>
           </select>
@@ -239,8 +240,8 @@
       </div>
       <div class="faq">
         <details open>
-          <summary>「折算月租」是怎么算的？</summary>
-          <p>合约总价 ÷ 合约月数。例如重庆广电 100M，360 元包 3 年，折算 10 元/月；200M 的 360 元包 2 年折算 15 元/月。融合宽带按月扣费，折算月租就是优惠后的月租。</p>
+          <summary>卡片上的大数字和小字「折合 X 元/月」分别是什么？</summary>
+          <p>大数字是实付：包年/包多年的单宽带显示一次性付清的总价（如 120 元包年），融合宽带显示按月扣的月租（如 55.3 元/月）。小字的「折合 X 元/月」＝总价 ÷ 合约月数，例如 120 元包 1 年折合 10 元/月、360 元包 3 年也是 10 元/月——只是压的钱不一样。店铺接口里这类套餐的月租字段本来就是 0，因为它不按月扣。</p>
         </details>
         <details>
           <summary>为什么有的套餐「优惠月租」显示 0 元？</summary>

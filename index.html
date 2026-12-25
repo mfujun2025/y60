@@ -62,7 +62,7 @@
       <div class="section-head">
         <div class="eyebrow">Packages</div>
         <h2>在售宽带套餐（119 款）</h2>
-        <p>「折算月租」＝合约总价 ÷ 合约月数，用来横向比较不同合约期哪个更划算。融合宽带按月扣费，折算月租就是优惠月租。</p>
+        <p>卡片上的大数字是<strong>你实际要掏的钱</strong>：包年/包多年的单宽带显示实付总价，融合宽带显示月租。小字里的「折合 X 元/月」＝总价 ÷ 合约月数，用来跨合约期比价。</p>
       </div>
 
       <div class="filters">
@@ -114,6 +114,7 @@
           <span class="label">排序</span>
           <select id="fSort" class="select">
             <option value="avg">折算月租 低→高</option>
+            <option value="total">实付总价 低→高</option>
             <option value="avgdesc">折算月租 高→低</option>
             <option value="speed">速率 高→低</option>
           </select>
@@ -126,7 +127,7 @@
       <p class="result-line" id="resultLine">当前筛选结果：<b>119</b> 款宽带在售</p>
 
       <div class="grid" id="pkgGrid">
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-name="重庆广电单宽带360元包3年100M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-total="360.0" data-name="重庆广电单宽带360元包3年100M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/100f4bfc3d8faf9fbe7c02b646088bb3.png" alt="重庆广电单宽带360元包3年100M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -134,10 +135,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带360元包3年100M</h3>
-            <p class="spec">360 元包 3 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">10</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 10 元/月</p>
             <div class="specs">
               <div><b>100M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -153,7 +154,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-name="重庆广电单宽带240元包2年100M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-total="240.0" data-name="重庆广电单宽带240元包2年100M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/f4a646dada8b2b7675493c395e56ede7.png" alt="重庆广电单宽带240元包2年100M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -161,10 +162,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带240元包2年100M</h3>
-            <p class="spec">240 元包 2 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">10</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">240</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 10 元/月</p>
             <div class="specs">
               <div><b>100M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -180,7 +181,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-name="重庆广电单宽带120元包年100M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="100" data-type="单宽带" data-avg="10.0" data-total="120.0" data-name="重庆广电单宽带120元包年100M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261103/b7572615ed60c31414aa2ee6fc544dd3.png" alt="重庆广电单宽带120元包年100M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -188,10 +189,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带120元包年100M</h3>
-            <p class="spec">120 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">10</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">120</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 10 元/月</p>
             <div class="specs">
               <div><b>100M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -207,7 +208,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-name="重庆广电单宽带360元包2年200M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-total="360.0" data-name="重庆广电单宽带360元包2年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/312ff8aca3690bf527c6f4063881e86d.png" alt="重庆广电单宽带360元包2年200M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -215,10 +216,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带360元包2年200M</h3>
-            <p class="spec">360 元包 2 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">15</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 15 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -234,7 +235,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-name="重庆广电单宽带540元包3年200M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-total="540.0" data-name="重庆广电单宽带540元包3年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/38bcb021e07b51f4dd7a7a51f774b851.png" alt="重庆广电单宽带540元包3年200M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -242,10 +243,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带540元包3年200M</h3>
-            <p class="spec">540 元包 3 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">15</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">540</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 15 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -261,7 +262,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-name="重庆广电单宽带180元包年200M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="200" data-type="单宽带" data-avg="15.0" data-total="180.0" data-name="重庆广电单宽带180元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261103/ec0861c0f656d311d51a03bde4c7a9b9.png" alt="重庆广电单宽带180元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -269,10 +270,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带180元包年200M</h3>
-            <p class="spec">180 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">15</span><span class="unit">元/月</span><span class="save">折合月租</span><span class="hot-inline">热门</span>
+              <span class="num">180</span><span class="unit">元</span><span class="save">实付总价</span><span class="hot-inline">热门</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 15 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -288,7 +289,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-name="重庆广电单宽带240元包年300M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-total="240.0" data-name="重庆广电单宽带240元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261103/a5fe107ddadf022a1d06e26844dcc8e6.png" alt="重庆广电单宽带240元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -296,10 +297,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带240元包年300M</h3>
-            <p class="spec">240 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">20</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">240</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 20 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -315,7 +316,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-name="重庆广电单宽带480元包2年300M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-total="480.0" data-name="重庆广电单宽带480元包2年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/882d9d121c3acade5e2ce07c9d233a1c.png" alt="重庆广电单宽带480元包2年300M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -323,10 +324,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带480元包2年300M</h3>
-            <p class="spec">480 元包 2 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">20</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 20 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -342,7 +343,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-name="重庆广电单宽带720元包3年300M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="20.0" data-total="720.0" data-name="重庆广电单宽带720元包3年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/48da92d3a6b6b4771e094a10e7afe07d.png" alt="重庆广电单宽带720元包3年300M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -350,10 +351,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带720元包3年300M</h3>
-            <p class="spec">720 元包 3 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">20</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 20 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -369,7 +370,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-name="重庆广电单宽带600元包2年500M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-total="600.0" data-name="重庆广电单宽带600元包2年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/4230a211b69ae6f7a1f705463f2ed13a.png" alt="重庆广电单宽带600元包2年500M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -377,10 +378,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带600元包2年500M</h3>
-            <p class="spec">600 元包 2 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">25</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 25 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -396,7 +397,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-name="重庆广电单宽带900元包3年500M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-total="900.0" data-name="重庆广电单宽带900元包3年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/93f58e71d37faa7ff7d74995511571c6.png" alt="重庆广电单宽带900元包3年500M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -404,10 +405,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带900元包3年500M</h3>
-            <p class="spec">900 元包 3 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">25</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">900</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 25 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -423,7 +424,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-name="重庆广电单宽带300元包年500M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="25.0" data-total="300.0" data-name="重庆广电单宽带300元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261103/8e75d967bdf0d1a44db9e21cbdf53b20.png" alt="重庆广电单宽带300元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -431,10 +432,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带300元包年500M</h3>
-            <p class="spec">300 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">25</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">300</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 25 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -450,7 +451,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-name="重庆广电单宽带720元包2年1000M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-total="720.0" data-name="重庆广电单宽带720元包2年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/6637225380007200b9d9ec4cbf7f8a9f.png" alt="重庆广电单宽带720元包2年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -458,10 +459,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带720元包2年1000M</h3>
-            <p class="spec">720 元包 2 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -477,7 +478,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-name="重庆广电单宽带360元包年1000M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="重庆广电单宽带360元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261103/26f1b93b704e36d54679b2f8c1756388.png" alt="重庆广电单宽带360元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -485,10 +486,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带360元包年1000M</h3>
-            <p class="spec">360 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -504,7 +505,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-name="重庆广电单宽带1080元包3年1000M">
+        <article class="card" data-isp="广电" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="30.0" data-total="1080.0" data-name="重庆广电单宽带1080元包3年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261104/dc736ca34e11fd260bb452d1e8d985c5.png" alt="重庆广电单宽带1080元包3年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">广电</span>
@@ -512,10 +513,10 @@
           </div>
           <div class="card-body">
             <h3>重庆广电单宽带1080元包3年1000M</h3>
-            <p class="spec">1080 元包 3 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1080</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -531,7 +532,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="30.0" data-name="四川联通单宽带360元包年500M">
+        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="四川联通单宽带360元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261105/53f7c0edaacc15ec68b776ec55bfd992.png" alt="四川联通单宽带360元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -539,10 +540,10 @@
           </div>
           <div class="card-body">
             <h3>四川联通单宽带360元包年500M</h3>
-            <p class="spec">360 元包 1 年 · 只发四川</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -558,7 +559,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="30.0" data-name="山东电信1080元包3年单宽带300M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="30.0" data-total="1080.0" data-name="山东电信1080元包3年单宽带300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/4be024e85c3afceba1758bebd4a214d2.png" alt="山东电信1080元包3年单宽带300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -566,10 +567,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信1080元包3年单宽带300M</h3>
-            <p class="spec">1080 元包 3 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1080</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -585,7 +586,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="30.0" data-name="湖南联通360元包年300M单宽带">
+        <article class="card" data-isp="联通" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="湖南联通360元包年300M单宽带">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260807/673cd66b645cf48b4847448c065f7f9f.png" alt="湖南联通360元包年300M单宽带 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -593,10 +594,10 @@
           </div>
           <div class="card-body">
             <h3>湖南联通360元包年300M单宽带</h3>
-            <p class="spec">360 元包 1 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -612,7 +613,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="30.0" data-name="湖南联通360元包年300M单宽带">
+        <article class="card" data-isp="联通" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="湖南联通360元包年300M单宽带">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260807/d6326139b604d6b27eeb7cdb2c924b6f.png" alt="湖南联通360元包年300M单宽带 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -620,10 +621,10 @@
           </div>
           <div class="card-body">
             <h3>湖南联通360元包年300M单宽带</h3>
-            <p class="spec">360 元包 1 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -639,7 +640,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="30.0" data-name="重庆移动单宽带360元包年300M">
+        <article class="card" data-isp="移动" data-region="重庆市" data-speed="300" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="重庆移动单宽带360元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/2c136246b4a1c5955165471a828160a0.png" alt="重庆移动单宽带360元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -647,10 +648,10 @@
           </div>
           <div class="card-body">
             <h3>重庆移动单宽带360元包年300M</h3>
-            <p class="spec">360 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -666,7 +667,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="200" data-type="单宽带" data-avg="30.0" data-name="山东电信360元包1年单宽带200M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="200" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="山东电信360元包1年单宽带200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/437b17fd66d3aa6338ee02571f14376e.png" alt="山东电信360元包1年单宽带200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -674,10 +675,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信360元包1年单宽带200M</h3>
-            <p class="spec">360 元包 1 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -693,7 +694,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="天津市" data-speed="200" data-type="单宽带" data-avg="30.0" data-name="天津电信单宽带360元包年200M">
+        <article class="card" data-isp="电信" data-region="天津市" data-speed="200" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="天津电信单宽带360元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/4a34b58c2d1be5c776f353f469021d8d.png" alt="天津电信单宽带360元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -701,10 +702,10 @@
           </div>
           <div class="card-body">
             <h3>天津电信单宽带360元包年200M</h3>
-            <p class="spec">360 元包 1 年 · 只发天津</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -720,7 +721,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="江西省" data-speed="100" data-type="单宽带" data-avg="30.0" data-name="江西电信单宽带360元包年100M">
+        <article class="card" data-isp="电信" data-region="江西省" data-speed="100" data-type="单宽带" data-avg="30.0" data-total="360.0" data-name="江西电信单宽带360元包年100M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/8864c1820a2ce33f4f29effc59adbe39.png" alt="江西电信单宽带360元包年100M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -728,10 +729,10 @@
           </div>
           <div class="card-body">
             <h3>江西电信单宽带360元包年100M</h3>
-            <p class="spec">360 元包 1 年 · 只发江西</p>
             <div class="price-row">
-              <span class="num">30</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">360</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 30 元/月</p>
             <div class="specs">
               <div><b>100M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -747,7 +748,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="广西壮族自治区" data-speed="300" data-type="单宽带" data-avg="33.2" data-name="广西电信单宽带399元包年300M">
+        <article class="card" data-isp="电信" data-region="广西壮族自治区" data-speed="300" data-type="单宽带" data-avg="33.2" data-total="399.0" data-name="广西电信单宽带399元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/9340a92d1014c7600ad697996f672398.png" alt="广西电信单宽带399元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -755,10 +756,10 @@
           </div>
           <div class="card-body">
             <h3>广西电信单宽带399元包年300M</h3>
-            <p class="spec">399 元包 1 年 · 只发广西</p>
             <div class="price-row">
-              <span class="num">33.2</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">399</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 33.2 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -774,7 +775,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="35.0" data-name="山东电信840元包2年单宽带300M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="35.0" data-total="840.0" data-name="山东电信840元包2年单宽带300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/cf6b68f58657c90e0f440d81918e1a47.png" alt="山东电信840元包2年单宽带300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -782,10 +783,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信840元包2年单宽带300M</h3>
-            <p class="spec">840 元包 2 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">35</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">840</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 35 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -801,7 +802,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="38.2" data-name="重庆联通单宽带459元包年500M">
+        <article class="card" data-isp="联通" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="38.2" data-total="459.0" data-name="重庆联通单宽带459元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261021/9318fcbf22487ced6c0a38e3d82f84f1.png" alt="重庆联通单宽带459元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -809,10 +810,10 @@
           </div>
           <div class="card-body">
             <h3>重庆联通单宽带459元包年500M</h3>
-            <p class="spec">459 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">38.2</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">459</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 38.2 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -828,7 +829,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-name="成都联通480元包年500M单宽带">
+        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="成都联通480元包年500M单宽带">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20250627/f504b94d1fd4bc52ad00c9c979759e2e.jpg" alt="成都联通480元包年500M单宽带 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -836,10 +837,10 @@
           </div>
           <div class="card-body">
             <h3>成都联通480元包年500M单宽带</h3>
-            <p class="spec">480 元包 1 年 · 成都单宽带，无需办卡</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -855,7 +856,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-name="成都联通480元包年500M单宽带">
+        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="成都联通480元包年500M单宽带">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20250627/f504b94d1fd4bc52ad00c9c979759e2e.jpg" alt="成都联通480元包年500M单宽带 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -863,10 +864,10 @@
           </div>
           <div class="card-body">
             <h3>成都联通480元包年500M单宽带</h3>
-            <p class="spec">480 元包 1 年 · 成都单宽带，无需办卡</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -882,7 +883,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="40.0" data-name="山东电信1440元包3年单宽带500M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="40.0" data-total="1440.0" data-name="山东电信1440元包3年单宽带500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/10621f59980f9463d7f6204b7f90e48d.png" alt="山东电信1440元包3年单宽带500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -890,10 +891,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信1440元包3年单宽带500M</h3>
-            <p class="spec">1440 元包 3 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1440</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -909,7 +910,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-name="四川联通单宽带480元包年500M">
+        <article class="card" data-isp="联通" data-region="四川省" data-speed="500" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="四川联通单宽带480元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/dcb495b4f85d7c7ea7603201939372ae.png" alt="四川联通单宽带480元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -917,10 +918,10 @@
           </div>
           <div class="card-body">
             <h3>四川联通单宽带480元包年500M</h3>
-            <p class="spec">480 元包 1 年 · 只发四川</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -936,7 +937,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="广东省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="广东移动单宽带480元包年300M">
+        <article class="card" data-isp="移动" data-region="广东省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="广东移动单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260826/c3c2153ff08514618b9e12f1c36fbfd4.png" alt="广东移动单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -944,10 +945,10 @@
           </div>
           <div class="card-body">
             <h3>广东移动单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发广东（除惠州地区）</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -963,7 +964,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="北京电信单宽带480元包年300M">
+        <article class="card" data-isp="电信" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="北京电信单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/18157f754517fb0b23d7c5bdafc70deb.png" alt="北京电信单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -971,10 +972,10 @@
           </div>
           <div class="card-body">
             <h3>北京电信单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -990,7 +991,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="山东电信480元包1年单宽带300M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="山东电信480元包1年单宽带300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/3f47d3010a7ba3fedd857cc15a362c82.png" alt="山东电信480元包1年单宽带300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -998,10 +999,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信480元包1年单宽带300M</h3>
-            <p class="spec">480 元包 1 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1017,7 +1018,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="浙江省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="浙江移动单宽带480元包年300M">
+        <article class="card" data-isp="移动" data-region="浙江省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="浙江移动单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/3ddfb1160d106ec9274165e87337bfba.png" alt="浙江移动单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1025,10 +1026,10 @@
           </div>
           <div class="card-body">
             <h3>浙江移动单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1044,7 +1045,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="浙江省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="浙江联通单宽带480元包年300M">
+        <article class="card" data-isp="联通" data-region="浙江省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="浙江联通单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/915b6604835e0950de123e7ea67129d2.png" alt="浙江联通单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1052,10 +1053,10 @@
           </div>
           <div class="card-body">
             <h3>浙江联通单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1071,7 +1072,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="安徽省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="安徽联通单宽带480元包年300M">
+        <article class="card" data-isp="联通" data-region="安徽省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="安徽联通单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/156d43bb35a77b8aee3f295e3228f4a5.png" alt="安徽联通单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1079,10 +1080,10 @@
           </div>
           <div class="card-body">
             <h3>安徽联通单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发安徽</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1098,7 +1099,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="广西联通单宽带480元包年300M">
+        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="广西联通单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/c181382d5525ad0e28b1898e82321215.png" alt="广西联通单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1106,10 +1107,10 @@
           </div>
           <div class="card-body">
             <h3>广西联通单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发广西</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1125,7 +1126,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="上海市" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="上海联通单宽带480元包年300M">
+        <article class="card" data-isp="联通" data-region="上海市" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="上海联通单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/c650860f2632d42441c94fc53d5b3de6.png" alt="上海联通单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1133,10 +1134,10 @@
           </div>
           <div class="card-body">
             <h3>上海联通单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1152,7 +1153,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="湖南电信单宽带480元包年300M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="湖南电信单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/00bfd7d63822281fd0208b262e45866b.png" alt="湖南电信单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1160,10 +1161,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1179,7 +1180,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="湖南电信单宽带960元包2年300M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="960.0" data-name="湖南电信单宽带960元包2年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/d1ad75f6e82386b47f2581b2f32a7e6c.png" alt="湖南电信单宽带960元包2年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1187,10 +1188,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带960元包2年300M</h3>
-            <p class="spec">960 元包 2 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">960</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -1206,7 +1207,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="湖南电信单宽带1440元包3年300M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="1440.0" data-name="湖南电信单宽带1440元包3年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/da5dee344621f8419b3dfca8c1c4dd73.png" alt="湖南电信单宽带1440元包3年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1214,10 +1215,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带1440元包3年300M</h3>
-            <p class="spec">1440 元包 3 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1440</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -1233,7 +1234,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="河南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-name="河南联通单宽带480元包年300M">
+        <article class="card" data-isp="联通" data-region="河南省" data-speed="300" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="河南联通单宽带480元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/81ed5e642360b7d86246604b9f06aa2f.png" alt="河南联通单宽带480元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1241,10 +1242,10 @@
           </div>
           <div class="card-body">
             <h3>河南联通单宽带480元包年300M</h3>
-            <p class="spec">480 元包 1 年 · 只发河南</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1260,7 +1261,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="上海市" data-speed="200" data-type="单宽带" data-avg="40.0" data-name="上海电信单宽带480元包年200M">
+        <article class="card" data-isp="电信" data-region="上海市" data-speed="200" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="上海电信单宽带480元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/57318c8002f4ae4c7cf83fbbd3fc7676.jpg" alt="上海电信单宽带480元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1268,10 +1269,10 @@
           </div>
           <div class="card-body">
             <h3>上海电信单宽带480元包年200M</h3>
-            <p class="spec">480 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1287,7 +1288,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="40.0" data-name="广东联通单宽带480元包年200M">
+        <article class="card" data-isp="联通" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="广东联通单宽带480元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260826/ae5d9f28179bab0f796d4cc96173868a.png" alt="广东联通单宽带480元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1295,10 +1296,10 @@
           </div>
           <div class="card-body">
             <h3>广东联通单宽带480元包年200M</h3>
-            <p class="spec">480 元包 1 年 · 只发广东</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1314,7 +1315,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="福建省" data-speed="100" data-type="单宽带" data-avg="40.0" data-name="福建电信单宽带480元包年100M">
+        <article class="card" data-isp="电信" data-region="福建省" data-speed="100" data-type="单宽带" data-avg="40.0" data-total="480.0" data-name="福建电信单宽带480元包年100M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/282c92e7b99bb1393f56e059b32e5f23.png" alt="福建电信单宽带480元包年100M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1322,10 +1323,10 @@
           </div>
           <div class="card-body">
             <h3>福建电信单宽带480元包年100M</h3>
-            <p class="spec">480 元包 1 年 · 只发福建</p>
             <div class="price-row">
-              <span class="num">40</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 40 元/月</p>
             <div class="specs">
               <div><b>100M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1341,7 +1342,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="41.1" data-name="北京移动单宽带1480元包3年300M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="41.1" data-total="1480.0" data-name="北京移动单宽带1480元包3年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/f5fc7f8a61ff655233e7c3fe62eba56e.png" alt="北京移动单宽带1480元包3年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1349,10 +1350,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带1480元包3年300M</h3>
-            <p class="spec">1480 元包 3 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">41.1</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1480</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 41.1 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -1368,7 +1369,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="广西壮族自治区" data-speed="500" data-type="单宽带" data-avg="41.6" data-name="广西电信单宽带499元包年500M">
+        <article class="card" data-isp="电信" data-region="广西壮族自治区" data-speed="500" data-type="单宽带" data-avg="41.6" data-total="499.0" data-name="广西电信单宽带499元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/0d3ee68a523513c0c9fc16ea0a4bf1e4.png" alt="广西电信单宽带499元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1376,10 +1377,10 @@
           </div>
           <div class="card-body">
             <h3>广西电信单宽带499元包年500M</h3>
-            <p class="spec">499 元包 1 年 · 只发广西</p>
             <div class="price-row">
-              <span class="num">41.6</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">499</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 41.6 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1395,7 +1396,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="41.7" data-name="北京联通单宽带2500元包5年300M">
+        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="41.7" data-total="2500.0" data-name="北京联通单宽带2500元包5年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/d2b11f36bbd90f44d4b359ea25216c54.png" alt="北京联通单宽带2500元包5年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1403,10 +1404,10 @@
           </div>
           <div class="card-body">
             <h3>北京联通单宽带2500元包5年300M</h3>
-            <p class="spec">2500 元包 5 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">41.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">2500</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 5 年 · 折合 41.7 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包5年</b><span>合约</span></div>
@@ -1422,7 +1423,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="42.8" data-name="北京联通单宽带1540元包3年300M">
+        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="42.8" data-total="1540.0" data-name="北京联通单宽带1540元包3年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/0cdb76849ab263aa72c51fbf18e4beec.png" alt="北京联通单宽带1540元包3年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1430,10 +1431,10 @@
           </div>
           <div class="card-body">
             <h3>北京联通单宽带1540元包3年300M</h3>
-            <p class="spec">1540 元包 3 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">42.8</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1540</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 42.8 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -1449,7 +1450,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="44.2" data-name="重庆联通单宽带530元包年500M">
+        <article class="card" data-isp="联通" data-region="重庆市" data-speed="500" data-type="单宽带" data-avg="44.2" data-total="530.0" data-name="重庆联通单宽带530元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/7abf77e28fd8af3c0c761e3d3cec2695.png" alt="重庆联通单宽带530元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1457,10 +1458,10 @@
           </div>
           <div class="card-body">
             <h3>重庆联通单宽带530元包年500M</h3>
-            <p class="spec">530 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">44.2</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">530</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 44.2 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1476,7 +1477,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="45.0" data-name="山东电信1080元包2年单宽带500M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="45.0" data-total="1080.0" data-name="山东电信1080元包2年单宽带500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/2c1d97ae90c83144c386aa14f837a563.png" alt="山东电信1080元包2年单宽带500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1484,10 +1485,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信1080元包2年单宽带500M</h3>
-            <p class="spec">1080 元包 2 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">45</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1080</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 45 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -1503,7 +1504,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="福建省" data-speed="200" data-type="单宽带" data-avg="45.0" data-name="福建电信单宽带540元包年200M">
+        <article class="card" data-isp="电信" data-region="福建省" data-speed="200" data-type="单宽带" data-avg="45.0" data-total="540.0" data-name="福建电信单宽带540元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261106/219b24fcce665f549c8150ab56a3af30.png" alt="福建电信单宽带540元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1511,10 +1512,10 @@
           </div>
           <div class="card-body">
             <h3>福建电信单宽带540元包年200M</h3>
-            <p class="spec">540 元包 1 年 · 只发福建</p>
             <div class="price-row">
-              <span class="num">45</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">540</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 45 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1530,7 +1531,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="48.3" data-name="重庆移动单宽带580元包年1000M">
+        <article class="card" data-isp="移动" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="48.3" data-total="580.0" data-name="重庆移动单宽带580元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/a9a23245de17cfd9876d136bff195327.png" alt="重庆移动单宽带580元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1538,10 +1539,10 @@
           </div>
           <div class="card-body">
             <h3>重庆移动单宽带580元包年1000M</h3>
-            <p class="spec">580 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">48.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">580</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 48.3 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1557,7 +1558,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="云南省" data-speed="300" data-type="单宽带" data-avg="48.3" data-name="云南移动单宽带580元包年300M">
+        <article class="card" data-isp="移动" data-region="云南省" data-speed="300" data-type="单宽带" data-avg="48.3" data-total="580.0" data-name="云南移动单宽带580元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/101e79a6482f7c129d600ec33aa630f9.png" alt="云南移动单宽带580元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1565,10 +1566,10 @@
           </div>
           <div class="card-body">
             <h3>云南移动单宽带580元包年300M</h3>
-            <p class="spec">580 元包 1 年 · 只发云南</p>
             <div class="price-row">
-              <span class="num">48.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">580</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 48.3 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1584,7 +1585,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="49.0" data-name="重庆融合宽带49/月120G+500分钟">
+        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="49.0" data-total="49.0" data-name="重庆融合宽带49/月120G+500分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261214/5d01d5c5256a3aeab153a01544808eaf.png" alt="重庆融合宽带49/月120G+500分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -1592,10 +1593,10 @@
           </div>
           <div class="card-body">
             <h3>重庆融合宽带49/月120G+500分钟</h3>
-            <p class="spec">只发重庆 · 月付</p>
             <div class="price-row">
               <span class="num">49</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">配送员处充值200元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -1611,7 +1612,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="49.2" data-name="北京联通单宽带1180元包2年300M">
+        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="49.2" data-total="1180.0" data-name="北京联通单宽带1180元包2年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/8e2870f3d544b600159e2c1754608459.png" alt="北京联通单宽带1180元包2年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1619,10 +1620,10 @@
           </div>
           <div class="card-body">
             <h3>北京联通单宽带1180元包2年300M</h3>
-            <p class="spec">1180 元包 2 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">49.2</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1180</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 49.2 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -1638,7 +1639,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="49.2" data-name="北京移动单宽带1180元包2年300M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="49.2" data-total="1180.0" data-name="北京移动单宽带1180元包2年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/a84545644b151e8277989e4a307048ea.png" alt="北京移动单宽带1180元包2年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1646,10 +1647,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带1180元包2年300M</h3>
-            <p class="spec">1180 元包 2 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">49.2</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1180</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 49.2 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -1665,7 +1666,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="50.0" data-name="山东电信600元包1年单宽带500M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="500" data-type="单宽带" data-avg="50.0" data-total="600.0" data-name="山东电信600元包1年单宽带500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/9ac432a5df25b26a80217d12e8b06c60.png" alt="山东电信600元包1年单宽带500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1673,10 +1674,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信600元包1年单宽带500M</h3>
-            <p class="spec">600 元包 1 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">50</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 50 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1692,7 +1693,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="安徽省" data-speed="500" data-type="单宽带" data-avg="50.0" data-name="安徽联通单宽带600元包年500M">
+        <article class="card" data-isp="联通" data-region="安徽省" data-speed="500" data-type="单宽带" data-avg="50.0" data-total="600.0" data-name="安徽联通单宽带600元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/83f16171ea186a668dbd3ddc5c2eb6cf.png" alt="安徽联通单宽带600元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1700,10 +1701,10 @@
           </div>
           <div class="card-body">
             <h3>安徽联通单宽带600元包年500M</h3>
-            <p class="spec">600 元包 1 年 · 只发安徽</p>
             <div class="price-row">
-              <span class="num">50</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 50 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1719,7 +1720,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="500" data-type="单宽带" data-avg="50.0" data-name="广西联通单宽带600元包年500M">
+        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="500" data-type="单宽带" data-avg="50.0" data-total="600.0" data-name="广西联通单宽带600元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/05649e1cb84b6c3698bc39c6a7772af8.png" alt="广西联通单宽带600元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1727,10 +1728,10 @@
           </div>
           <div class="card-body">
             <h3>广西联通单宽带600元包年500M</h3>
-            <p class="spec">600 元包 1 年 · 只发广西</p>
             <div class="price-row">
-              <span class="num">50</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 50 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1746,7 +1747,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="江西省" data-speed="200" data-type="单宽带" data-avg="50.0" data-name="江西电信单宽带600元包年200M">
+        <article class="card" data-isp="电信" data-region="江西省" data-speed="200" data-type="单宽带" data-avg="50.0" data-total="600.0" data-name="江西电信单宽带600元包年200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/311c6228d192a8c3b803d5ecb31fc1c1.png" alt="江西电信单宽带600元包年200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1754,10 +1755,10 @@
           </div>
           <div class="card-body">
             <h3>江西电信单宽带600元包年200M</h3>
-            <p class="spec">600 元包 1 年 · 只发江西</p>
             <div class="price-row">
-              <span class="num">50</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 50 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1773,7 +1774,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="55.3" data-name="绵阳融合宽带55.3元80G+400分钟+1000M">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="55.3" data-total="55.3" data-name="绵阳融合宽带55.3元80G+400分钟+1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261224/12895181adeb59f952d91c6ec67815af.jpg" alt="绵阳融合宽带55.3元80G+400分钟+1000M 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -1781,10 +1782,10 @@
           </div>
           <div class="card-body">
             <h3>绵阳融合宽带55.3元80G+400分钟+1000M</h3>
-            <p class="spec">只发四川绵阳 · 月付</p>
             <div class="price-row">
-              <span class="num">55.3</span><span class="unit">元/月</span><span class="save">原价 79 元</span>
+              <span class="num">55.3</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 79 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -1800,7 +1801,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="56.7" data-name="北京移动单宽带680元包年300M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="56.7" data-total="680.0" data-name="北京移动单宽带680元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/1d356a4e27bd21c5b0c0fb7557ee3dd7.png" alt="北京移动单宽带680元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -1808,10 +1809,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带680元包年300M</h3>
-            <p class="spec">680 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">56.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">680</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 56.7 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1827,7 +1828,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="58.3" data-name="重庆联通单宽带700元包年1000M">
+        <article class="card" data-isp="联通" data-region="重庆市" data-speed="1000" data-type="单宽带" data-avg="58.3" data-total="700.0" data-name="重庆联通单宽带700元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/ca9007f1f1fe012be3712eac864f519b.png" alt="重庆联通单宽带700元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1835,10 +1836,10 @@
           </div>
           <div class="card-body">
             <h3>重庆联通单宽带700元包年1000M</h3>
-            <p class="spec">700 元包 1 年 · 只发重庆</p>
             <div class="price-row">
-              <span class="num">58.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">700</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 58.3 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1854,7 +1855,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="59.0" data-name="重庆融合宽带59/月120G+500分钟">
+        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="59.0" data-total="59.0" data-name="重庆融合宽带59/月120G+500分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261203/1e3e538589820045ce8ab0d4606d9a28.jpg" alt="重庆融合宽带59/月120G+500分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -1862,10 +1863,10 @@
           </div>
           <div class="card-body">
             <h3>重庆融合宽带59/月120G+500分钟</h3>
-            <p class="spec">只发重庆 · 月付</p>
             <div class="price-row">
               <span class="num">59</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">配送员处充值100元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -1881,7 +1882,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="59.0" data-name="重庆融合宽带59/月120G+500分钟">
+        <article class="card" data-isp="其他" data-region="重庆市" data-speed="1000" data-type="融合宽带" data-avg="59.0" data-total="59.0" data-name="重庆融合宽带59/月120G+500分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261124/695323d68cf4cd9d6bdfbc0362fbe187.jpg" alt="重庆融合宽带59/月120G+500分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -1889,10 +1890,10 @@
           </div>
           <div class="card-body">
             <h3>重庆融合宽带59/月120G+500分钟</h3>
-            <p class="spec">只发重庆 · 月付</p>
             <div class="price-row">
               <span class="num">59</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">配送员处充值100元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -1908,7 +1909,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="60.0" data-name="山东电信2160元包3年单宽带1000M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="60.0" data-total="2160.0" data-name="山东电信2160元包3年单宽带1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/199185bfb64a10d1053ec204a48da649.jpg" alt="山东电信2160元包3年单宽带1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1916,10 +1917,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信2160元包3年单宽带1000M</h3>
-            <p class="spec">2160 元包 3 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">2160</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -1935,7 +1936,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="安徽省" data-speed="1000" data-type="单宽带" data-avg="60.0" data-name="安徽联通单宽带720元包年1000M">
+        <article class="card" data-isp="联通" data-region="安徽省" data-speed="1000" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="安徽联通单宽带720元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/a8d79dce7f2ff5c2a06309d0faa85822.png" alt="安徽联通单宽带720元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -1943,10 +1944,10 @@
           </div>
           <div class="card-body">
             <h3>安徽联通单宽带720元包年1000M</h3>
-            <p class="spec">720 元包 1 年 · 只发安徽</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -1962,7 +1963,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="湖南电信单宽带2160元包3年500M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="2160.0" data-name="湖南电信单宽带2160元包3年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/ebd3511d2845ee713ff4fac752ce7684.png" alt="湖南电信单宽带2160元包3年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1970,10 +1971,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带2160元包3年500M</h3>
-            <p class="spec">2160 元包 3 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">2160</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -1989,7 +1990,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="湖南电信单宽带1440元包2年500M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="1440.0" data-name="湖南电信单宽带1440元包2年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/5c3c5477f2e87b827e84f3dd424d38f6.png" alt="湖南电信单宽带1440元包2年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -1997,10 +1998,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带1440元包2年500M</h3>
-            <p class="spec">1440 元包 2 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1440</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -2016,7 +2017,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="海南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="海南联通720元包1年单宽带500M">
+        <article class="card" data-isp="联通" data-region="海南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="海南联通720元包1年单宽带500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260421/41d90f4d09f6296351aa3cab11411ccc.jpg" alt="海南联通720元包1年单宽带500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2024,10 +2025,10 @@
           </div>
           <div class="card-body">
             <h3>海南联通720元包1年单宽带500M</h3>
-            <p class="spec">720 元包 1 年 · 只发海南</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2043,7 +2044,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="广东省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="广东移动单宽带720元包年500M">
+        <article class="card" data-isp="移动" data-region="广东省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="广东移动单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260826/b1da3f906daecc81a0cc9fa840da266c.png" alt="广东移动单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2051,10 +2052,10 @@
           </div>
           <div class="card-body">
             <h3>广东移动单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发广东（除惠州地区）</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2070,7 +2071,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="浙江省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="浙江移动单宽带720元包年500M">
+        <article class="card" data-isp="移动" data-region="浙江省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="浙江移动单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/5a8509c915f992d135c463a21a78c8ff.jpg" alt="浙江移动单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2078,10 +2079,10 @@
           </div>
           <div class="card-body">
             <h3>浙江移动单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2097,7 +2098,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="浙江省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="浙江联通单宽带720元包年500M">
+        <article class="card" data-isp="联通" data-region="浙江省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="浙江联通单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/79f740fc766ee55576fcf3397482857e.png" alt="浙江联通单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2105,10 +2106,10 @@
           </div>
           <div class="card-body">
             <h3>浙江联通单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2124,7 +2125,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="北京电信单宽带720元包年500M">
+        <article class="card" data-isp="电信" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="北京电信单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/37b5782d7f2314c9a3a1301e2a83ad09.png" alt="北京电信单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2132,10 +2133,10 @@
           </div>
           <div class="card-body">
             <h3>北京电信单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2151,7 +2152,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="湖南电信单宽带720元包年500M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="湖南电信单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/068908f535031b2f6312babb541e6a6c.png" alt="湖南电信单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2159,10 +2160,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2178,7 +2179,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="河南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="河南联通单宽带720元包年500M">
+        <article class="card" data-isp="联通" data-region="河南省" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="河南联通单宽带720元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/f20c3aca092dc98740afed32882be86d.png" alt="河南联通单宽带720元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2186,10 +2187,10 @@
           </div>
           <div class="card-body">
             <h3>河南联通单宽带720元包年500M</h3>
-            <p class="spec">720 元包 1 年 · 只发河南</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2205,7 +2206,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="60.0" data-name="北京移动单宽带2160元包3年500M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="60.0" data-total="2160.0" data-name="北京移动单宽带2160元包3年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/347d6f032ff7ee7fdff18febd5b8c0ab.png" alt="北京移动单宽带2160元包3年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2213,10 +2214,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带2160元包3年500M</h3>
-            <p class="spec">2160 元包 3 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">2160</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -2232,7 +2233,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="上海市" data-speed="300" data-type="单宽带" data-avg="60.0" data-name="上海电信单宽带720元包年300M">
+        <article class="card" data-isp="电信" data-region="上海市" data-speed="300" data-type="单宽带" data-avg="60.0" data-total="720.0" data-name="上海电信单宽带720元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/667943b48dfaadc480fa35090f5967e8.png" alt="上海电信单宽带720元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2240,10 +2241,10 @@
           </div>
           <div class="card-body">
             <h3>上海电信单宽带720元包年300M</h3>
-            <p class="spec">720 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">60</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">720</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 60 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2259,7 +2260,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="湖北省" data-speed="1000" data-type="融合宽带" data-avg="64.0" data-name="武汉移动融合宽带64元/月160G+300分钟">
+        <article class="card" data-isp="移动" data-region="湖北省" data-speed="1000" data-type="融合宽带" data-avg="64.0" data-total="64.0" data-name="武汉移动融合宽带64元/月160G+300分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261201/bf60fb4947db2eb8118217864d5603b6.jpg" alt="武汉移动融合宽带64元/月160G+300分钟 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2267,10 +2268,10 @@
           </div>
           <div class="card-body">
             <h3>武汉移动融合宽带64元/月160G+300分钟</h3>
-            <p class="spec">只发武汉 · 月付</p>
             <div class="price-row">
-              <span class="num">64</span><span class="unit">元/月</span><span class="save">原价 129 元</span>
+              <span class="num">64</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 129 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2286,7 +2287,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="65.0" data-name="山东电信1560元包2年单宽带1000M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="65.0" data-total="1560.0" data-name="山东电信1560元包2年单宽带1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/8c4c9a1d6c5e978e12211e96f86e8009.jpg" alt="山东电信1560元包2年单宽带1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2294,10 +2295,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信1560元包2年单宽带1000M</h3>
-            <p class="spec">1560 元包 2 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">65</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1560</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 65 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -2313,7 +2314,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="云南省" data-speed="500" data-type="单宽带" data-avg="65.0" data-name="云南移动单宽带780元包年500M">
+        <article class="card" data-isp="移动" data-region="云南省" data-speed="500" data-type="单宽带" data-avg="65.0" data-total="780.0" data-name="云南移动单宽带780元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/3b5ed436a0683aea9aee08df929e0d87.png" alt="云南移动单宽带780元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2321,10 +2322,10 @@
           </div>
           <div class="card-body">
             <h3>云南移动单宽带780元包年500M</h3>
-            <p class="spec">780 元包 1 年 · 发全国</p>
             <div class="price-row">
-              <span class="num">65</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">780</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 65 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2340,7 +2341,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="65.0" data-name="北京移动单宽带1560元包2年500M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="65.0" data-total="1560.0" data-name="北京移动单宽带1560元包2年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/ecb2b02ccfbc41edd2b3f87cf2b63e29.png" alt="北京移动单宽带1560元包2年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2348,10 +2349,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带1560元包2年500M</h3>
-            <p class="spec">1560 元包 2 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">65</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1560</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 65 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -2367,7 +2368,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="上海市" data-speed="500" data-type="单宽带" data-avg="66.7" data-name="上海联通单宽带800元包年500M">
+        <article class="card" data-isp="联通" data-region="上海市" data-speed="500" data-type="单宽带" data-avg="66.7" data-total="800.0" data-name="上海联通单宽带800元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/59498eaed7b66148d7d80088f21d4883.png" alt="上海联通单宽带800元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2375,10 +2376,10 @@
           </div>
           <div class="card-body">
             <h3>上海联通单宽带800元包年500M</h3>
-            <p class="spec">800 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">66.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">800</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 66.7 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2394,7 +2395,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="江西省" data-speed="300" data-type="单宽带" data-avg="66.7" data-name="江西电信单宽带800元包年300M">
+        <article class="card" data-isp="电信" data-region="江西省" data-speed="300" data-type="单宽带" data-avg="66.7" data-total="800.0" data-name="江西电信单宽带800元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/b07b7b1d73c6f2a450e2e086aaa0d97f.png" alt="江西电信单宽带800元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2402,10 +2403,10 @@
           </div>
           <div class="card-body">
             <h3>江西电信单宽带800元包年300M</h3>
-            <p class="spec">800 元包 1 年 · 只发江西</p>
             <div class="price-row">
-              <span class="num">66.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">800</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 66.7 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2421,7 +2422,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="66.7" data-name="深圳电信800元包1年单宽带200M">
+        <article class="card" data-isp="电信" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="66.7" data-total="800.0" data-name="深圳电信800元包1年单宽带200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260121/19797020b3c1cbcf3538d93520c3318e.png" alt="深圳电信800元包1年单宽带200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2429,10 +2430,10 @@
           </div>
           <div class="card-body">
             <h3>深圳电信800元包1年单宽带200M</h3>
-            <p class="spec">800 元包 1 年 · 只发深圳</p>
             <div class="price-row">
-              <span class="num">66.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">800</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 66.7 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2448,7 +2449,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="66.7" data-name="广州电信800元包1年单宽带200M">
+        <article class="card" data-isp="电信" data-region="广东省" data-speed="200" data-type="单宽带" data-avg="66.7" data-total="800.0" data-name="广州电信800元包1年单宽带200M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260521/da442551dfd47751cc347e200466a97f.png" alt="广州电信800元包1年单宽带200M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2456,10 +2457,10 @@
           </div>
           <div class="card-body">
             <h3>广州电信800元包1年单宽带200M</h3>
-            <p class="spec">800 元包 1 年 · 只发广东</p>
             <div class="price-row">
-              <span class="num">66.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">800</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 66.7 元/月</p>
             <div class="specs">
               <div><b>200M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2475,7 +2476,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="70.0" data-name="山东电信840元包1年单宽带1000M">
+        <article class="card" data-isp="电信" data-region="山东省" data-speed="1000" data-type="单宽带" data-avg="70.0" data-total="840.0" data-name="山东电信840元包1年单宽带1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260115/640d6267cb75e8aafab19b751d6be906.jpg" alt="山东电信840元包1年单宽带1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2483,10 +2484,10 @@
           </div>
           <div class="card-body">
             <h3>山东电信840元包1年单宽带1000M</h3>
-            <p class="spec">840 元包 1 年 · 只发山东</p>
             <div class="price-row">
-              <span class="num">70</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">840</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 70 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2502,7 +2503,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="71.7" data-name="北京移动单宽带860元包年500M">
+        <article class="card" data-isp="移动" data-region="北京市" data-speed="500" data-type="单宽带" data-avg="71.7" data-total="860.0" data-name="北京移动单宽带860元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/4687bb38f17adeebb0685fab580c1f0e.png" alt="北京移动单宽带860元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2510,10 +2511,10 @@
           </div>
           <div class="card-body">
             <h3>北京移动单宽带860元包年500M</h3>
-            <p class="spec">860 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">71.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">860</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 71.7 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2529,7 +2530,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="73.3" data-name="北京联通单宽带880元包年300M">
+        <article class="card" data-isp="联通" data-region="北京市" data-speed="300" data-type="单宽带" data-avg="73.3" data-total="880.0" data-name="北京联通单宽带880元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/216b2c85ba935271b5ab740a1648d286.png" alt="北京联通单宽带880元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2537,10 +2538,10 @@
           </div>
           <div class="card-body">
             <h3>北京联通单宽带880元包年300M</h3>
-            <p class="spec">880 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">73.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">880</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 73.3 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2556,7 +2557,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="79.0" data-name="四川融合宽带79元/月80G+400分钟">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="79.0" data-total="79.0" data-name="四川融合宽带79元/月80G+400分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261130/a290c6ceda30387526f9dc6d27da2e0d.jpg" alt="四川融合宽带79元/月80G+400分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -2564,10 +2565,10 @@
           </div>
           <div class="card-body">
             <h3>四川融合宽带79元/月80G+400分钟</h3>
-            <p class="spec">只发绵阳/德阳/眉山/成都 · 月付</p>
             <div class="price-row">
               <span class="num">79</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2583,7 +2584,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="79.2" data-name="四川融合宽带79.2元/月100G+600分钟">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="79.2" data-total="79.2" data-name="四川融合宽带79.2元/月100G+600分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261130/85350408a5c019fabad77f847bc85af4.jpg" alt="四川融合宽带79.2元/月100G+600分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -2591,10 +2592,10 @@
           </div>
           <div class="card-body">
             <h3>四川融合宽带79.2元/月100G+600分钟</h3>
-            <p class="spec">只发绵阳/德阳/眉山/成都/资阳 · 月付</p>
             <div class="price-row">
-              <span class="num">79.2</span><span class="unit">元/月</span><span class="save">原价 99 元</span>
+              <span class="num">79.2</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 99 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2610,7 +2611,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="上海市" data-speed="500" data-type="单宽带" data-avg="80.0" data-name="上海电信单宽带960元包年500M">
+        <article class="card" data-isp="电信" data-region="上海市" data-speed="500" data-type="单宽带" data-avg="80.0" data-total="960.0" data-name="上海电信单宽带960元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/e78094d3f634429cc7bc48524c210910.png" alt="上海电信单宽带960元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2618,10 +2619,10 @@
           </div>
           <div class="card-body">
             <h3>上海电信单宽带960元包年500M</h3>
-            <p class="spec">960 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">80</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">960</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 80 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2637,7 +2638,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="广东省" data-speed="500" data-type="单宽带" data-avg="80.0" data-name="广东联通单宽带960元包年500M">
+        <article class="card" data-isp="联通" data-region="广东省" data-speed="500" data-type="单宽带" data-avg="80.0" data-total="960.0" data-name="广东联通单宽带960元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260826/44b3a6b610c3c84fb535e3ad2898e778.png" alt="广东联通单宽带960元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2645,10 +2646,10 @@
           </div>
           <div class="card-body">
             <h3>广东联通单宽带960元包年500M</h3>
-            <p class="spec">960 元包 1 年 · 只发广东</p>
             <div class="price-row">
-              <span class="num">80</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">960</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 80 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2664,7 +2665,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="海南省" data-speed="300" data-type="单宽带" data-avg="80.0" data-name="海南电信单宽带960元包年300M">
+        <article class="card" data-isp="电信" data-region="海南省" data-speed="300" data-type="单宽带" data-avg="80.0" data-total="960.0" data-name="海南电信单宽带960元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/a36b6e9b87f15a55956b7cc04568f885.png" alt="海南电信单宽带960元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2672,10 +2673,10 @@
           </div>
           <div class="card-body">
             <h3>海南电信单宽带960元包年300M</h3>
-            <p class="spec">960 元包 1 年 · 只发海南</p>
             <div class="price-row">
-              <span class="num">80</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">960</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 80 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2691,7 +2692,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="1000" data-type="单宽带" data-avg="81.7" data-name="广西联通单宽带980元包年1000M">
+        <article class="card" data-isp="联通" data-region="广西壮族自治区" data-speed="1000" data-type="单宽带" data-avg="81.7" data-total="980.0" data-name="广西联通单宽带980元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/dc31869e0d66d99e13e77300d65be238.png" alt="广西联通单宽带980元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2699,10 +2700,10 @@
           </div>
           <div class="card-body">
             <h3>广西联通单宽带980元包年1000M</h3>
-            <p class="spec">980 元包 1 年 · 只发广西</p>
             <div class="price-row">
-              <span class="num">81.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">980</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 81.7 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2718,7 +2719,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="福建省" data-speed="300" data-type="单宽带" data-avg="81.7" data-name="福建电信单宽带980元包年300M">
+        <article class="card" data-isp="电信" data-region="福建省" data-speed="300" data-type="单宽带" data-avg="81.7" data-total="980.0" data-name="福建电信单宽带980元包年300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/72540e7a7ccf23221df464dc7b7371c5.png" alt="福建电信单宽带980元包年300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2726,10 +2727,10 @@
           </div>
           <div class="card-body">
             <h3>福建电信单宽带980元包年300M</h3>
-            <p class="spec">980 元包 1 年 · 只发福建</p>
             <div class="price-row">
-              <span class="num">81.7</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">980</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 81.7 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2745,7 +2746,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="江西省" data-speed="500" data-type="单宽带" data-avg="83.3" data-name="江西电信单宽带1000元包年500M">
+        <article class="card" data-isp="电信" data-region="江西省" data-speed="500" data-type="单宽带" data-avg="83.3" data-total="1000.0" data-name="江西电信单宽带1000元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/815c0de3d4435eacdbc84a545675ef37.png" alt="江西电信单宽带1000元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2753,10 +2754,10 @@
           </div>
           <div class="card-body">
             <h3>江西电信单宽带1000元包年500M</h3>
-            <p class="spec">1000 元包 1 年 · 只发江西</p>
             <div class="price-row">
-              <span class="num">83.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1000</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 83.3 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2772,7 +2773,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="云南省" data-speed="1000" data-type="单宽带" data-avg="90.0" data-name="云南移动单宽带1080元包年1000M">
+        <article class="card" data-isp="移动" data-region="云南省" data-speed="1000" data-type="单宽带" data-avg="90.0" data-total="1080.0" data-name="云南移动单宽带1080元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260901/7770122e769124718dc3fafbb4496ac9.png" alt="云南移动单宽带1080元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2780,10 +2781,10 @@
           </div>
           <div class="card-body">
             <h3>云南移动单宽带1080元包年1000M</h3>
-            <p class="spec">1080 元包 1 年 · 只发云南</p>
             <div class="price-row">
-              <span class="num">90</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1080</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 90 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2799,7 +2800,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="97.3" data-name="绵阳融合宽带97.3元120G+700分钟+1000M">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="97.3" data-total="97.3" data-name="绵阳融合宽带97.3元120G+700分钟+1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261224/2263e80a1226fe2d99c5ba881dea3151.jpg" alt="绵阳融合宽带97.3元120G+700分钟+1000M 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -2807,10 +2808,10 @@
           </div>
           <div class="card-body">
             <h3>绵阳融合宽带97.3元120G+700分钟+1000M</h3>
-            <p class="spec">只发四川绵阳 · 月付</p>
             <div class="price-row">
-              <span class="num">97.3</span><span class="unit">元/月</span><span class="save">原价 139 元</span>
+              <span class="num">97.3</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 139 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2826,7 +2827,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="97.3" data-name="四川融合宽带97.3元/月160G+700分钟">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="97.3" data-total="97.3" data-name="四川融合宽带97.3元/月160G+700分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261130/125d228249350d9b2069178e9f33911a.jpg" alt="四川融合宽带97.3元/月160G+700分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -2834,10 +2835,10 @@
           </div>
           <div class="card-body">
             <h3>四川融合宽带97.3元/月160G+700分钟</h3>
-            <p class="spec">只发成都/资阳/德阳/眉山 · 月付</p>
             <div class="price-row">
-              <span class="num">97.3</span><span class="unit">元/月</span><span class="save">原价 139 元</span>
+              <span class="num">97.3</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 139 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2853,7 +2854,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="湖北省" data-speed="1000" data-type="融合宽带" data-avg="99.0" data-name="咸宁联通融合宽带99元160G+200分钟">
+        <article class="card" data-isp="联通" data-region="湖北省" data-speed="1000" data-type="融合宽带" data-avg="99.0" data-total="99.0" data-name="咸宁联通融合宽带99元160G+200分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261210/08e7caaf93c886476f21d680ce1c2d99.jpg" alt="咸宁联通融合宽带99元160G+200分钟 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2861,10 +2862,10 @@
           </div>
           <div class="card-body">
             <h3>咸宁联通融合宽带99元160G+200分钟</h3>
-            <p class="spec">只发湖北咸宁 · 月付</p>
             <div class="price-row">
-              <span class="num">99</span><span class="unit">元/月</span><span class="save">原价 139 元</span>
+              <span class="num">99</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 139 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -2880,7 +2881,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="湖南电信单宽带3600元包3年1000M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="3600.0" data-name="湖南电信单宽带3600元包3年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/b0ad554c3f8c8d9c846beb3ecd6df5c8.png" alt="湖南电信单宽带3600元包3年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -2888,10 +2889,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带3600元包3年1000M</h3>
-            <p class="spec">3600 元包 3 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">3600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 3 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包3年</b><span>合约</span></div>
@@ -2907,7 +2908,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="海南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="海南联通1200元包1年单宽带1000M">
+        <article class="card" data-isp="联通" data-region="海南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="海南联通1200元包1年单宽带1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260421/d1cce0082afae219607e016018d313a2.jpg" alt="海南联通1200元包1年单宽带1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2915,10 +2916,10 @@
           </div>
           <div class="card-body">
             <h3>海南联通1200元包1年单宽带1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发海南</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2934,7 +2935,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="广东省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="广东移动单宽带1200元包年1000M">
+        <article class="card" data-isp="移动" data-region="广东省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="广东移动单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260826/b9b17f06e4103912a15f96f4005334af.png" alt="广东移动单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2942,10 +2943,10 @@
           </div>
           <div class="card-body">
             <h3>广东移动单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发广东（除惠州地区）</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2961,7 +2962,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="移动" data-region="浙江省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="浙江移动单宽带1200元包年1000M">
+        <article class="card" data-isp="移动" data-region="浙江省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="浙江移动单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/f97553a937a53da7cd76e827b43e4910.jpg" alt="浙江移动单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">移动</span>
@@ -2969,10 +2970,10 @@
           </div>
           <div class="card-body">
             <h3>浙江移动单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -2988,7 +2989,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="浙江省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="浙江联通单宽带1200元包年1000M">
+        <article class="card" data-isp="联通" data-region="浙江省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="浙江联通单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260827/b84d77c1a6b5a6821d956a823283c648.jpg" alt="浙江联通单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -2996,10 +2997,10 @@
           </div>
           <div class="card-body">
             <h3>浙江联通单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发浙江</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3015,7 +3016,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="联通" data-region="上海市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="上海联通单宽带1200元包年1000M">
+        <article class="card" data-isp="联通" data-region="上海市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="上海联通单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/419992cd864bf5254f0fc12df6fd2de9.png" alt="上海联通单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">联通</span>
@@ -3023,10 +3024,10 @@
           </div>
           <div class="card-body">
             <h3>上海联通单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3042,7 +3043,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="上海市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="上海电信单宽带1200元包年1000M">
+        <article class="card" data-isp="电信" data-region="上海市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="上海电信单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260829/0f71ccf2d4ea801930f8979543f327c4.jpg" alt="上海电信单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3050,10 +3051,10 @@
           </div>
           <div class="card-body">
             <h3>上海电信单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发上海</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3069,7 +3070,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="北京市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="北京电信单宽带1200元包年1000M">
+        <article class="card" data-isp="电信" data-region="北京市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="北京电信单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/06f96f0daf8a6ed6ee861eae035545cf.png" alt="北京电信单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3077,10 +3078,10 @@
           </div>
           <div class="card-body">
             <h3>北京电信单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发北京</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3096,7 +3097,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="海南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="海南电信单宽带1200元包年1000M">
+        <article class="card" data-isp="电信" data-region="海南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="海南电信单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/4ced4d30d630a68c8ab3af69a6b014c7.png" alt="海南电信单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3104,10 +3105,10 @@
           </div>
           <div class="card-body">
             <h3>海南电信单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发海南</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3123,7 +3124,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="湖南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="湖南电信单宽带2400元包2年1000M">
+        <article class="card" data-isp="电信" data-region="湖南省" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="2400.0" data-name="湖南电信单宽带2400元包2年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/2d382a56b1330eaeb0e9a91d6618192f.png" alt="湖南电信单宽带2400元包2年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3131,10 +3132,10 @@
           </div>
           <div class="card-body">
             <h3>湖南电信单宽带2400元包2年1000M</h3>
-            <p class="spec">2400 元包 2 年 · 只发湖南</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">2400</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 2 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包2年</b><span>合约</span></div>
@@ -3150,7 +3151,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="天津市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-name="天津电信单宽带1200元包年1000M">
+        <article class="card" data-isp="电信" data-region="天津市" data-speed="1000" data-type="单宽带" data-avg="100.0" data-total="1200.0" data-name="天津电信单宽带1200元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/1048e00a34c6ad7054503a99e51d322c.png" alt="天津电信单宽带1200元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3158,10 +3159,10 @@
           </div>
           <div class="card-body">
             <h3>天津电信单宽带1200元包年1000M</h3>
-            <p class="spec">1200 元包 1 年 · 只发天津</p>
             <div class="price-row">
-              <span class="num">100</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1200</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 100 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3177,7 +3178,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="福建省" data-speed="500" data-type="单宽带" data-avg="115.0" data-name="福建电信单宽带1380元包年500M">
+        <article class="card" data-isp="电信" data-region="福建省" data-speed="500" data-type="单宽带" data-avg="115.0" data-total="1380.0" data-name="福建电信单宽带1380元包年500M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/4a34e0feb04773729f375a45762b98e2.png" alt="福建电信单宽带1380元包年500M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3185,10 +3186,10 @@
           </div>
           <div class="card-body">
             <h3>福建电信单宽带1380元包年500M</h3>
-            <p class="spec">1380 元包 1 年 · 只发福建</p>
             <div class="price-row">
-              <span class="num">115</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1380</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 115 元/月</p>
             <div class="specs">
               <div><b>500M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3204,7 +3205,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="118.3" data-name="四川融合宽带118.3元/月190G+900分钟">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="118.3" data-total="118.3" data-name="四川融合宽带118.3元/月190G+900分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261130/eee2803c2649ee2b0b3e351fd3e74a0b.jpg" alt="四川融合宽带118.3元/月190G+900分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -3212,10 +3213,10 @@
           </div>
           <div class="card-body">
             <h3>四川融合宽带118.3元/月190G+900分钟</h3>
-            <p class="spec">只发成都/德阳/资阳/眉山 · 月付</p>
             <div class="price-row">
-              <span class="num">118.3</span><span class="unit">元/月</span><span class="save">原价 169 元</span>
+              <span class="num">118.3</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 169 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -3231,7 +3232,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="江西省" data-speed="1000" data-type="单宽带" data-avg="125.0" data-name="江西电信单宽带1500元包年1000M">
+        <article class="card" data-isp="电信" data-region="江西省" data-speed="1000" data-type="单宽带" data-avg="125.0" data-total="1500.0" data-name="江西电信单宽带1500元包年1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260831/4077048e1eb09deb830ef083fdf7cf2c.png" alt="江西电信单宽带1500元包年1000M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3239,10 +3240,10 @@
           </div>
           <div class="card-body">
             <h3>江西电信单宽带1500元包年1000M</h3>
-            <p class="spec">1500 元包 1 年 · 只发江西</p>
             <div class="price-row">
-              <span class="num">125</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1500</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 125 元/月</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3258,7 +3259,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="电信" data-region="广东省" data-speed="300" data-type="单宽带" data-avg="133.3" data-name="深圳电信1600元包1年单宽带300M">
+        <article class="card" data-isp="电信" data-region="广东省" data-speed="300" data-type="单宽带" data-avg="133.3" data-total="1600.0" data-name="深圳电信1600元包1年单宽带300M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20260121/59ceb50cdd23a590a71e7dc72d3cf150.png" alt="深圳电信1600元包1年单宽带300M 套餐海报" loading="lazy">
             <span class="badge-isp">电信</span>
@@ -3266,10 +3267,10 @@
           </div>
           <div class="card-body">
             <h3>深圳电信1600元包1年单宽带300M</h3>
-            <p class="spec">1600 元包 1 年 · 只发深圳</p>
             <div class="price-row">
-              <span class="num">133.3</span><span class="unit">元/月</span><span class="save">折合月租</span>
+              <span class="num">1600</span><span class="unit">元</span><span class="save">实付总价</span>
             </div>
+            <p class="price-sub">包 1 年 · 折合 133.3 元/月</p>
             <div class="specs">
               <div><b>300M</b><span>速率</span></div>
               <div><b>包1年</b><span>合约</span></div>
@@ -3285,7 +3286,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="139.0" data-name="绵阳融合宽带139元120G+700分钟+1000M">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="139.0" data-total="139.0" data-name="绵阳融合宽带139元120G+700分钟+1000M">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261224/9404255e0a59170d25ea53dd9668c74c.jpg" alt="绵阳融合宽带139元120G+700分钟+1000M 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -3293,10 +3294,10 @@
           </div>
           <div class="card-body">
             <h3>绵阳融合宽带139元120G+700分钟+1000M</h3>
-            <p class="spec">只发四川绵阳 · 月付</p>
             <div class="price-row">
               <span class="num">139</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -3312,7 +3313,7 @@
             </div>
           </div>
         </article>
-        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="139.3" data-name="四川融合宽带139.3元/月250G+1200分钟">
+        <article class="card" data-isp="其他" data-region="四川省" data-speed="1000" data-type="融合宽带" data-avg="139.3" data-total="139.3" data-name="四川融合宽带139.3元/月250G+1200分钟">
           <div class="card-media">
             <img src="https://cc.haomifi.com//public/20261130/9d44a533a04ea6c6ece490655c8114bf.jpg" alt="四川融合宽带139.3元/月250G+1200分钟 套餐海报" loading="lazy">
             <span class="badge-isp">融合宽带</span>
@@ -3320,10 +3321,10 @@
           </div>
           <div class="card-body">
             <h3>四川融合宽带139.3元/月250G+1200分钟</h3>
-            <p class="spec">只发成都/德阳/资阳/眉山 · 月付</p>
             <div class="price-row">
-              <span class="num">139.3</span><span class="unit">元/月</span><span class="save">原价 199 元</span>
+              <span class="num">139.3</span><span class="unit">元/月</span><span class="save">月付</span>
             </div>
+            <p class="price-sub">原价 199 元/月 · 需首充 200 元 · 按月扣费</p>
             <div class="specs">
               <div><b>1000M</b><span>速率</span></div>
               <div><b>月付</b><span>合约</span></div>
@@ -3483,8 +3484,8 @@
       </div>
       <div class="faq">
         <details open>
-          <summary>「折算月租」是怎么算的？</summary>
-          <p>合约总价 ÷ 合约月数。例如重庆广电 100M，360 元包 3 年，折算 10 元/月；200M 的 360 元包 2 年折算 15 元/月。融合宽带按月扣费，折算月租就是优惠后的月租。</p>
+          <summary>卡片上的大数字和小字「折合 X 元/月」分别是什么？</summary>
+          <p>大数字是实付：包年/包多年的单宽带显示一次性付清的总价（如 120 元包年），融合宽带显示按月扣的月租（如 55.3 元/月）。小字的「折合 X 元/月」＝总价 ÷ 合约月数，例如 120 元包 1 年折合 10 元/月、360 元包 3 年也是 10 元/月——只是压的钱不一样。店铺接口里这类套餐的月租字段本来就是 0，因为它不按月扣。</p>
         </details>
         <details>
           <summary>为什么有的套餐「优惠月租」显示 0 元？</summary>
