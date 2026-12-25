@@ -454,6 +454,15 @@ TOPICS = {
     "taocan-jiagebiao": {"价格", "地区"},
     "taocan-zenme-xuan": {"选购", "流程"},
     "yuefei-yiban-duoshao": {"价格", "地区"},
+    "qiye-kuandai-banli": {"流程", "企业"},
+    "qiye-kuandai-duoshao": {"价格", "企业"},
+    "guding-ip-kuandai": {"企业", "价格"},
+    "gongwang-ip-shenqing": {"企业", "流程"},
+    "kuandai-vs-zhuanxian": {"企业", "类型"},
+    "qiye-zhuanxian-duoshao": {"企业", "价格"},
+    "shangpu-kuandai-anzhuang": {"企业", "流程", "选购"},
+    "jiankong-huichuan": {"企业", "类型", "选购"},
+    "jiudian-kuandai-jieru": {"企业", "流程", "选购"},
 }
 
 PROV_HINT = {

@@ -4,7 +4,8 @@
 
 - 站点域名：https://y60.cn （CNAME 指向本仓库 GitHub Pages）
 - 数据源：`data/products.json`（119 款在售宽带，含运营商、地区、速率、合约期、总价、折算月租、调试费、办理链接）
-- 长尾词库：`content/y60-SEO词库.csv`（686 条：12 个通用词 + 337 个地级市 × 2 类城市词，含优先级、slug、URL、发布状态）
+- 长尾词库：`content/y60-SEO词库.csv`（695 条：12 个通用词 + 9 个商用词 + 337 个地级市 × 2 类城市词，含优先级、slug、URL、发布状态）
+- 每日轮转队列：`content/rotation_queue.json`（21 个重点长尾词，每天 3 篇、7 天一轮，由定时任务自动执行）
 
 ## 目录
 
@@ -18,6 +19,9 @@
 | `news/` | 资讯文章目录（`build_articles.py` 生成，勿手改） |
 | `content/*.md` | 文章源文件（front matter + Markdown 正文） |
 | `content/y60-SEO词库.csv` | 长尾词库与发布登记表 |
+| `content/rotation_queue.json` | 21 词每日轮询队列（游标、轮次、每词执行记录） |
+| `content/topics/*.md` | 9 个商用/专线长尾词的待发布底稿（含 `{{ROT_DATA}}`、`{{ROT_FAQ}}` 占位符） |
+| `daily_rotation.py` | 每日取 3 词发布/刷新文章、重建全站、自检并提交推送 |
 | `assets/style.css` | 主样式 |
 | `assets/extra.css` | 补充样式（筛选下拉、内容页排版、海报展示、资讯列表） |
 | `assets/main.js` | 筛选 / 排序 / 分页加载 / 移动端菜单 |
@@ -49,8 +53,18 @@ python check_site.py && python verify_p1.py
 # 5. 词库变更时重新生成
 python make_keyword_lib.py
 # 6. 提交
-git add -A && git commit -m "更新宽带数据/新增文章" && git push
+git add 具体文件 && git commit -m "更新宽带数据/新增文章" && git push
 ```
+
+## 每日长尾词轮询（定时任务）
+
+定时任务「y60.cn 每日长尾词文章更新（3篇）」每天 05:40 执行 `python daily_rotation.py`，按 `content/rotation_queue.json` 的顺序取 3 个长尾词（21 词、每天 3 篇、7 天一轮）：
+
+- 尚未建页的词：从 `content/topics/<slug>.md` 底稿发布到 `content/<slug>.md`，注入当期数据与一条轮换 FAQ；
+- 已有文章的词：更新 `updated`、重写「本期在售数据核对」区块（全部数字由 `data/products.json` 实算），并替换「常见问题」最后一条问答（FAQPool 按 4 组轮换，与 FAQPage schema 同步）；
+- 随后重跑 `build.py` → `build_articles.py` → `check_site.py` → `verify_p1.py`，自检通过后提交推送 `main`，执行记录写入 `data/rotation_log.json`（保留最近 90 天）。
+
+手动调试：`python daily_rotation.py --dry-run` 预览本次轮到的 3 个词；`--no-push` 本地生成并校验但不提交推送。
 
 部署方式：GitHub Pages 从 `main` 分支根目录发布，`CNAME` 写 `y60.cn`。
 

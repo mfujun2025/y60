@@ -51,6 +51,15 @@
 高,城市词,重庆宽带办理,重庆市,重庆市,chongqing-kuandai-banli,/news/chongqing-kuandai-banli.html,已发布,交易型；含在售套餐表、价格、办理条件；该省有在售套餐
 高,城市词,长沙宽带办理,长沙市,湖南省,changsha-kuandai-banli,/news/changsha-kuandai-banli.html,已发布,交易型；含在售套餐表、价格、办理条件；该省有在售套餐
 高,城市词,青岛宽带办理,青岛市,山东省,qingdao-kuandai-banli,/news/qingdao-kuandai-banli.html,已发布,交易型；含在售套餐表、价格、办理条件；该省有在售套餐
+中,商用词,企业宽带怎么办理,,,qiye-kuandai-banli,/news/qiye-kuandai-banli.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,企业宽带多少钱一年,,,qiye-kuandai-duoshao,/news/qiye-kuandai-duoshao.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,固定IP宽带多少钱,,,guding-ip-kuandai,/news/guding-ip-kuandai.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,公网IP怎么申请,,,gongwang-ip-shenqing,/news/gongwang-ip-shenqing.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,宽带和专线有什么区别,,,kuandai-vs-zhuanxian,/news/kuandai-vs-zhuanxian.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,企业专线多少钱,,,qiye-zhuanxian-duoshao,/news/qiye-zhuanxian-duoshao.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,商铺宽带安装,,,shangpu-kuandai-anzhuang,/news/shangpu-kuandai-anzhuang.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,监控回传用宽带还是专线,,,jiankong-huichuan,/news/jiankong-huichuan.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
+中,商用词,酒店宾馆宽带接入,,,jiudian-kuandai-jieru,/news/jiudian-kuandai-jieru.html,轮询发布,每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新
 中,城市词,三亚宽带多少钱,三亚市,海南省,,,待写,信息型；按 100/300/500/1000M 拆价；该省有在售套餐
 中,城市词,三明宽带办理,三明市,福建省,,/news/sanming-kuandai-banli.html,待写,交易型；含在售套餐表、价格、办理条件；该省有在售套餐
 中,城市词,三明宽带多少钱,三明市,福建省,,,待写,信息型；按 100/300/500/1000M 拆价；该省有在售套餐

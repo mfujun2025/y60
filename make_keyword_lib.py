@@ -29,6 +29,18 @@ GENERAL = [
     ("yuefei-yiban-duoshao", "宽带月费一般多少"),
 ]
 
+BUSINESS = [
+    ("qiye-kuandai-banli", "企业宽带怎么办理"),
+    ("qiye-kuandai-duoshao", "企业宽带多少钱一年"),
+    ("guding-ip-kuandai", "固定IP宽带多少钱"),
+    ("gongwang-ip-shenqing", "公网IP怎么申请"),
+    ("kuandai-vs-zhuanxian", "宽带和专线有什么区别"),
+    ("qiye-zhuanxian-duoshao", "企业专线多少钱"),
+    ("shangpu-kuandai-anzhuang", "商铺宽带安装"),
+    ("jiankong-huichuan", "监控回传用宽带还是专线"),
+    ("jiudian-kuandai-jieru", "酒店宾馆宽带接入"),
+]
+
 CITY_SLUG_OVERRIDE = {
     "重庆市": "chongqing", "北京市": "beijing", "上海市": "shanghai", "天津市": "tianjin",
 }
@@ -61,6 +73,11 @@ def main():
     for slug, kw in GENERAL:
         rows.append({"优先级": "高", "分类": "通用词", "关键词": kw, "城市": "", "省份": "",
                      "slug": slug, "URL": "/news/%s.html" % slug, "状态": "已发布", "备注": ""})
+
+    for slug, kw in BUSINESS:
+        rows.append({"优先级": "中", "分类": "商用词", "关键词": kw, "城市": "", "省份": "",
+                     "slug": slug, "URL": "/news/%s.html" % slug, "状态": "轮询发布",
+                     "备注": "每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新"})
 
     for city, prov in [(r["city"], r["province"]) for r in regions]:
         short = city.replace("市", "")
