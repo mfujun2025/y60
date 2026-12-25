@@ -497,7 +497,7 @@ def recent_updates_block(arts):
             slug, kw = it.get("slug", ""), it.get("kw", "")
             if not slug or not os.path.exists(os.path.join(ROOT, "news", slug + ".html")):
                 continue
-            label = html.escape(kw or titles.get(slug, slug))
+            label = html.escape(re.sub(r"^XX", "", kw) or titles.get(slug, slug))
             tip = html.escape(titles.get(slug, ""))
             lis.append('<li><a href="/news/%s.html" title="%s">%s</a></li>' % (slug, tip, label))
         if not lis:

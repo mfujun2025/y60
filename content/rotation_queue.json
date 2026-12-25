@@ -5,7 +5,7 @@
   "created": "2026-12-25",
   "items": [
     {
-      "kw": "XX宽带办理",
+      "kw": "宽带办理",
       "slug": "kuandai-banli",
       "category": "general",
       "type": "pattern",
@@ -13,7 +13,7 @@
       "rounds": 1
     },
     {
-      "kw": "XX宽带多少钱",
+      "kw": "宽带多少钱",
       "slug": "kuandai-duoshao-qian",
       "category": "general",
       "type": "pattern",
