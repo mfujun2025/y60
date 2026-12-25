@@ -240,4 +240,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://y60.cn/news/2026-kuandai-zuijia-top10.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/2026-kuandai-fensulv-zuijia.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/2026-kuandai-fenshengshi-zuijia.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

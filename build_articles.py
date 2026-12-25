@@ -12,6 +12,7 @@ import re
 from collections import defaultdict
 from datetime import date
 
+import rankings
 from region_logic import build_regions, short_region
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -201,14 +202,21 @@ def extract_faq(body_html):
             for q, a in pairs if strip_tags(q) and strip_tags(a)]
 
 
-def render_article(meta, body_md, related_html="", crumb=None, jsonld_type="Article"):
+def render_article(meta, body_md, related_html="", crumb=None, jsonld_type="Article",
+                   dataset_name=None, full_title_tag=False):
     body = md_to_html(body_md)
+    # 站外分销/办理链接统一加 nofollow sponsored，与首页卡片口径一致
+    body = re.sub(r'<a href="(https?://(?!y60\.cn)[^"]+)"(?!\s+target=|\s+rel=)',
+                  r'<a href="\1" target="_blank" rel="noopener nofollow sponsored"', body)
     slug = meta["slug"]
     url = "%s/news/%s.html" % (SITE, slug)
     title = meta["title"]
-    title_tag = title if len(title) <= 26 else title[:26] + " - 优乐林宽带优选网"
-    if len(title_tag) < 18:
-        title_tag = title + " - 优乐林宽带优选网"
+    if full_title_tag:
+        title_tag = title if len(title) <= 58 else title[:57] + "…"
+    else:
+        title_tag = title if len(title) <= 26 else title[:26] + " - 优乐林宽带优选网"
+        if len(title_tag) < 18:
+            title_tag = title + " - 优乐林宽带优选网"
     crumb_txt = crumb or meta.get("crumb") or title.split("：")[0]
     faq = extract_faq(body)
     graph = [{
@@ -232,6 +240,17 @@ def render_article(meta, body_md, related_html="", crumb=None, jsonld_type="Arti
     }]
     if faq:
         graph.append({"@type": "FAQPage", "mainEntity": faq})
+    if dataset_name:
+        graph.append({
+            "@type": "Dataset",
+            "name": dataset_name,
+            "description": meta["desc"],
+            "datePublished": meta.get("date", TODAY),
+            "dateModified": meta.get("updated", TODAY),
+            "creator": {"@type": "Organization", "name": "优乐林宽带优选网"},
+            "url": url,
+            "inLanguage": "zh-CN",
+        })
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph},
                         ensure_ascii=False, separators=(",", ":"))
     return ARTICLE_TPL.format(
@@ -445,7 +464,15 @@ PROV_HINT = {
 }
 
 
-def art_related(slug, arts, regions, inbound):
+def ranking_box(ranking_pages, slugs):
+    by_slug = {m["slug"]: m["title"] for m, _, _ in ranking_pages}
+    lis = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(by_slug[s]))
+                  for s in slugs if s in by_slug)
+    return '<div class="related"><h2>%s 数据榜单（自动更新）</h2><ul>%s</ul></div>' % (
+        rankings.YEAR, lis)
+
+
+def art_related(slug, arts, regions, inbound, ranking_pages):
     """按主题标签相关度推荐主题文章，并附 2 个有真实数据支撑的区域页。"""
     tags = TOPICS.get(slug, set())
     scored = []
@@ -483,11 +510,14 @@ def art_related(slug, arts, regions, inbound):
         '<li><a href="/news/%s.html">%s宽带办理：%d 款在售套餐</a></li>'
         % (r["slug"], r["name"], len(r["products"])) for r in area)
     art_li = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t)) for s, t in picked)
+    rank_slugs = ["2026-kuandai-fensulv-zuijia", "2026-kuandai-zuijia-top10"] if "速率" in TOPICS.get(slug, set()) \
+        else ["2026-kuandai-zuijia-top10", "2026-kuandai-fenshengshi-zuijia"]
     return ('<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>'
-            '<div class="related"><h2>按地区查在售套餐</h2><ul>%s</ul></div>' % (art_li, area_li))
+            '<div class="related"><h2>按地区查在售套餐</h2><ul>%s</ul></div>%s'
+            % (art_li, area_li, ranking_box(ranking_pages, rank_slugs)))
 
 
-def region_related(r, arts, regions, area_inbound):
+def region_related(r, arts, regions, area_inbound, ranking_pages):
     """区域页：优先同省相邻区域，不足时用全站低入链区域补齐，再推荐主题文章。"""
     same = [x for x in regions if x["prov"] == r["prov"] and x["slug"] != r["slug"]]
     picked = same[:2]
@@ -512,7 +542,9 @@ def region_related(r, arts, regions, area_inbound):
     art_li = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(names[s]))
                      for s in topics if s in names)
     return ('<div class="related"><h2>周边地区宽带办理</h2><ul>%s</ul></div>'
-            '<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>' % (area_li, art_li))
+            '<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>%s'
+            % (area_li, art_li, ranking_box(ranking_pages,
+               ["2026-kuandai-zuijia-top10", "2026-kuandai-fenshengshi-zuijia"])))
 
 
 REDIRECT_TPL = """<!DOCTYPE html>
@@ -535,6 +567,7 @@ REDIRECT_TPL = """<!DOCTYPE html>
 
 def main():
     regions, redirects = build_regions()
+    ranking_pages = rankings.build_rankings()
     os.makedirs(os.path.join(ROOT, "news"), exist_ok=True)
     pages = []  # (slug, title, group, kw)
 
@@ -555,7 +588,7 @@ def main():
         inbound[s] += 1
 
     for meta, body in arts:
-        related = art_related(meta["slug"], arts, regions, inbound)
+        related = art_related(meta["slug"], arts, regions, inbound, ranking_pages)
         html_doc = render_article(meta, body, related)
         open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(html_doc)
         pages.append((meta["slug"], meta["title"], "guide", meta.get("kw", "")))
@@ -564,10 +597,22 @@ def main():
     area_inbound = defaultdict(int)
     for r in regions:
         meta, body, crumb = build_region_article(r, regions)
-        related = region_related(r, arts, regions, area_inbound)
+        related = region_related(r, arts, regions, area_inbound, ranking_pages)
         doc = render_article(meta, body, related, crumb=crumb)
         open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
         pages.append((meta["slug"], meta["title"], "city:" + r["prov"], meta["kw"]))
+
+    # 2b. 数据榜单页（随 data/products.json 自动更新，带 Dataset schema）
+    for meta, body_md, dataset_name in ranking_pages:
+        rk_related = ['<li><a href="/news/%s.html">%s</a></li>'
+                      % (m["slug"], html.escape(m["title"]))
+                      for m, _, _ in ranking_pages if m["slug"] != meta["slug"]]
+        related = '<div class="related"><h2>更多 %s 数据榜单</h2><ul>%s</ul></div>' % (
+            rankings.YEAR, "".join(rk_related))
+        doc = render_article(meta, body_md, related, crumb=meta["crumb"],
+                             dataset_name=dataset_name, full_title_tag=True)
+        open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
+        pages.append((meta["slug"], meta["title"], "ranking", meta["kw"]))
 
     # 3. 旧城市 URL 的静态跳转页（不进 sitemap，避免死链与重复收录）
     for red in redirects:
@@ -584,13 +629,15 @@ def main():
         groups[group].append((slug, title))
     prov_order = sorted({g.split(":", 1)[1] for g in groups if g.startswith("city:")},
                         key=lambda x: -sum(len(r["products"]) for r in regions if r["prov"] == x))
-    order = ["guide"] + ["city:" + p for p in prov_order]
+    order = ["ranking", "guide"] + ["city:" + p for p in prov_order]
     blocks = []
+    section_title = {"ranking": "%s 数据榜单（按在售清单自动更新）" % rankings.YEAR,
+                     "guide": "选套餐、比价格、看运营商"}
     for g in order:
         if g not in groups:
             continue
-        if g == "guide":
-            head = "选套餐、比价格、看运营商"
+        if g in section_title:
+            head = section_title[g]
         else:
             head = "%s宽带办理（按实际放号范围核对）" % short_region(g.split(":", 1)[1])
         items = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t)) for s, t in groups[g])

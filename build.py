@@ -8,7 +8,9 @@ import os
 import html
 import re
 from collections import defaultdict
+from datetime import date
 
+import rankings
 from region_logic import build_regions, short_region
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -221,6 +223,11 @@ def main():
                              % (html.escape(meta["slug"]), html.escape(meta.get("title", meta["slug"]))))
     article_block = '<div class="news-block"><ul class="news-list">%s</ul></div>' % "".join(art_links)
 
+    # 首页直链 3 个随数据自动更新的榜单页
+    ranking_block = '<div class="news-block"><ul class="news-list">%s</ul></div>' % "".join(
+        '<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t))
+        for s, t, _ in rankings.ranking_entries())
+
 
     # 结构化数据：数量与清单一致，价格与页面展示的实付金额一致（不得用折算月租冒充售价）
     elements = []
@@ -255,6 +262,8 @@ def main():
         .replace("{{REGIONROWS}}", "\n".join(prov_rows))
         .replace("{{REGIONOPTIONS}}", "\n".join(prov_opts))
         .replace("{{AREABLOCKS}}", "\n".join(area_blocks))
+        .replace("{{RANKINGBLOCK}}", ranking_block)
+        .replace("{{YEAR}}", str(date.today().year))
         .replace("{{ARTICLEBLOCK}}", article_block)
         .replace("{{COUNT}}", str(len(products)))
         .replace("{{PROVCOUNT}}", str(len(by_prov)))

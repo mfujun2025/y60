@@ -22,8 +22,11 @@
 | `assets/extra.css` | 补充样式（筛选下拉、内容页排版、海报展示、资讯列表） |
 | `assets/main.js` | 筛选 / 排序 / 分页加载 / 移动端菜单 |
 | `templates/home.html` | 首页模板（含 `{{CARDS}}` 等占位符） |
-| `build.py` | 渲染 `index.html` 与基础 `sitemap.xml`（含全量 ItemList 结构化数据、首屏图片优先加载） |
-| `build_articles.py` | 渲染 `content/*.md` → `news/*.html`、城市页、`news/index.html`，并重写完整 sitemap |
+| `build.py` | 渲染 `index.html` 与基础 `sitemap.xml`（含全量 ItemList 结构化数据、首屏图片优先加载、区域页与榜单页内链） |
+| `build_articles.py` | 渲染 `content/*.md` → `news/*.html`、区域页、数据榜单页、旧城市页跳转页、`news/index.html`，并重写完整 sitemap |
+| `region_logic.py` | 按套餐发货范围过滤城市可办套餐，并合并可办清单一致的城市（首页与文章共用） |
+| `rankings.py` | 由 `data/products.json` 自动生成 3 个年度最低价数据榜单页（含 Dataset schema） |
+| `verify_p1.py` | 发布前量化验收：相似度、内链分布、结构化数据、sitemap、跳转页 |
 | `optimize_images.py` | 下载套餐海报本地化转 WebP，输出 `assets/posters/` 与 `data/img_sizes.json` |
 | `make_keyword_lib.py` | 生成 `content/y60-SEO词库.csv` |
 | `normalize.py` | 原始数据清洗，输出 `data/products.json` |
@@ -41,9 +44,11 @@ python optimize_images.py
 python build.py
 # 3. 生成资讯文章、城市页与完整 sitemap（必须在 build.py 之后跑）
 python build_articles.py
-# 4. 词库变更时重新生成
+# 4. 发布前校验（自检、相似度、内链、sitemap）
+python check_site.py && python verify_p1.py
+# 5. 词库变更时重新生成
 python make_keyword_lib.py
-# 5. 提交
+# 6. 提交
 git add -A && git commit -m "更新宽带数据/新增文章" && git push
 ```
 
@@ -51,7 +56,7 @@ git add -A && git commit -m "更新宽带数据/新增文章" && git push
 
 规范 URL（Cloudflare 侧配置，静态仓库无法做 301）：
 1. SSL/TLS → Edge Certificates → **Always Use HTTPS** 开启（`http://y60.cn/` 301 到 `https://y60.cn/`）。
-2. Rules → Redirect Rules：Hostname 等于 `www.y60.cn` 时 301 到 `https://y60.cn/`（解决 `www` 404 与权重分裂）。
+2. Rules → Redirect Rules：Hostname 等于 `www.y60.cn` 时 301 到 `https://y60.cn/`（已生效）。
 3. GitHub Pages 对 `guide.html` 会自动响应 `/guide` 200，已通过 canonical 指回 `/guide.html` 消除重复索引，无需额外处理。
 
 ## 发一篇新文章
@@ -73,6 +78,8 @@ git add -A && git commit -m "更新宽带数据/新增文章" && git push
 3. 跑 `python build_articles.py`，页面输出到 `news/<slug>.html`，并自动进 `news/index.html` 与 sitemap。
 4. 在 `content/y60-SEO词库.csv` 里把对应词的「状态」改为 `已发布`，填上 slug 与 URL。
 
-## 城市页
+## 区域页与数据榜单
 
-`build_articles.py` 内置 `city_targets`（40 个有在售数据的城市），按省份数据自动生成 `<拼音>-kuandai-banli.html`：在售套餐表、按速率最低价、可办运营商、办理条件、常见问题。要加城市，把它加进 `city_targets` 后重跑即可。
+- `region_logic.py` 的 `CITY_TARGETS` 列出有在售数据的城市，按 `data/products.json` 中 `subtitle` 的发货范围逐条过滤。可办套餐集合完全一致的城市会合并成一个省级页 `<省拼音>-kuandai-banli.html`，原来的城市 URL 保留为带 canonical + meta refresh 的静态跳转页（不进 sitemap，避免 404 与重复收录）。
+- 每个区域页按**真实可办套餐**生成表格、速率最低价、运营商与放号构成、同省款数对照和 FAQPage / BreadcrumbList。要扩城市，把城市加进 `CITY_TARGETS` 后重跑即可。
+- `rankings.py` 自动生成 3 个年度数据榜单页（全国最低价 TOP10、分速率最低价、17 省市最低价与重点城市实际可办最低价），标题与表格数字全部由 `data/products.json` 实算，带 Dataset schema；更新 `products.json` 后重跑构建即同步更新。
