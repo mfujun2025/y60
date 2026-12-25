@@ -1,6 +1,6 @@
 {
   "daily_count": 3,
-  "cursor": 3,
+  "cursor": 6,
   "round": 1,
   "created": "2026-12-25",
   "items": [
@@ -33,24 +33,24 @@
       "slug": "qianzhao-baonian",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "300M宽带一年多少钱",
       "slug": "300m-yinian",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "电信联通移动宽带哪个便宜",
       "slug": "sanjia-bijia",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "全国宽带哪家便宜",
@@ -173,5 +173,5 @@
       "rounds": 0
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
