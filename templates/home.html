@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>优乐林宽带优选网 - 全国宽带资费对比与在线办理</title>
+<meta name="description" content="优乐林宽带优选网（y60.cn）收录全国{{PROVCOUNT}}个省市在售单宽带与融合宽带，按折算月租逐条对比，最低10元/月起，100M到1000M可选，线上下单上门安装。">
+<meta name="keywords" content="宽带办理,单宽带,融合宽带,宽带资费,1000M宽带,重庆宽带,北京宽带,湖南宽带,上海宽带,成都宽带,宽带套餐对比">
+<link rel="canonical" href="https://y60.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="优乐林宽带优选网">
+<meta property="og:title" content="优乐林宽带优选网 - 全国宽带资费对比">
+<meta property="og:description" content="收录全国{{PROVCOUNT}}个省市在售单宽带与融合宽带，折算月租最低10元起，100M到1000M可选。">
+<meta property="og:url" content="https://y60.cn/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css">
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">优</span>
+      <span>优乐林宽带优选网<small>Y60.CN</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="展开菜单">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="#packages">宽带套餐</a>
+      <a href="guide.html">怎么选宽带</a>
+      <a href="process.html">办理流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="about.html">关于我们</a>
+      <a class="nav-cta" href="#packages">立即办理</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="kicker"><i></i>{{UPDATED}} 更新 · 在售 {{COUNT}} 款宽带 · 覆盖 {{PROVCOUNT}} 个省市</span>
+    <h1>全国单宽带、融合宽带<br><em>折算月租</em>一条条比给你看</h1>
+    <p class="lead">包年多少钱、折算到每月多少、调试费收不收、光猫归谁、是不是纯宽带不绑卡——这些才是办宽带真正要盯的地方。本页把 {{COUNT}} 款在售宽带的这几个数字直接摊开，按你的省份筛一遍再下单。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#packages">查看在售宽带</a>
+      <a class="btn btn-ghost" href="guide.html">宽带怎么选</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>{{COUNT}}</b><span>款宽带在售</span></div>
+      <div><b>{{MINAVG}} 元</b><span>最低折算月租</span></div>
+      <div><b>1000M</b><span>最高速率可选</span></div>
+      <div><b>{{PROVCOUNT}}</b><span>个省市可办</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Packages</div>
+        <h2>在售宽带套餐（{{COUNT}} 款）</h2>
+        <p>「折算月租」＝合约总价 ÷ 合约月数，用来横向比较不同合约期哪个更划算。融合宽带按月扣费，折算月租就是优惠月租。</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <span class="label">地区</span>
+          <select id="fRegion" class="select">
+            <option value="all">全部省市</option>
+{{REGIONOPTIONS}}
+          </select>
+        </div>
+        <div class="filter-group">
+          <span class="label">运营商</span>
+          <button class="chip active" data-group="isp" data-value="all">全部</button>
+          <button class="chip" data-group="isp" data-value="电信">电信</button>
+          <button class="chip" data-group="isp" data-value="联通">联通</button>
+          <button class="chip" data-group="isp" data-value="移动">移动</button>
+          <button class="chip" data-group="isp" data-value="广电">广电</button>
+        </div>
+        <div class="filter-group">
+          <span class="label">速率</span>
+          <button class="chip active" data-group="speed" data-value="all">不限</button>
+          <button class="chip" data-group="speed" data-value="s300">300M 及以下</button>
+          <button class="chip" data-group="speed" data-value="s500">500M</button>
+          <button class="chip" data-group="speed" data-value="s1000">1000M</button>
+        </div>
+        <div class="filter-group">
+          <span class="label">类型</span>
+          <button class="chip active" data-group="type" data-value="all">全部</button>
+          <button class="chip" data-group="type" data-value="单宽带">单宽带</button>
+          <button class="chip" data-group="type" data-value="融合宽带">融合宽带</button>
+        </div>
+        <div class="filter-group">
+          <span class="label">排序</span>
+          <select id="fSort" class="select">
+            <option value="avg">折算月租 低→高</option>
+            <option value="avgdesc">折算月租 高→低</option>
+            <option value="speed">速率 高→低</option>
+          </select>
+        </div>
+        <div class="filter-search">
+          <input id="pkgSearch" type="search" placeholder="搜索地区或套餐名" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="result-line" id="resultLine">当前筛选结果：<b>{{COUNT}}</b> 款宽带在售</p>
+
+      <div class="grid" id="pkgGrid">
+{{CARDS}}
+      </div>
+      <div class="load-more-wrap">
+        <button id="loadMore" class="btn btn-load">显示更多套餐</button>
+      </div>
+      <div id="emptyState" style="display:none;text-align:center;padding:40px 0;color:#5d6d84">
+        当前条件下没有可办套餐，换个地区或速率看看。
+      </div>
+      <p class="notice">※ 以上信息整理自合作店铺 {{UPDATED}} 的在售清单。宽带资费、可办区域、调试费与安装条件会随运营商政策调整，下单前请以办理页面的当期说明为准。</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid #e4eaf4;border-bottom:1px solid #e4eaf4">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why us</div>
+        <h2>为什么看完这张表再决定</h2>
+        <p>宽带广告常写「每月 15 元」，但真正掏钱时是一次性付清两年。我们把这两件事拆开写。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">🧮</div>
+          <h3>折算月租，跨合约期可比</h3>
+          <p>包 2 年 360 元和包 3 年 540 元，折算下来都是 15 元/月；包 1 年 960 元是 80 元/月。同一把尺子量才看得出差别。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🧰</div>
+          <h3>调试费单独标</h3>
+          <p>多数纯宽带免调测费，融合宽带常见 100 元调测费。这笔钱通常在装机时单独收，不写在月租里，最容易被忽略。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📦</div>
+          <h3>光猫归属写清楚</h3>
+          <p>「提供光猫」不等于送你。多数是租用，注销拆机时要退还，丢了要赔。提前知道，退网时不至于手忙脚乱。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🗺️</div>
+          <h3>限定发售区域明示</h3>
+          <p>宽带是属地业务，按省、市甚至区县放号。每张卡片都标了发货区域，先确认你在不在范围内再填资料。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Compare</div>
+        <h2>单宽带、融合宽带、大流量卡怎么选</h2>
+        <p>同样是「上网」，三者的钱花在不同地方：一个买速率，一个买速率＋手机套餐，一个买流量。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>对比项</th><th>单宽带</th><th>融合宽带</th><th>大流量卡</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>付费方式</td><td><strong>一次性付清 1-3 年</strong></td><td>按月扣费，手机卡+宽带合一</td><td>按月付月租</td></tr>
+            <tr><td>是否带手机号</td><td>不带，纯宽带不绑卡</td><td>带一张主卡，含流量与通话</td><td>本身就是手机卡</td></tr>
+            <tr><td>速率</td><td>100M-1000M</td><td>多为 1000M</td><td>取决于基站信号</td></tr>
+            <tr><td>合约约束</td><td>到期需续费，中途退网一般不退</td><td>通常 1-2 年，提前退有违约金</td><td>按月，可随时停</td></tr>
+            <tr><td>适合谁</td><td><strong>只要宽带、不想换手机号</strong></td><td>宽带+手机一起用，追求综合成本</td><td>租房过渡、单人或双人</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice">一句话：家里长期住、要稳定有线网就选单宽带或融合宽带；只是过渡几个月，别签长约，用大流量卡更灵活。</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid #e4eaf4">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Coverage</div>
+        <h2>各地在售情况速览</h2>
+        <p>同一款宽带换个城市价格能差好几倍。先看你在的省市有没有货，再点上面的地区筛选。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>地区</th><th>在售数量</th><th>运营商</th><th>速率</th><th>折算月租</th></tr>
+          </thead>
+          <tbody>
+{{REGIONROWS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Process</div>
+        <h2>办理流程：五步装好</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认所在区域可办</h3>
+          <p>先看卡片上的「发货区域」。宽带是属地业务，跨省跨市下单会在审核环节被退回。</p>
+        </div>
+        <div class="step">
+          <h3>线上下单并实名</h3>
+          <p>填写安装地址、机主身份证与联系电话。机主需与实名信息一致，部分套餐要求本人到场。</p>
+        </div>
+        <div class="step">
+          <h3>等待运营商预约装机</h3>
+          <p>一般 1-3 个工作日内会有装维师傅联系约时间，装好后现场测速、开通账号。</p>
+        </div>
+        <div class="step">
+          <h3>竣工后付费或首充</h3>
+          <p>单宽带多为竣工后一次性交齐合约期费用；融合宽带需先首充 200 元并等宽带竣工，优惠月租才生效。</p>
+        </div>
+        <div class="step">
+          <h3>留存凭证，按期续约</h3>
+          <p>保存好装机单与付款凭证。到期前留意续约价格，部分套餐支持原价续约，部分会恢复标准资费。</p>
+        </div>
+      </div>
+      <p class="notice">完整说明见 <a href="process.html" style="color:#0b63f6;font-weight:700">办理流程与常见问题</a>。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>「折算月租」是怎么算的？</summary>
+          <p>合约总价 ÷ 合约月数。例如重庆广电 100M，360 元包 3 年，折算 10 元/月；200M 的 360 元包 2 年折算 15 元/月。融合宽带按月扣费，折算月租就是优惠后的月租。</p>
+        </details>
+        <details>
+          <summary>为什么有的套餐「优惠月租」显示 0 元？</summary>
+          <p>单宽带采用「竣工后一次性交齐全周期费用」的结算方式，办理页面的月租字段就显示 0，实际费用写在套餐名里（如 960 元包年）。下单前请确认总价与合约期。</p>
+        </details>
+        <details>
+          <summary>调试费/调测费一定要交吗？</summary>
+          <p>看套餐。表中标注 0 元的多为免调测费，收 100 元的是装机调测费，通常在安装完成时单独收取，不计入月租或包年总价。</p>
+        </details>
+        <details>
+          <summary>光猫是送的吗？退网要不要还？</summary>
+          <p>多数为租用。注销或拆机时需退还光猫及配套电源、网线，遗失通常按设备价赔偿。办理时可在装机单上确认设备归属。</p>
+        </details>
+        <details>
+          <summary>融合宽带的「首充 200 元」是什么钱？</summary>
+          <p>是手机卡激活时的一次性充值，用于触发优惠月租。以绵阳融合宽带为例：激活时首充 200 元且宽带竣工后，月租才按 55.3 元/97.3 元执行，否则按原套餐 79 元/139 元计费。</p>
+        </details>
+        <details>
+          <summary>可以先装后付、不满意退吗？</summary>
+          <p>宽带属于定制安装类业务，装通后一般不支持无理由退订，合约期内退网可能需补齐已享受的优惠。建议先确认速率是否满足需求，再决定合约年限。</p>
+        </details>
+        <details>
+          <summary>100M、300M、1000M 差在哪？</summary>
+          <p>100-300M 适合 1-2 人日常刷剧、办公；500M 适合 3 人以上、多设备同时在线；1000M 适合 4K/8K 视频、大文件下载、多路监控或智能家居较多的家庭。实际速率还受光猫、路由器和网线影响。</p>
+        </details>
+        <details>
+          <summary>多久能装好？</summary>
+          <p>通常提交后 1-3 个工作日内装维联系上门，具体取决于当地资源与预约时间。老旧小区如需重新布线，时间会略长。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>先按省市筛一遍，再看价格</h2>
+          <p>{{COUNT}} 款宽带已按折算月租从低到高排好，最低 {{MINAVG}} 元/月起。</p>
+        </div>
+        <a class="btn btn-primary" href="#packages">回到宽带套餐</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>优乐林宽带优选网</h4>
+        <p>整理各地在售的单宽带与融合宽带，把折算月租、调试费、合约期和光猫归属写清楚，帮你下单前少踩坑。</p>
+        <p class="small">域名：y60.cn</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="index.html#packages">宽带套餐</a></li>
+          <li><a href="guide.html">怎么选宽带</a></li>
+          <li><a href="process.html">办理流程</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>下单提示</h4>
+        <ul>
+          <li>先确认所在省市是否可办</li>
+          <li>包年套餐需一次性付清</li>
+          <li>资费与政策以办理页为准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 优乐林宽带优选网 · 数据更新于 {{UPDATED}}</span>
+      <span>本站仅提供套餐信息展示，宽带业务由对应运营商受理与安装</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="回到顶部">↑</button>
+<script src="assets/main.js"></script>
+</body>
+</html>

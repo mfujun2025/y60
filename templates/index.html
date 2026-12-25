@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>优乐林宽带优选网 - 宽带与大流量套餐资费对比（2026）</title>
+<meta name="description" content="优乐林宽带优选网（y60.cn）收录运营商在售宽带与大流量套餐，按月租、流量、通话时长逐项对比，29元起办理192G大流量套餐，下单前看清资费与激活方式。">
+<meta name="keywords" content="宽带套餐,大流量套餐,宽带优选,29元192G,广电套餐,联通大流量卡,宽带办理">
+<link rel="canonical" href="https://y60.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="优乐林宽带优选网">
+<meta property="og:title" content="优乐林宽带优选网 - 宽带与大流量套餐资费对比">
+<meta property="og:description" content="收录运营商在售大流量套餐，按月租、流量、通话时长逐项对比，29元起，192G大流量，下单前看清资费构成。">
+<meta property="og:url" content="https://y60.cn/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">优</span>
+      <span>优乐林宽带优选网<small>Y60.CN</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="展开菜单">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="#packages">套餐大全</a>
+      <a href="guide.html">宽带指南</a>
+      <a href="process.html">办理流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="about.html">关于我们</a>
+      <a class="nav-cta" href="#packages">立即选套餐</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="kicker"><i></i>2026 年 12 月 25 日更新 · 共 {{COUNT}} 款在售</span>
+    <h1>宽带与<em>大流量套餐</em>优选<br>29 元起，先把资费看明白</h1>
+    <p class="lead">优乐林宽带优选网把运营商在售的大流量套餐集中整理成一张清单：月租多少、给多少通用流量、有没有通话分钟、怎么激活、多大年龄能办，一目了然。不吹参数，只把下单前该确认的事摆在你面前。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#packages">查看在售套餐</a>
+      <a class="btn btn-ghost" href="guide.html">宽带怎么选</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>{{COUNT}}</b><span>款套餐在售</span></div>
+      <div><b>29 元</b><span>起月租</span></div>
+      <div><b>192G</b><span>通用流量起步</span></div>
+      <div><b>4.98</b><span>店铺口碑分</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Packages</div>
+        <h2>在售套餐大全</h2>
+        <p>按运营商、月租、流量快速筛选。价格与流量以运营商下单页面的当期公告为准，本站仅做整理与对比。</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <span class="label">运营商</span>
+          <button class="chip active" data-group="isp" data-value="all">全部</button>
+          <button class="chip" data-group="isp" data-value="广电">广电</button>
+          <button class="chip" data-group="isp" data-value="联通">联通</button>
+        </div>
+        <div class="filter-group">
+          <span class="label">月租</span>
+          <button class="chip active" data-group="price" data-value="all">不限</button>
+          <button class="chip" data-group="price" data-value="p30">30 元以内</button>
+          <button class="chip" data-group="price" data-value="p40">30-45 元</button>
+        </div>
+        <div class="filter-group">
+          <span class="label">流量</span>
+          <button class="chip active" data-group="flow" data-value="all">不限</button>
+          <button class="chip" data-group="flow" data-value="f100">100G 以内</button>
+          <button class="chip" data-group="flow" data-value="f200">200G 及以上</button>
+        </div>
+        <div class="filter-search">
+          <input id="pkgSearch" type="search" placeholder="搜索卡名，如 飞花卡" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="result-line" id="resultLine">当前筛选结果：<b>{{COUNT}}</b> 款套餐在售</p>
+
+      <div class="grid" id="pkgGrid">
+{{CARDS}}
+      </div>
+      <div id="emptyState" style="display:none;text-align:center;padding:40px 0;color:#5d6d84">
+        没有符合条件的套餐，换个筛选条件试试。
+      </div>
+      <p class="notice">※ 以上套餐信息整理自合作店铺 2026-12-25 的在售清单，具体资费、流量有效期、首月计费方式与激活要求，均以运营商下单页面显示为准。</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid #e4eaf4;border-bottom:1px solid #e4eaf4">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why us</div>
+        <h2>为什么在这里挑套餐</h2>
+        <p>套餐页动辄几百字，真正影响你用得好不好的，其实就那几行。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">📊</div>
+          <h3>只对比关键字段</h3>
+          <p>月租、通用流量、定向流量、通话分钟、可办年龄，五项直接列在卡片上，不用点进详情页反复找。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🧾</div>
+          <h3>写清激活方式</h3>
+          <p>快递员上门激活、菜鸟驿站上门、先激活后发货，不同卡规则不同，提前知道才不会白等快递。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🔍</div>
+          <h3>按需筛选不踩坑</h3>
+          <p>只要流量不要通话、给老人用、给平板或随身 WiFi 用，筛选一下就能缩小到两三款。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🛡️</div>
+          <h3>资费口径标清楚</h3>
+          <p>「长期 29 元」和「首年 29 元」是两回事，我们把活动价、返费、复充条件的差异单独提示。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Compare</div>
+        <h2>家庭宽带、大流量卡、随身 WiFi 怎么选</h2>
+        <p>三种上网方式没有绝对好坏，取决于你在哪住、住多久、几个人用。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>对比项</th><th>家庭宽带</th><th>大流量套餐卡</th><th>随身 WiFi / 插卡路由</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>安装</td><td>需预约师傅上门布线，通常 1-3 天</td><td><strong>快递寄卡，线上激活即可用</strong></td><td>买设备后插卡即用</td></tr>
+            <tr><td>合约</td><td>多为 1-2 年，提前退网可能收违约金</td><td><strong>按月付费，可随时停用</strong></td><td>无合约，设备一次性投入</td></tr>
+            <tr><td>适合场景</td><td>长期自住、多人多设备、打游戏看 4K</td><td><strong>租房、宿舍、短期居住、备用网络</strong></td><td>出差、直播、车载、临时办公</td></tr>
+            <tr><td>稳定性</td><td>有线最稳，延迟低</td><td>取决于所在位置信号，高峰期可能波动</td><td>同左，且受设备性能影响</td></tr>
+            <tr><td>灵活度</td><td>搬家需移机，跨市基本重办</td><td><strong>换城市带着走</strong></td><td>换卡换套餐都方便</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice">想要长期稳定、家里多人同时用，优先装家庭宽带；只是租房过渡、单人或双人用、懒得等师傅上门，大流量套餐卡通常更省事。</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid #e4eaf4">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Process</div>
+        <h2>办理流程：从选卡到能用，四步</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>选定套餐并提交申请</h3>
+          <p>点开套餐卡片里的「立即办理」，进入运营商下单页面，填写收货地址与身份证信息。下单人需与收件、实名人一致。</p>
+        </div>
+        <div class="step">
+          <h3>等待审核与发货</h3>
+          <p>运营商侧要做实名与一证五号校验，通常 1-3 个工作日出结果。部分联通套餐为「先激活后发货」，需要先完成激活再寄出。</p>
+        </div>
+        <div class="step">
+          <h3>收货并实名激活</h3>
+          <p>收到卡后按页面指引上传身份证、做人脸核验。广电不少套餐支持快递员或菜鸟驿站上门协助激活，本人到场即可。</p>
+        </div>
+        <div class="step">
+          <h3>首充、复充与查余量</h3>
+          <p>首月多为按天折算计费，次月起按整月收取。参加活动送流量的套餐，记得在运营商 App 里完成首充或复充条件，否则赠送部分不生效。</p>
+        </div>
+      </div>
+      <p class="notice">完整说明与注意事项见 <a href="process.html" style="color:#0b63f6;font-weight:700">办理流程与常见问题</a>。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>卡片上写的「192G」「230G」是通用流量吗？</summary>
+          <p>本站在售套餐的流量基本为全国通用流量，卡片里「定向流量」一栏为 0G 就是这个意思，刷视频、开热点都不区分应用。部分 230G 套餐是「200G 基础 + 30G 活动赠送」，赠送部分需要按页面要求完成首充或复充才生效。</p>
+        </details>
+        <details>
+          <summary>「长期 29 元」和「29 元起」有什么区别？</summary>
+          <p>长期 29 元指优惠期结束后月租仍维持 29 元，不恢复原价；只标 29 元的多为活动期价格，到期后按运营商原套餐资费执行。下单页会写明优惠期时长与到期后资费，务必在下单前确认。</p>
+        </details>
+        <details>
+          <summary>一个人能办几张？</summary>
+          <p>按工信部规定，同一身份证在同一家运营商名下通常不超过 5 张（俗称「一证五号」）。已有 5 张的需先注销部分号码再申请，否则会在审核环节被退回。</p>
+        </details>
+        <details>
+          <summary>可以只要流量、不要通话吗？</summary>
+          <p>可以。表中多数广电套餐通话分钟为 0，语音按 0.15 元/分钟左右的标准单独计费，纯上网、开热点、装平板或随身 WiFi 都没问题。</p>
+        </details>
+        <details>
+          <summary>能开热点、能插在路由器里用吗？</summary>
+          <p>常规手机热点可以正常开启。插卡路由器、随身 WiFi 属于把手机卡用于上网设备，个别套餐的合约条款对此有限制，建议办理前在下单页或客服处确认，避免后期被限速或停卡。</p>
+        </details>
+        <details>
+          <summary>不想用了怎么注销？</summary>
+          <p>合约期满后可通过运营商 App 线上销户，或携带身份证到归属地营业厅办理。线上销户前需确认无欠费、无未到期合约、无绑定宽带等业务。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>先挑一款 29 元的试试水</h2>
+          <p>{{COUNT}} 款在售套餐已按流量与月租排好，选好直接下单，不满意次月可停。</p>
+        </div>
+        <a class="btn btn-primary" href="#packages">回到套餐大全</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>优乐林宽带优选网</h4>
+        <p>整理运营商在售的宽带与大流量套餐，帮你在下单前把月租、流量、激活方式和合约条件看清楚。</p>
+        <p class="small">域名：y60.cn</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="index.html#packages">套餐大全</a></li>
+          <li><a href="guide.html">宽带怎么选</a></li>
+          <li><a href="process.html">办理流程</a></li>
+          <li><a href="about.html">关于我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>下单提示</h4>
+        <ul>
+          <li>实名信息须与收件人一致</li>
+          <li>资费以下单页面当期公告为准</li>
+          <li>收货地不同，可办套餐可能不同</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 优乐林宽带优选网 · 数据更新于 {{UPDATED}}</span>
+      <span>本站为套餐信息展示平台，不办理电信业务，具体业务由运营商提供</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="回到顶部">↑</button>
+<script src="assets/main.js"></script>
+</body>
+</html>

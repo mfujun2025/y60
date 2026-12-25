@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://y60.cn/sitemap.xml
