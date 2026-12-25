@@ -1,18 +1,23 @@
 # -*- coding: utf-8 -*-
-"""生成 y60.cn 的 SEO 长尾词库 CSV：12 个通用词 + 337 个地级市 × 2 类城市词。
+"""生成 y60.cn 的 SEO 长尾词库 CSV。
 
-优先级规则：
-  高：12 个通用词（已发布） + 有在售数据的城市「XX宽带办理」（已建 40 个，其余待写）
-  中：有在售数据省份的其余城市「XX宽带办理」、有数据城市「XX宽带多少钱」
-  低：暂无在售数据省份的城市两类词（先排队，等有货再写）
-状态取值：已发布 / 待写
+词条来源三类：
+  通用词 12 个（content/*.md 手写）
+  商用词 9 个（daily_rotation.py 轮询发布）
+  区域/城市词：由 region_logic.build_regions() 的真实放号范围推导，
+    已合并到省页的城市标「并入省页」并给出跳转后的 URL，避免词库指向已失效的城市页。
+
+状态取值：已发布 / 并入省页 / 随省页 / 待写 / 轮询发布
 """
 import json
 import os
 import csv
+from collections import Counter
+
+from region_logic import build_regions, city_slug
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-TODAY = "2026-12-25"
+TODAY = "2026-12-26"
 
 GENERAL = [
     ("kuandai-banli", "宽带办理"),
@@ -41,26 +46,7 @@ BUSINESS = [
     ("jiudian-kuandai-jieru", "酒店宾馆宽带接入"),
 ]
 
-CITY_SLUG_OVERRIDE = {
-    "重庆市": "chongqing", "北京市": "beijing", "上海市": "shanghai", "天津市": "tianjin",
-}
-
-PUBLISHED_CITIES = [
-    "重庆市", "北京市", "天津市", "上海市", "成都市", "绵阳市", "德阳市", "宜宾市",
-    "济南市", "青岛市", "烟台市", "长沙市", "株洲市", "衡阳市", "广州市", "深圳市",
-    "东莞市", "惠州市", "杭州市", "宁波市", "温州市", "南昌市", "赣州市", "南宁市",
-    "桂林市", "柳州市", "福州市", "厦门市", "泉州市", "海口市", "三亚市", "合肥市",
-    "芜湖市", "昆明市", "曲靖市", "郑州市", "洛阳市", "武汉市", "咸宁市", "宜昌市",
-]
-
-
-def city_slug(city):
-    if city in CITY_SLUG_OVERRIDE:
-        return CITY_SLUG_OVERRIDE[city]
-    from pypinyin import lazy_pinyin
-    import re
-    s = "".join(lazy_pinyin(city.replace("市", "")))
-    return re.sub(r"[^a-z0-9]", "", s)
+PRICE_MIN_PRODUCTS = 6
 
 
 def main():
@@ -68,6 +54,7 @@ def main():
     regions = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))
     live_provs = {p["region"] for p in products if p["region"]}
     orders = {"高": 0, "中": 1, "低": 2}
+    cat_order = {"通用词": 0, "商用词": 1, "区域词": 2, "城市词": 3}
     rows = []
 
     for slug, kw in GENERAL:
@@ -79,39 +66,72 @@ def main():
                      "slug": slug, "URL": "/news/%s.html" % slug, "状态": "轮询发布",
                      "备注": "每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新"})
 
-    for city, prov in [(r["city"], r["province"]) for r in regions]:
+    live_regions, _redirects = build_regions()
+    region_by_city = {}
+    for r in live_regions:
+        for c in r["targets"]:
+            region_by_city[c] = r
+
+    def price_slug(r):
+        return r["slug"].replace("-kuandai-banli", "-kuandai-duoshao")
+
+    # 区域词：省页/市页本身（含已合并的省名）
+    for r in live_regions:
+        n = len(r["products"])
+        rows.append({"优先级": "高", "分类": "区域词", "关键词": r["name"] + "宽带办理",
+                     "城市": "", "省份": r["prov"], "slug": r["slug"],
+                     "URL": "/news/%s.html" % r["slug"], "状态": "已发布",
+                     "备注": "按发货范围核对，可办 %d 款" % n})
+        if n >= PRICE_MIN_PRODUCTS:
+            rows.append({"优先级": "高", "分类": "区域词", "关键词": r["name"] + "宽带多少钱",
+                         "城市": "", "省份": r["prov"], "slug": price_slug(r),
+                         "URL": "/news/%s.html" % price_slug(r), "状态": "已发布",
+                         "备注": "价格页：分档区间、各速率最低价、按合约期支出"})
+
+    # 城市词：337 个地级市 × 2 类
+    for city, prov in [(x["city"], x["province"]) for x in regions]:
         short = city.replace("市", "")
         live = prov in live_provs
         cslug = city_slug(city)
+        r = region_by_city.get(city)
         for kind, suffix, note in (
-            ("宽带办理", "-kuandai-banli", "交易型；含在售套餐表、价格、办理条件"),
-            ("宽带多少钱", "-kuandai-duoshao", "信息型；按 100/300/500/1000M 拆价"),
+            ("宽带办理", "-kuandai-banli", "交易型；含可办套餐表、价格、办理条件"),
+            ("宽带多少钱", "-kuandai-duoshao", "信息型；按速率拆价、看合约期支出"),
         ):
             kw = short + kind
-            if kind == "宽带办理":
-                done = city in PUBLISHED_CITIES
-                url = "/news/%s%s.html" % (cslug, suffix)
-                pri = "高" if done else ("中" if live else "低")
-                status = "已发布" if done else "待写"
+            if r is None:
+                status, pri, url, slug = "待写", ("中" if live else "低"), "", ""
+                if live:
+                    note2 = "；该省有在售套餐，但该市未纳入当前区域清单（可加进 region_logic.CITY_TARGETS）"
+                else:
+                    note2 = "；该省暂无在售套餐，等有货再写"
             else:
-                done = False
-                url = ""
-                pri = "中" if live else "低"
-                status = "待写"
+                own = r["kind"] == "city"
+                if kind == "宽带办理":
+                    url, slug = "/news/%s.html" % r["slug"], r["slug"]
+                    status = "已发布" if own else "并入省页"
+                    note2 = "；独立城市页" if own else "；与同省其他城市放号范围一致，已合并为「%s」页" % r["name"]
+                else:
+                    if len(r["products"]) >= PRICE_MIN_PRODUCTS:
+                        url, slug = "/news/%s.html" % price_slug(r), price_slug(r)
+                        status = "已发布" if own else "随省页"
+                        note2 = "；独立价格页" if own else "；价格与「%s」省页一致" % r["name"]
+                    else:
+                        url, slug, status = "", "", "待写"
+                        note2 = "；该区域可办仅 %d 款，暂不单独出价格页（低于 %d 款）" % (len(r["products"]), PRICE_MIN_PRODUCTS)
+                pri = "高" if status in ("已发布", "并入省页", "随省页") else "中"
             rows.append({
                 "优先级": pri, "分类": "城市词", "关键词": kw, "城市": city, "省份": prov,
-                "slug": (cslug + suffix) if done else "", "URL": url, "状态": status,
-                "备注": note + ("；该省有在售套餐" if live else "；该省暂无在售套餐，等有货再写"),
+                "slug": slug, "URL": url, "状态": status, "备注": note + note2,
             })
 
-    rows.sort(key=lambda r: (orders[r["优先级"]], 0 if r["分类"] == "通用词" else 1, r["城市"]))
+    rows.sort(key=lambda r: (orders[r["优先级"]], cat_order[r["分类"]], r["城市"]))
     out = os.path.join(ROOT, "content", "y60-SEO词库.csv")
     with open(out, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["优先级", "分类", "关键词", "城市", "省份", "slug", "URL", "状态", "备注"])
         w.writeheader()
         w.writerows(rows)
 
-    from collections import Counter
     print("total", len(rows), dict(Counter(r["优先级"] for r in rows)),
           dict(Counter(r["状态"] for r in rows)))
     print("out", out)

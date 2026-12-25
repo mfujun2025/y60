@@ -13,7 +13,7 @@ from collections import defaultdict
 from datetime import date
 
 import rankings
-from region_logic import build_regions, short_region
+from region_logic import build_regions, short_region, load_data
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://y60.cn"
@@ -371,6 +371,8 @@ def build_region_article(r, all_regions):
     paid_fees = sorted({p["debugFee"] for p in ps if p["debugFee"]})
     fee_txt = ("调试费方面，%d 款标注免调测费%s。"
                % (free_fee, ("，其余收 %s 元" % "、".join(num(f) for f in paid_fees)) if paid_fees else ""))
+    price_link = ("- 只关心价格和各速率最低价：[%s宽带多少钱](https://y60.cn/news/%s.html)\n"
+                  % (name, price_slug(r))) if n >= PRICE_MIN_PRODUCTS else ""
     body = f"""在{scope}办宽带，先看清两件事：这个地址实际能发哪些套餐、折算下来每月多少钱。本站按套餐标注的发货范围逐条核对，{scope}当前可办 {n} 款，折算月租 {num(lo)}-{num(hi)} 元；最低一档是{first_title}（{first_avg} 元/月，{first_pay}）。
 
 {diff_txt}
@@ -419,7 +421,7 @@ def build_region_article(r, all_regions):
 
 ## 下一步
 
-- 按{scope}筛选并查看全部套餐：[在售宽带列表](https://y60.cn/#packages)
+{price_link}- 按{scope}筛选并查看全部套餐：[在售宽带列表](https://y60.cn/#packages)
 - 不确定选多大速率：[宽带套餐怎么选](https://y60.cn/news/taocan-zenme-xuan.html)
 - 想看{prov_short}及周边价格分布：[宽带套餐价格表](https://y60.cn/news/taocan-jiagebiao.html)
 """
@@ -437,6 +439,215 @@ def build_region_article(r, all_regions):
 
 def crumb_for(r):
     return "%s宽带办理" % (r["name"] if r["kind"] == "city" else short_region(r["prov"]))
+
+
+# ---------------------------------------------------------------- 价格页（XX宽带多少钱）
+
+PRICE_MIN_PRODUCTS = 6  # 可办款数不足的区域不生成价格页，避免页面过薄
+
+
+def quantile(vals, q):
+    vals = sorted(vals)
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return vals[0]
+    pos = (len(vals) - 1) * q
+    lo = int(pos)
+    hi = min(lo + 1, len(vals) - 1)
+    return vals[lo] + (vals[hi] - vals[lo]) * (pos - lo)
+
+
+def price_slug(r):
+    return r["slug"].replace("-kuandai-banli", "-kuandai-duoshao")
+
+
+def build_region_price_article(r, national):
+    """「XX宽带多少钱」价格页：只讲价格结构与各速率报价，与「办理」页分工不重复。"""
+    ps = r["products"]
+    n = len(ps)
+    name = scope_name(r)
+    prov_short = short_region(r["prov"])
+    avgs = [p["avg"] for p in ps if p["avg"]]
+    lo, hi = avgs[0], avgs[-1]
+    med = quantile(avgs, 0.5)
+    q1, q3 = quantile(avgs, 0.25), quantile(avgs, 0.75)
+
+    nat = sorted([p["avg"] for p in national if p["avg"]])
+    nat_med = quantile(nat, 0.5)
+    diff = med - nat_med
+    if abs(diff) < 3:
+        cmp_txt = "和全国中位数 %s 元基本持平" % num(nat_med)
+    elif diff < 0:
+        cmp_txt = "比全国中位数 %s 元低 %s 元" % (num(nat_med), num(abs(diff)))
+    else:
+        cmp_txt = "比全国中位数 %s 元高 %s 元" % (num(nat_med), num(diff))
+
+    speed_all = defaultdict(list)
+    speed_min = {}
+    for p in ps:
+        if p["speed"]:
+            speed_all[p["speed"]].append(p)
+            if p["speed"] not in speed_min or p["avg"] < speed_min[p["speed"]]["avg"]:
+                speed_min[p["speed"]] = p
+
+    srows = ["| 速率 | 最低折算月租 | 最低一次性支出 | 对应套餐 |", "| --- | --- | --- | --- |"]
+    for s in sorted(speed_min):
+        q = speed_min[s]
+        pay = ("%s 元 %s" % (num(q["total"]), q["termText"])) if q["total"] else ("%s 元/月" % num(q["monthly"]))
+        srows.append("| %dM | %s 元 | %s | %s |" % (s, num(q["avg"]), pay, q["title"]))
+    speed_table = "\n".join(srows)
+
+    rrows = ["| 速率 | 可办款数 | 折算月租区间 |", "| --- | --- | --- |"]
+    for s in sorted(speed_all):
+        g = speed_all[s]
+        rrows.append("| %dM | %d 款 | %s-%s 元 |" % (
+            s, len(g), num(min(x["avg"] for x in g)), num(max(x["avg"] for x in g))))
+    range_table = "\n".join(rrows)
+
+    by_isp = defaultdict(list)
+    for p in ps:
+        by_isp["融合套餐" if p["isp"] == "其他" else p["isp"] + "宽带"].append(p)
+    irows = ["| 类型 | 可办款数 | 最低 | 最高 |", "| --- | --- | --- | --- |"]
+    for k in sorted(by_isp, key=lambda x: min(p["avg"] for p in by_isp[x])):
+        g = by_isp[k]
+        irows.append("| %s | %d 款 | %s 元 | %s 元 |" % (
+            k, len(g), num(min(x["avg"] for x in g)), num(max(x["avg"] for x in g))))
+    isp_table = "\n".join(irows)
+    cheap_isp = min(by_isp, key=lambda x: min(p["avg"] for p in by_isp[x]))
+    cheap_lo = num(min(p["avg"] for p in by_isp[cheap_isp]))
+    if len(by_isp) >= 2:
+        isp_note = ("当前最低价出在%s，%s 元/月起。同一区域不同运营商的价差主要来自小区线路资源，多问一家不吃亏。"
+                    % (cheap_isp, cheap_lo))
+    else:
+        isp_note = ("当前可办套餐全部来自%s，%s 元/月起；可选运营商单一，价格弹性小，遇到限时包年活动可以直接下手。"
+                    % (cheap_isp, cheap_lo))
+    if "融合套餐" in by_isp:
+        isp_note += "融合套餐月租看着高，但把手机流量和通话折算进去，往往比「单宽带 + 单独手机套餐」便宜。"
+
+    by_term = defaultdict(list)
+    for p in ps:
+        if p["total"]:
+            by_term[p["termText"] or "月付"].append(p)
+    trows = ["| 合约期 | 可办款数 | 一次性最低 | 一次性最高 |", "| --- | --- | --- | --- |"]
+    for k in sorted(by_term, key=lambda x: min(p["total"] for p in by_term[x])):
+        g = by_term[k]
+        trows.append("| %s | %d 款 | %s 元 | %s 元 |" % (
+            k, len(g), num(min(x["total"] for x in g)), num(max(x["total"] for x in g))))
+    term_table = "\n".join(trows) if by_term else "本区域在售均按月扣费，无一次性付清的包年档。"
+
+    first = ps[0]
+    first_isp = "融合套餐" if first["isp"] == "其他" else first["isp"]
+    first_speed = ("%dM" % first["speed"]) if first["speed"] else "小带宽"
+    first_pay = ("一次性付 %s 元，%s" % (num(first["total"]), first["termText"])) if first["total"] else ("按 %s 元/月计费" % num(first["monthly"]))
+
+    def band_desc(lo_v, hi_v, label):
+        g = [p for p in ps if lo_v <= p["avg"] <= hi_v]
+        if not g:
+            return ""
+        isps = sorted({("融合套餐" if p["isp"] == "其他" else p["isp"]) for p in g})
+        sps = sorted({p["speed"] for p in g if p["speed"]})
+        if not sps:
+            sp_txt = ""
+        elif len(sps) == 1:
+            sp_txt = "，速率 %dM" % sps[0]
+        else:
+            sp_txt = "，速率 %d-%dM" % (sps[0], sps[-1])
+        return "- **%s（%s-%s 元/月）**：可办 %d 款，%s%s。" % (
+            label, num(lo_v), num(hi_v), len(g), "、".join(isps), sp_txt)
+
+    bands = "\n".join(x for x in (
+        band_desc(lo, q1, "便宜档"),
+        band_desc(q1, q3, "主流档"),
+        band_desc(q3, hi, "高配档"),
+    ) if x)
+
+    title = "%s宽带多少钱一个月：%d 款可办套餐报价" % (name, n)
+    desc = ("%s宽带多少钱？按发货范围核对可办 %d 款，折算月租 %s-%s 元，中位数 %s 元。"
+            "含各速率最低价、运营商报价与按合约期的一次性支出。" % (name, n, num(lo), num(hi), num(med)))
+
+    p300 = speed_min.get(300)
+    if p300 is None:
+        s300_txt = "暂无 300M 档可办"
+    else:
+        pay300 = ("%s 元 %s" % (num(p300["total"]), p300["termText"])) if p300["total"] else ("%s 元/月" % num(p300["monthly"]))
+        s300_txt = ":%s（%s，折合 %s 元/月）" % (pay300, p300["title"], num(p300["avg"]))
+    y1 = [p for p in ps if p["speed"] == 300 and p["total"] and "1 年" in (p["termText"] or "")]
+    s300y1 = ""
+    if y1:
+        c1 = min(y1, key=lambda x: x["total"])
+        s300y1 = "；只算包 1 年的，最低一次付 %s 元（%s）" % (num(c1["total"]), c1["title"])
+
+    body = f"""直接给结论：{name}宽带折算月租在 {num(lo)}-{num(hi)} 元/月之间，中位数 {num(med)} 元/月，{cmp_txt}。可办套餐里最便宜的一档是{first["title"]}，{first_pay}，折下来 {num(first["avg"])} 元/月。
+
+「多少钱一个月」有两种算法：包年套餐一次性付全额、再除以 12；融合套餐按月扣费。两种口径混着看，容易把便宜的算成贵的。
+
+## {name}宽带价格分三档
+
+{bands}
+
+同省内不同城市的放号范围不完全一样，价格相同、能否装机不同：套餐写「只发某市」的，跨市就办不了。
+
+## 按速率看：{name}各速率最低多少钱
+
+{speed_table}
+
+同一速率下不同套餐能差出一倍，原因在合约期长短和小区线路资源，不在品牌本身。下单前把自己小区能装的先查一遍，比只看某一款的标价更有用。
+
+## {name}各速率的价格区间
+
+{range_table}
+
+区间宽说明该速率下有高价和低价同时在售，可以挑；区间窄说明该速率只有一两款，选择少。
+
+## {name}各运营商报价
+
+{isp_table}
+
+{isp_note}
+
+## 按合约期看一次要付多少
+
+{term_table}
+
+合约期越长单价越低，但第一笔支出越大。手里现金不宽裕时，包 1 年 + 到期再续更稳；确定长期住、又能一次拿出几千元，包 3 年的折算月租通常最低。
+
+## 三个容易多花钱的地方
+
+1. **首年价不等于续费价**：页面标的多是首年优惠价，第二年按标准资费续，续费前记得重新比一次价。
+2. **调试费只有两档**：本站收录的套餐里，调试费要么 0 元、要么 100 元，遇到收 200 元以上的要问清依据。
+3. **包多年要算总支出**：包 3 年看着便宜，但提前搬家、换运营商时剩余期限通常不退。
+
+## 常见问题
+
+### {name}宽带最便宜多少钱一个月？
+
+目前最低 {num(lo)} 元/月：{first["title"]}，{first_pay}。属于{first_isp}的 {first_speed} 档，下单前先确认小区有对应线路。
+
+### {name}300M 宽带一年多少钱？
+
+按{prov_short}可办数据，300M 折算下来最低的是{s300_txt}{s300y1}。包 1 年的首笔支出更小，包 2-3 年的单价更低，看你更在意现金流还是总支出。
+
+### {name}宽带要不要选融合套餐？
+
+每月手机流量用不到 20G、通话少于 100 分钟，选单宽带更省；反之融合套餐把两项合并，长期更划算。
+
+## 下一步
+
+- 看{name}能办哪些套餐、怎么下单：[{name}宽带办理](https://y60.cn/news/{r["slug"]}.html)
+- 全国各城市横向比价：[全国宽带哪家便宜](https://y60.cn/news/quanguo-najia-pianyi.html)
+- 单宽带和融合怎么算账：[单宽带和融合宽带哪个划算](https://y60.cn/news/dan-vs-ronghe.html)
+"""
+    return {
+        "slug": price_slug(r),
+        "title": title,
+        "desc": desc,
+        "kw": "%s宽带多少钱" % name,
+        "date": TODAY,
+        "updated": TODAY,
+        "city": r["cities"][0],
+        "prov": r["prov"],
+    }, body, "%s宽带多少钱" % name
 
 
 # ---------------------------------------------------------------- 相关阅读分发
@@ -646,6 +857,28 @@ def main():
         doc = render_article(meta, body, related, crumb=crumb)
         open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
         pages.append((meta["slug"], meta["title"], "city:" + r["prov"], meta["kw"]))
+
+    # 2a. 价格页（XX宽带多少钱）：只对可办款数足够的区域生成，与办理页分工
+    national = load_data()[0]
+    price_slugs = set()
+    for r in regions:
+        if len(r["products"]) < PRICE_MIN_PRODUCTS:
+            continue
+        meta, body, crumb = build_region_price_article(r, national)
+        name = scope_name(r)
+        rel = ['<li><a href="/news/%s.html">%s宽带办理：可办套餐与下单流程</a></li>' % (r["slug"], name),
+               '<li><a href="/news/quanguo-najia-pianyi.html">全国宽带哪家便宜</a></li>',
+               '<li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表</a></li>']
+        related = '<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>' % "".join(rel)
+        doc = render_article(meta, body, related, crumb=crumb)
+        open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
+        pages.append((meta["slug"], meta["title"], "city:" + r["prov"], meta["kw"]))
+        price_slugs.add(meta["slug"])
+
+    # 清理已不再生成的价格页，避免孤儿文件
+    for fn in os.listdir(os.path.join(ROOT, "news")):
+        if fn.endswith("-kuandai-duoshao.html") and fn[:-5] not in price_slugs:
+            os.remove(os.path.join(ROOT, "news", fn))
 
     # 2b. 数据榜单页（随 data/products.json 自动更新，带 Dataset schema）
     for meta, body_md, dataset_name in ranking_pages:

@@ -97,3 +97,10 @@ git add 具体文件 && git commit -m "更新宽带数据/新增文章" && git p
 - `region_logic.py` 的 `CITY_TARGETS` 列出有在售数据的城市，按 `data/products.json` 中 `subtitle` 的发货范围逐条过滤。可办套餐集合完全一致的城市会合并成一个省级页 `<省拼音>-kuandai-banli.html`，原来的城市 URL 保留为带 canonical + meta refresh 的静态跳转页（不进 sitemap，避免 404 与重复收录）。
 - 每个区域页按**真实可办套餐**生成表格、速率最低价、运营商与放号构成、同省款数对照和 FAQPage / BreadcrumbList。要扩城市，把城市加进 `CITY_TARGETS` 后重跑即可。
 - `rankings.py` 自动生成 3 个年度数据榜单页（全国最低价 TOP10、分速率最低价、17 省市最低价与重点城市实际可办最低价），标题与表格数字全部由 `data/products.json` 实算，带 Dataset schema；更新 `products.json` 后重跑构建即同步更新。
+
+## 价格页（XX宽带多少钱）
+
+- `build_articles.py` 的 `build_region_price_article()` 针对可办款数 ≥ `PRICE_MIN_PRODUCTS`（默认 6）的区域生成 `<同一 slug>-kuandai-duoshao.html`，与办理页 slug 一一对应。
+- 内容只讲价格：三档区间、各速率最低价、各速率价格区间、各运营商报价、按合约期的一次性支出、常见问题；办理页与价格页互相内链，「下一步」段落自动带链接。
+- 可办款数不足 6 款的区域不生成价格页（避免薄页），构建时会自动删掉不再生成的旧价格页。
+- 词库 `content/y60-SEO词库.csv` 由 `make_keyword_lib.py` 依据 `region_logic.build_regions()` 的真实放号范围生成：合并到省页的城市标「并入省页」，价格页覆盖的区域标「已发布 / 随省页」，未纳入清单的城市为「待写」。
