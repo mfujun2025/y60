@@ -23,13 +23,14 @@ def load_sizes():
 
 
 IMG_SIZES = load_sizes()
+POSTER_VER = "20261225"
 
 
 def poster_for(p):
-    """优先使用本地 WebP 海报；回退时修正接口 URL 中的双斜杠。"""
+    """优先使用本地 WebP 海报（带数据版本参数，避免 CDN 缓存旧 404）；回退时修正双斜杠。"""
     pid = str(p["id"])
     if os.path.exists(os.path.join(POSTER_DIR, pid + ".webp")):
-        return "/assets/posters/%s.webp" % pid
+        return "/assets/posters/%s.webp?v=%s" % (pid, POSTER_VER)
     return re.sub(r"^(https?://[^/]+)/+", r"\1/", p["img"] or "")
 
 
@@ -148,6 +149,8 @@ def main():
 
     products = data["products"]
     updated = data["collectedAt"]
+    global POSTER_VER
+    POSTER_VER = updated.replace("-", "")
 
     # 标记最便宜的几款为热门
     ranked = sorted([p for p in products if p["avg"]], key=lambda x: x["avg"])
