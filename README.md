@@ -22,8 +22,9 @@
 | `assets/extra.css` | 补充样式（筛选下拉、内容页排版、海报展示、资讯列表） |
 | `assets/main.js` | 筛选 / 排序 / 分页加载 / 移动端菜单 |
 | `templates/home.html` | 首页模板（含 `{{CARDS}}` 等占位符） |
-| `build.py` | 渲染 `index.html` 与基础 `sitemap.xml` |
+| `build.py` | 渲染 `index.html` 与基础 `sitemap.xml`（含全量 ItemList 结构化数据、首屏图片优先加载） |
 | `build_articles.py` | 渲染 `content/*.md` → `news/*.html`、城市页、`news/index.html`，并重写完整 sitemap |
+| `optimize_images.py` | 下载套餐海报本地化转 WebP，输出 `assets/posters/` 与 `data/img_sizes.json` |
 | `make_keyword_lib.py` | 生成 `content/y60-SEO词库.csv` |
 | `normalize.py` | 原始数据清洗，输出 `data/products.json` |
 | `data/kuandai-raw.json` | 接口原始数据备份 |
@@ -34,6 +35,8 @@
 ```bash
 # 1. 重新采集（接口每页 10 条，翻页取全量后筛 category_name == "宽带"）
 python normalize.py
+# 1.5 海报本地化转 WebP（新增/变更套餐时执行，输出尺寸表防止 CLS）
+python optimize_images.py
 # 2. 生成首页（会写出基础 sitemap）
 python build.py
 # 3. 生成资讯文章、城市页与完整 sitemap（必须在 build.py 之后跑）
@@ -45,6 +48,11 @@ git add -A && git commit -m "更新宽带数据/新增文章" && git push
 ```
 
 部署方式：GitHub Pages 从 `main` 分支根目录发布，`CNAME` 写 `y60.cn`。
+
+规范 URL（Cloudflare 侧配置，静态仓库无法做 301）：
+1. SSL/TLS → Edge Certificates → **Always Use HTTPS** 开启（`http://y60.cn/` 301 到 `https://y60.cn/`）。
+2. Rules → Redirect Rules：Hostname 等于 `www.y60.cn` 时 301 到 `https://y60.cn/`（解决 `www` 404 与权重分裂）。
+3. GitHub Pages 对 `guide.html` 会自动响应 `/guide` 200，已通过 canonical 指回 `/guide.html` 消除重复索引，无需额外处理。
 
 ## 发一篇新文章
 

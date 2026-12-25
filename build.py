@@ -6,10 +6,38 @@
 import json
 import os
 import html
+import re
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://y60.cn"
+SIZE_FILE = os.path.join(ROOT, "data", "img_sizes.json")
+POSTER_DIR = os.path.join(ROOT, "assets", "posters")
+
+
+def load_sizes():
+    if os.path.exists(SIZE_FILE):
+        with open(SIZE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+IMG_SIZES = load_sizes()
+
+
+def poster_for(p):
+    """优先使用本地 WebP 海报；回退时修正接口 URL 中的双斜杠。"""
+    pid = str(p["id"])
+    if os.path.exists(os.path.join(POSTER_DIR, pid + ".webp")):
+        return "/assets/posters/%s.webp" % pid
+    return re.sub(r"^(https?://[^/]+)/+", r"\1/", p["img"] or "")
+
+
+def img_attrs(p):
+    wh = IMG_SIZES.get(str(p["id"]))
+    if wh and len(wh) == 2:
+        return ' width="%d" height="%d"' % (wh[0], wh[1])
+    return ' width="800" height="800"'
 
 
 def short_region(r):
@@ -28,7 +56,32 @@ def num(v):
     return ("%.1f" % v).rstrip("0").rstrip(".")
 
 
-def card_html(p):
+def price_offer(p):
+    """Offer.price 必须与卡片大数字一致：包年/多年填实付总价，月付填月租。"""
+    offer = {
+        "@type": "Offer",
+        "priceCurrency": "CNY",
+        "availability": "https://schema.org/InStock",
+        "url": p["url"],
+    }
+    if p.get("total") and p.get("months"):
+        offer["price"] = num(p["total"])
+        desc = "一次性实付总价 %s 元，%s" % (num(p["total"]), p["termText"])
+        if p.get("avg"):
+            desc += "；折合 %s 元/月" % num(p["avg"])
+        offer["description"] = desc
+    elif p.get("monthly"):
+        offer["price"] = num(p["monthly"])
+        desc = "按月扣费，月租 %s 元/月" % num(p["monthly"])
+        if p.get("condition"):
+            desc += "；" + p["condition"]
+        offer["description"] = desc
+    else:
+        return None
+    return offer
+
+
+def card_html(p, idx=999):
     isp = p["isp"] if p["isp"] != "其他" else p["type"]
     region = short_region(p["region"])
     speed_txt = ("%dM" % p["speed"]) if p["speed"] else "以页面为准"
@@ -51,6 +104,8 @@ def card_html(p):
             cond = p["condition"]
             sub_bits.insert(0, html.escape(cond[:14]) + ("…" if len(cond) > 14 else ""))
     price_sub = " · ".join(sub_bits)
+    img_loading = ('loading="eager" fetchpriority="high"' if idx < 6
+                   else 'loading="lazy" decoding="async"')
     tags = "".join("<span>%s</span>" % html.escape(t) for t in p["tags"][:2])
     fee = "%s 元" % num(p["debugFee"])
     hot = ''
@@ -60,7 +115,7 @@ def card_html(p):
         meta_right = meta_right[:16] + "…"
     return f"""        <article class="card" data-isp="{html.escape(p['isp'])}" data-region="{html.escape(p['region'])}" data-speed="{p['speed']}" data-type="{p['type']}" data-avg="{p['avg']}" data-total="{p['total'] or p['monthly'] or 0}" data-name="{html.escape(p['title'])}">
           <div class="card-media">
-            <img src="{p['img']}" alt="{html.escape(p['title'])} 套餐海报" loading="lazy">
+            <img src="{poster_for(p)}" alt="{html.escape(p['title'])} 套餐海报"{img_attrs(p)} {img_loading}>
             <span class="badge-isp">{html.escape(isp)}</span>
             <span class="badge-region">{html.escape(region)}</span>{hot}
           </div>
@@ -100,7 +155,7 @@ def main():
     for p in products:
         p["hot"] = p["id"] in hot_ids
 
-    cards = "\n".join(card_html(p) for p in products)
+    cards = "\n".join(card_html(p, i) for i, p in enumerate(products))
 
     # 地区聚合
     by_prov = defaultdict(list)
@@ -122,32 +177,29 @@ def main():
         )
         prov_opts.append('            <option value="%s">%s（%d 款）</option>' % (html.escape(prov), html.escape(sr), len(items)))
 
-    # 结构化数据
+    # 结构化数据：数量与清单一致，价格与页面展示的实付金额一致（不得用折算月租冒充售价）
+    elements = []
+    for i, p in enumerate(products):
+        offer = price_offer(p)
+        bits = [x for x in (p["subtitle"], p["termText"], p["condition"]) if x]
+        if offer:
+            bits.append(offer["description"])
+        item = {
+            "@type": "Product",
+            "name": p["title"],
+            "description": "；".join(bits),
+            "brand": {"@type": "Brand", "name": p["isp"]},
+        }
+        if offer:
+            item["offers"] = offer
+        elements.append({"@type": "ListItem", "position": i + 1, "item": item})
+
     jsonld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "优乐林宽带优选网 在售宽带清单",
-        "numberOfItems": len(products),
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": i + 1,
-                "item": {
-                    "@type": "Product",
-                    "name": p["title"],
-                    "description": "%s；%s；%s" % (p["subtitle"], p["termText"], p["condition"]),
-                    "brand": {"@type": "Brand", "name": p["isp"]},
-                    "offers": {
-                        "@type": "Offer",
-                        "price": num(p["avg"]),
-                        "priceCurrency": "CNY",
-                        "availability": "https://schema.org/InStock",
-                        "url": p["url"],
-                    },
-                },
-            }
-            for i, p in enumerate(products[:40])
-        ],
+        "numberOfItems": len(elements),
+        "itemListElement": elements,
     }
 
     with open(os.path.join(ROOT, "templates", "home.html"), encoding="utf-8") as f:

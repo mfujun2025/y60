@@ -449,7 +449,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宽带资讯：资费、套餐对比与各地办理指南 - 优乐林宽带优选网</title>
 <meta name="description" content="宽带资费与办理指南合集：套餐价格表、千兆与300M包年价、三大运营商比价、单宽带与融合宽带对比，以及各城市宽带办理说明。">
-<link rel="canonical" href="{SITE}/news/">
+<link rel="canonical" href="{SITE}/news/index.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/extra.css">
