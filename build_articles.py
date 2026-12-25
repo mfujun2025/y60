@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""优乐林宽带优选网 文章站构建
+"""优乐林宽带优选网 文章与区域页构建
 用法：python build_articles.py
-输入：content/*.md（front matter + markdown 子集）、data/products.json、data/regions.json
-输出：news/*.html、news/index.html、sitemap.xml（含首页与内容页）
+输入：content/*.md、data/products.json、data/regions.json、region_logic.py
+输出：news/*.html、news/index.html、sitemap.xml
 """
 import html
 import json
 import os
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import date
 
-from pypinyin import lazy_pinyin
+from region_logic import build_regions, short_region
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://y60.cn"
@@ -118,22 +118,24 @@ FOOTER = """<footer class="site-footer">
       <div>
         <h4>优乐林宽带优选网</h4>
         <p>整理各地在售的单宽带与融合宽带，把折算月租、调试费、合约期和光猫归属写清楚，帮你下单前少踩坑。</p>
-        <p class="small">域名：y60.cn</p>
+        <p class="small">域名：y60.cn · 数据更新于 2026-12-25</p>
       </div>
       <div>
         <h4>热门阅读</h4>
         <ul>
-          <li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表</a></li>
           <li><a href="/news/quanguo-najia-pianyi.html">全国宽带哪家便宜</a></li>
+          <li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表</a></li>
+          <li><a href="/news/kuandai-duoshao-qian.html">宽带多少钱一个月</a></li>
+          <li><a href="/news/sanjia-bijia.html">电信联通移动宽带比价</a></li>
           <li><a href="/news/dan-vs-ronghe.html">单宽带和融合宽带哪个划算</a></li>
-          <li><a href="/news/guangdian-kuandai.html">广电宽带怎么样</a></li>
+          <li><a href="/news/taocan-zenme-xuan.html">宽带套餐怎么选</a></li>
         </ul>
       </div>
       <div>
         <h4>站点导航</h4>
         <ul>
           <li><a href="/index.html#packages">在售宽带列表</a></li>
-          <li><a href="/news/index.html">宽带资讯</a></li>
+          <li><a href="/news/index.html">宽带资讯与各地办理</a></li>
           <li><a href="/process.html">办理流程</a></li>
           <li><a href="/about.html">关于我们</a></li>
         </ul>
@@ -173,7 +175,7 @@ ARTICLE_TPL = """<!DOCTYPE html>
   <div class="container prose">
     <p class="crumb"><a href="/index.html">首页</a> / <a href="/news/index.html">宽带资讯</a> / {crumb}</p>
     <h1>{title}</h1>
-    <p class="meta">更新于 {updated} · 数据口径：本站 119 款在售宽带</p>
+    <p class="meta">更新于 {updated} · 数据口径：本站 119 款在售宽带，按实际发货范围核对</p>
 {body}
 {related}
   </div>
@@ -184,7 +186,22 @@ ARTICLE_TPL = """<!DOCTYPE html>
 """
 
 
-def render_article(meta, body_md, related_html=""):
+def strip_tags(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def extract_faq(body_html):
+    """从「常见问题」区块解析 FAQPage 所需的问答对，保证结构化数据与页面可见文本一致。"""
+    m = re.search(r"<h2>常见问题</h2>(.*?)(?=<h2>|$)", body_html, re.S)
+    if not m:
+        return []
+    pairs = re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", m.group(1), re.S)
+    return [{"@type": "Question", "name": strip_tags(q),
+             "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
+            for q, a in pairs if strip_tags(q) and strip_tags(a)]
+
+
+def render_article(meta, body_md, related_html="", crumb=None, jsonld_type="Article"):
     body = md_to_html(body_md)
     slug = meta["slug"]
     url = "%s/news/%s.html" % (SITE, slug)
@@ -192,7 +209,9 @@ def render_article(meta, body_md, related_html=""):
     title_tag = title if len(title) <= 26 else title[:26] + " - 优乐林宽带优选网"
     if len(title_tag) < 18:
         title_tag = title + " - 优乐林宽带优选网"
-    jsonld = json.dumps({
+    crumb_txt = crumb or meta.get("crumb") or title.split("：")[0]
+    faq = extract_faq(body)
+    graph = [{
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": title,
@@ -203,23 +222,24 @@ def render_article(meta, body_md, related_html=""):
         "publisher": {"@type": "Organization", "name": "优乐林宽带优选网"},
         "mainEntityOfPage": url,
         "inLanguage": "zh-CN",
-    }, ensure_ascii=False, separators=(",", ":"))
+    }, {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "宽带资讯", "item": SITE + "/news/index.html"},
+            {"@type": "ListItem", "position": 3, "name": crumb_txt, "item": url},
+        ],
+    }]
+    if faq:
+        graph.append({"@type": "FAQPage", "mainEntity": faq})
+    jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                        ensure_ascii=False, separators=(",", ":"))
     return ARTICLE_TPL.format(
         title_tag=html.escape(title_tag), title=html.escape(title), desc=html.escape(meta["desc"]),
         keywords=html.escape(meta.get("kw", "")), url=url, jsonld=jsonld,
         header=HEADER, footer=FOOTER, body=body, updated=meta.get("updated", TODAY),
-        crumb=html.escape(meta.get("crumb") or title.split("：")[0]), related=related_html,
+        crumb=html.escape(crumb_txt), related=related_html,
     )
-
-
-# ---------------------------------------------------------------- 城市页
-
-def short_region(r):
-    r = (r or "").replace("壮族自治区", "").replace("回族自治区", "").replace("维吾尔自治区", "")
-    r = r.replace("自治区", "").replace("特别行政区", "")
-    if r.endswith("省") or r.endswith("市"):
-        r = r[:-1]
-    return r
 
 
 def num(v):
@@ -230,23 +250,19 @@ def num(v):
     return ("%.1f" % v).rstrip("0").rstrip(".")
 
 
-CITY_SLUG_OVERRIDE = {"重庆市": "chongqing", "北京市": "beijing", "上海市": "shanghai", "天津市": "tianjin"}
+def scope_name(r):
+    return r["name"]
 
 
-def city_slug(city):
-    if city in CITY_SLUG_OVERRIDE:
-        return CITY_SLUG_OVERRIDE[city]
-    s = "".join(lazy_pinyin(city.replace("市", "")))
-    return re.sub(r"[^a-z0-9]", "", s)
-
-
-def build_city_article(city, prov, items, all_by_prov):
-    ps = sorted([p for p in items if p["avg"]], key=lambda x: x["avg"])
-    prov_short = short_region(prov)
-    city_short = city.replace("市", "")
+def build_region_article(r, all_regions):
+    """按真实可办套餐生成区域页：套餐、价格、运营商、放号差异全部基于该区域实际数据。"""
+    ps = r["products"]
     n = len(ps)
+    name = scope_name(r)
+    prov_short = short_region(r["prov"])
+    cities = r["cities"]
+    scope = "、".join(c[:-1] if c.endswith("市") else c for c in cities) if r["kind"] == "prov" else name
     lo, hi = ps[0]["avg"], ps[-1]["avg"]
-    local = [p for p in ps if city_short and city_short in (p["subtitle"] or "") + (p["title"] or "")]
     isp_set = sorted({p["isp"] for p in ps if p["isp"] != "其他"})
     speeds = sorted({p["speed"] for p in ps if p["speed"]})
 
@@ -259,7 +275,7 @@ def build_city_article(city, prov, items, all_by_prov):
             "%s 元" % num(p["avg"]),
             p["subtitle"] or prov_short,
         ))
-    table = "| 运营商 | 速率 | 资费 | 折算月租 | 发货范围 |\n| --- | --- | --- | --- | --- |\n" + "\n".join(rows)
+    table = "| 运营商 | 速率 | 实付资费 | 折算月租 | 发货范围 |\n| --- | --- | --- | --- | --- |\n" + "\n".join(rows)
 
     speed_min = {}
     for p in ps:
@@ -277,98 +293,250 @@ def build_city_article(city, prov, items, all_by_prov):
         if c and c not in conds:
             conds.append(c)
     cond_txt = "；".join(conds[:3]) if conds else "以办理页面当期说明为准"
-
-    if local and len(local) >= n:
-        local_txt = "这些套餐全部标注只发%s本地：%s。" % (
-            city_short, "、".join(p["title"] for p in local[:3]))
-    elif local:
-        local_txt = "其中 %d 款明确标注只发%s本地：%s。" % (
-            len(local), city_short, "、".join(p["title"] for p in local[:3]))
-    else:
-        local_txt = ("目前这些套餐按%s全省放号，%s市区地址在范围内即可下单；下单前仍建议核对套餐说明里的「只发」范围。" % (prov_short, city_short))
-
-    title = "%s宽带办理：在售套餐、价格与下单流程" % city_short
-    desc = "%s宽带办理：%s在售 %d 款宽带，折算月租 %s-%s 元，含%s；先确认地址在放号范围，再下单装机。" % (
-        city_short, prov_short, n, num(lo), num(hi), "、".join(isp_set) or "运营商")
-
-    first_title = ps[0]["title"]
-    first_avg = num(ps[0]["avg"])
     isp_txt = "、".join(isp_set) if isp_set else "以页面在售为准"
-    lo_txt, hi_txt = num(lo), num(hi)
 
-    body = f"""在{city_short}办宽带，先看清两件事：本地有哪些套餐真的能发到你家、折算下来每月多少钱。本站收录{prov_short}在售宽带 {n} 款，折算月租 {lo_txt}-{hi_txt} 元，最低一档是{first_title}（{first_avg} 元/月）。
+    # 真实放号范围构成：全国放号 / 省级放号 / 指定城市放号
+    nationwide = [p for p in ps if "发全国" in (p["subtitle"] or "")]
+    prov_only = [p for p in ps if (p["subtitle"] or "").startswith("只发" + prov_short)]
+    city_specific = [p for p in ps if p not in nationwide and p not in prov_only]
 
-{local_txt}
+    # 同省各区域真实可办款数对照（独有的数据化内容）
+    same_prov = [x for x in all_regions if x["prov"] == r["prov"]]
+    if len(same_prov) > 1:
+        cmp_txt = "；".join("%s %d 款" % (x["name"], len(x["products"])) for x in same_prov)
+        diff_txt = ("同一省份内不同城市的放号范围并不一样，本站按套餐发货范围逐一核对后，%s实际可办 %d 款。"
+                    "同省对照：%s。差异主要来自市区/区县线路资源和「只发某市」的限定套餐。" % (scope, n, cmp_txt))
+    else:
+        diff_txt = ("%s各可办城市发货范围一致，本站按套餐标注核对后共 %d 款实际可办，价格与速率可直接横向比较。" % (scope, n))
 
-## {city_short}宽带在售套餐一览
+    if city_specific:
+        names = "、".join(p["title"] for p in city_specific[:3])
+        spec_txt = ("其中 %d 款为限定城市/区县放号，%s明确可办的有：%s。" % (
+            len(city_specific), scope, names))
+    else:
+        spec_txt = ("本区域没有额外的市级限定套餐，可办清单以%s全省放号及全国放号套餐为主。" % prov_short)
 
-挑前 10 款按折算月租排序列出，完整清单可在[在售宽带列表](https://y60.cn/#packages)按{city_short}筛。
+    if r["kind"] == "prov":
+        title = "%s宽带办理：%s在售套餐与价格" % (prov_short, "、".join(x[:-1] if x.endswith("市") else x for x in cities))
+        if len(title) > 26:
+            title = "%s宽带办理：在售套餐、价格与下单流程" % prov_short
+        faq_scope_q = "在%s能办哪些宽带套餐？" % scope
+        faq_scope_a = ("按发货范围核对，%s当前实际可办 %d 款，折算月租 %s-%s 元，涉及%s。"
+                       % (scope, n, num(lo), num(hi), isp_txt))
+    else:
+        title = "%s宽带办理：在售套餐、价格与下单流程" % name
+        faq_scope_q = "在%s能办哪些宽带套餐？" % name
+        faq_scope_a = ("按发货范围核对，%s当前实际可办 %d 款，折算月租 %s-%s 元，涉及%s。"
+                       % (name, n, num(lo), num(hi), isp_txt))
+
+    desc = ("%s宽带办理：按实际发货范围核对，可办 %d 款，折算月租 %s-%s 元，含%s；"
+            "先确认地址在放号范围，再下单装机。" % (scope, n, num(lo), num(hi), isp_txt or "运营商"))
+
+    first_title, first_avg = ps[0]["title"], num(ps[0]["avg"])
+    first_pay = ("实付 %s 元 %s，一次性付清" % (num(ps[0]["total"]), ps[0]["termText"])
+                 if ps[0].get("total") else "月租 %s 元，按月扣费" % num(ps[0]["monthly"]))
+    fusion_n = sum(1 for p in ps if "融合" in (p["type"] or ""))
+    pay_txt = ("首付口径要看清：本区域折算最低的「%s」%s，折合 %s 元/月；%s"
+               % (first_title, first_pay, first_avg,
+                  ("另有 %d 款融合宽带按月扣费，常见需首充 200 元。" % fusion_n) if fusion_n
+                  else "本区域在售均为一次性付清的单宽带，无月扣融合套餐。"))
+    speed_list = " / ".join("%dM" % s for s in speeds) if speeds else "以办理页为准"
+    low_s = speed_min[min(speed_min)]["speed"] if speed_min else None
+    high_s = speed_min[max(speed_min)]["speed"] if speed_min else None
+    low_price = num(speed_min[min(speed_min)]["avg"]) if speed_min else "—"
+    high_price = num(speed_min[max(speed_min)]["avg"]) if speed_min else "—"
+    speed_advice = ("本区域可选速率为 %s：入门 %dM 最低 %s 元/月，适合 1-2 人刷剧办公；"
+                    "最高 %dM 最低 %s 元/月，适合多设备、4K 视频或大文件下载。"
+                    % (speed_list, low_s, low_price, high_s, high_price)) if speed_min else "速率以办理页标注为准。"
+    free_fee = sum(1 for p in ps if not p["debugFee"])
+    paid_fees = sorted({p["debugFee"] for p in ps if p["debugFee"]})
+    fee_txt = ("调试费方面，%d 款标注免调测费%s。"
+               % (free_fee, ("，其余收 %s 元" % "、".join(num(f) for f in paid_fees)) if paid_fees else ""))
+    body = f"""在{scope}办宽带，先看清两件事：这个地址实际能发哪些套餐、折算下来每月多少钱。本站按套餐标注的发货范围逐条核对，{scope}当前可办 {n} 款，折算月租 {num(lo)}-{num(hi)} 元；最低一档是{first_title}（{first_avg} 元/月，{first_pay}）。
+
+{diff_txt}
+
+{spec_txt}
+
+## {scope}宽带在售套餐一览
+
+按折算月租从低到高列出前 10 款，「发货范围」为套餐原始标注；完整清单可在[在售宽带列表](https://y60.cn/#packages)按地区筛。
 
 {table}
 
-单价最便宜不代表首付最低：包年套餐第一笔要付全额，融合宽带按月扣，但常有首充要求。
+{pay_txt}
 
-## {city_short}宽带多少钱一个月
+## {scope}宽带多少钱一个月
 
 按速率拆开看最低价，同速率下再比运营商：
 
 {speed_table}
 
-如果预算卡得紧，100-300M 就能覆盖 1-2 人的日常刷剧和办公；家里三四个人同时在线，直接上 300-500M 更省心。
+{speed_advice}
 
-## {city_short}能办哪些运营商
+## {scope}能办哪些运营商与专属套餐
 
-{isp_txt}。同一城市里不同运营商的价差可能到一倍，原因在小区线路资源和本地竞争，不在品牌本身。
+{isp_txt}。其中全国放号 {len(nationwide)} 款、{prov_short}全省放号 {len(prov_only)} 款、限定城市/区县放号 {len(city_specific)} 款。同一城市里不同运营商的价差可能到一倍，原因在小区线路资源和本地竞争，不在品牌本身。{fee_txt}
+
 ## 办理条件与流程
 
-当前在售套餐的办理条件主要有：{cond_txt}。
+当前可办套餐的办理条件主要有：{cond_txt}。
 
 办理顺序是：确认地址在放号范围 → 线上实名下单 → 等运营商（或合作渠道）预约装机 → 竣工后付费或首充生效 → 留存凭证按期续约。装机当场用有线测速，速率不达标当场提工单。
 
 ## 常见问题
 
-### 在{city_short}下单后多久能装好？
+### {faq_scope_q}
 
-资源齐备的地址一般 1-3 个工作日出装维联系，需要重新布线的会慢一些。
+{faq_scope_a}
 
-### 套餐写着「只发{prov_short}」，我在{city_short}能办吗？
+### {scope}和省内其他城市能办的套餐一样吗？
 
-可以，省内放号的套餐在{city_short}市区范围内通常都能下单；但如果是「只发某市」的另一地市套餐，你在{city_short}就办不了。
+{diff_txt}
 
-### 折算月租和实付总价有什么区别？
+### 「{first_title}」的实付和折算月租怎么算？
 
-实付总价是一次性要交的钱（如 480 元包年），折算月租是总价除以月数（40 元/月）。前者看现金流，后者用来跨合约期比价。
+{first_title} 是{scope}当前折算最低的一档：{first_pay}，折合 {first_avg} 元/月。实付总价看装机时要一次掏多少钱，折算月租用来跨不同合约期比价，两者不能混着比。
 
 ## 下一步
 
-- 按{city_short}筛选并查看全部套餐：[在售宽带列表](https://y60.cn/#packages)
+- 按{scope}筛选并查看全部套餐：[在售宽带列表](https://y60.cn/#packages)
 - 不确定选多大速率：[宽带套餐怎么选](https://y60.cn/news/taocan-zenme-xuan.html)
-- 想看{prov_short}整体价格分布：[宽带套餐价格表](https://y60.cn/news/taocan-jiagebiao.html)
+- 想看{prov_short}及周边价格分布：[宽带套餐价格表](https://y60.cn/news/taocan-jiagebiao.html)
 """
     return {
-        "slug": "%s-kuandai-banli" % city_slug(city),
+        "slug": r["slug"],
         "title": title,
         "desc": desc,
-        "kw": "%s宽带办理" % city_short,
+        "kw": "%s宽带办理" % (name if r["kind"] == "city" else prov_short),
         "date": TODAY,
         "updated": TODAY,
-        "city": city,
-        "prov": prov,
-    }, body
+        "city": cities[0],
+        "prov": r["prov"],
+    }, body, crumb_for(r)
 
 
-# ---------------------------------------------------------------- 主流程
+def crumb_for(r):
+    return "%s宽带办理" % (r["name"] if r["kind"] == "city" else short_region(r["prov"]))
+
+
+# ---------------------------------------------------------------- 相关阅读分发
+
+TOPICS = {
+    "300m-yinian": {"价格", "速率"},
+    "changcheng-kuandai": {"运营商", "避坑"},
+    "dan-vs-ronghe": {"类型", "价格"},
+    "guangdian-kuandai": {"运营商", "价格"},
+    "kuandai-banli": {"流程", "选购"},
+    "kuandai-duoshao-qian": {"价格", "地区"},
+    "qianzhao-baonian": {"速率", "价格"},
+    "quanguo-najia-pianyi": {"价格", "地区"},
+    "sanjia-bijia": {"运营商", "价格"},
+    "taocan-jiagebiao": {"价格", "地区"},
+    "taocan-zenme-xuan": {"选购", "流程"},
+    "yuefei-yiban-duoshao": {"价格", "地区"},
+}
+
+PROV_HINT = {
+    "changcheng-kuandai": ["北京", "上海", "广东", "重庆"],
+    "guangdian-kuandai": ["重庆", "四川", "湖南"],
+    "qianzhao-baonian": ["重庆", "北京", "湖南", "广西"],
+    "300m-yinian": ["重庆", "湖南", "北京", "海南"],
+}
+
+
+def art_related(slug, arts, regions, inbound):
+    """按主题标签相关度推荐主题文章，并附 2 个有真实数据支撑的区域页。"""
+    tags = TOPICS.get(slug, set())
+    scored = []
+    for meta, _ in arts:
+        s = meta["slug"]
+        if s == slug:
+            continue
+        score = len(tags & TOPICS.get(s, set())) * 10
+        # 同主题词命中加权，避免总推荐同一批文章
+        kw = set(re.findall(r"[\u4e00-\u9fa5]{2,3}", meta.get("title", "")))
+        my_kw = set(re.findall(r"[\u4e00-\u9fa5]{2,3}", next(m["title"] for m, _ in arts if m["slug"] == slug)))
+        score += len(kw & my_kw)
+        # 优先推荐入链偏少的文章，均衡全站内链
+        score -= min(inbound.get(s, 0), 8) * 0.6
+        scored.append((score, s, meta["title"]))
+    scored.sort(reverse=True)
+    picked = [(s, t) for _, s, t in scored[:3]]
+    for s, _ in picked:
+        inbound[s] = inbound.get(s, 0) + 1
+
+    # 区域页推荐：按文章涉及地区优先，否则取套餐数最多的代表区域
+    hints = PROV_HINT.get(slug, [])
+    cand = [r for r in regions if r["prov"] in hints or r["name"] in hints]
+    if len(cand) < 2:
+        cand += sorted(regions, key=lambda x: -len(x["products"]))
+    seen, area = set(), []
+    for r in cand:
+        if r["slug"] in seen:
+            continue
+        seen.add(r["slug"])
+        area.append(r)
+        if len(area) == 2:
+            break
+    area_li = "".join(
+        '<li><a href="/news/%s.html">%s宽带办理：%d 款在售套餐</a></li>'
+        % (r["slug"], r["name"], len(r["products"])) for r in area)
+    art_li = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t)) for s, t in picked)
+    return ('<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>'
+            '<div class="related"><h2>按地区查在售套餐</h2><ul>%s</ul></div>' % (art_li, area_li))
+
+
+def region_related(r, arts, regions, area_inbound):
+    """区域页：优先同省相邻区域，不足时用全站低入链区域补齐，再推荐主题文章。"""
+    same = [x for x in regions if x["prov"] == r["prov"] and x["slug"] != r["slug"]]
+    picked = same[:2]
+    if len(picked) < 2:
+        chosen = {x["slug"] for x in picked} | {r["slug"]}
+        extra = [x for x in regions if x["slug"] not in chosen]
+        extra.sort(key=lambda x: (area_inbound.get(x["slug"], 0), -len(x["products"])))
+        picked += extra[:2 - len(picked)]
+    for x in picked:
+        area_inbound[x["slug"]] = area_inbound.get(x["slug"], 0) + 1
+    area_li = "".join(
+        '<li><a href="/news/%s.html">%s宽带办理：%d 款在售套餐</a></li>'
+        % (x["slug"], x["name"], len(x["products"])) for x in picked)
+
+    names = {s: m["title"] for m, _ in arts for s in [m["slug"]]}
+    if len(r["products"]) >= 10:
+        topics = ["quanguo-najia-pianyi", "taocan-jiagebiao", "sanjia-bijia"]
+    elif any("融合" in (p["type"] or "") for p in r["products"]):
+        topics = ["dan-vs-ronghe", "kuandai-duoshao-qian", "taocan-zenme-xuan"]
+    else:
+        topics = ["kuandai-duoshao-qian", "taocan-zenme-xuan", "kuandai-banli"]
+    art_li = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(names[s]))
+                     for s in topics if s in names)
+    return ('<div class="related"><h2>周边地区宽带办理</h2><ul>%s</ul></div>'
+            '<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>' % (area_li, art_li))
+
+
+REDIRECT_TPL = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{city}宽带办理 - 已合并至{prov}宽带办理</title>
+<meta name="description" content="{city}与省内其他城市可办套餐一致，宽带办理说明已合并至{prov}宽带办理页面。">
+<link rel="canonical" href="{SITE}/news/{to_slug}.html">
+<meta http-equiv="refresh" content="0;url=/news/{to_slug}.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<p>{city}与省内其他城市在售套餐及放号范围相同，内容已合并至 <a href="/news/{to_slug}.html">{prov}宽带办理：在售套餐、价格与下单流程</a>。</p>
+</body>
+</html>
+"""
+
 
 def main():
-    data = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
-    products = data["products"]
-    by_prov = defaultdict(list)
-    for p in products:
-        if p["region"]:
-            by_prov[p["region"]].append(p)
-
+    regions, redirects = build_regions()
     os.makedirs(os.path.join(ROOT, "news"), exist_ok=True)
-    pages = []  # (slug, title, group, date)
+    pages = []  # (slug, title, group, kw)
 
     # 1. 通用词文章
     art_dir = os.path.join(ROOT, "content")
@@ -380,65 +548,51 @@ def main():
         arts.append((meta, body))
     arts.sort(key=lambda x: int(x[0].get("order", 99)))
 
-    for idx, (meta, body) in enumerate(arts):
-        rel = []
-        for j in range(1, 4):
-            other = arts[(idx + j) % len(arts)][0]
-            rel.append('<li><a href="/news/%s.html">%s</a></li>' % (other["slug"], html.escape(other["title"])))
-        related = ('<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>' % "".join(rel)) if rel else ""
+    # 预估每篇主题文章的基础入链（页脚 6 篇），用于相关度分发时做均衡
+    inbound = defaultdict(int)
+    for s in ("quanguo-najia-pianyi", "taocan-jiagebiao", "kuandai-duoshao-qian",
+              "sanjia-bijia", "dan-vs-ronghe", "taocan-zenme-xuan"):
+        inbound[s] += 1
+
+    for meta, body in arts:
+        related = art_related(meta["slug"], arts, regions, inbound)
         html_doc = render_article(meta, body, related)
         open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(html_doc)
         pages.append((meta["slug"], meta["title"], "guide", meta.get("kw", "")))
 
-    # 2. 城市页
-    cities = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))
-    city_targets = [
-        "重庆市", "北京市", "天津市", "上海市",
-        "成都市", "绵阳市", "德阳市", "宜宾市",
-        "济南市", "青岛市", "烟台市",
-        "长沙市", "株洲市", "衡阳市",
-        "广州市", "深圳市", "东莞市", "惠州市",
-        "杭州市", "宁波市", "温州市",
-        "南昌市", "赣州市",
-        "南宁市", "桂林市", "柳州市",
-        "福州市", "厦门市", "泉州市",
-        "海口市", "三亚市",
-        "合肥市", "芜湖市",
-        "昆明市", "曲靖市",
-        "郑州市", "洛阳市",
-        "武汉市", "咸宁市", "宜昌市",
-    ]
-    prov_of = {c["city"]: c["province"] for c in cities}
-    city_done = []
-    for city in city_targets:
-        prov = prov_of.get(city)
-        if not prov or prov not in by_prov:
-            continue
-        meta, body = build_city_article(city, prov, by_prov[prov], by_prov)
-        rel = ['<li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表：各地包年价对照</a></li>',
-               '<li><a href="/news/taocan-zenme-xuan.html">宽带套餐怎么选：四步法</a></li>',
-               '<li><a href="/news/dan-vs-ronghe.html">单宽带和融合宽带哪个划算</a></li>']
-        related = '<div class="related"><h2>继续阅读</h2><ul>%s</ul></div>' % "".join(rel)
-        doc = render_article(meta, body, related)
+    # 2. 区域页（按真实可办套餐，合并无差异城市）
+    area_inbound = defaultdict(int)
+    for r in regions:
+        meta, body, crumb = build_region_article(r, regions)
+        related = region_related(r, arts, regions, area_inbound)
+        doc = render_article(meta, body, related, crumb=crumb)
         open(os.path.join(ROOT, "news", meta["slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
-        pages.append((meta["slug"], meta["title"], "city:" + prov, meta["kw"]))
-        city_done.append((city, prov, meta["slug"]))
+        pages.append((meta["slug"], meta["title"], "city:" + r["prov"], meta["kw"]))
 
-    # 3. 列表页
+    # 3. 旧城市 URL 的静态跳转页（不进 sitemap，避免死链与重复收录）
+    for red in redirects:
+        doc = REDIRECT_TPL.format(
+            city=red["city"][:-1] if red["city"].endswith("市") else red["city"],
+            prov=short_region(red["prov"]),
+            to_slug=red["to_slug"], SITE=SITE,
+        )
+        open(os.path.join(ROOT, "news", red["from_slug"] + ".html"), "w", encoding="utf-8", newline="\n").write(doc)
+
+    # 4. 列表页
     groups = defaultdict(list)
     for slug, title, group, kw in pages:
         groups[group].append((slug, title))
-    order = ["guide"] + ["city:" + p for p in sorted({g.split(":", 1)[1] for g in groups if g.startswith("city:")},
-                                                     key=lambda x: -len(by_prov[x]))]
+    prov_order = sorted({g.split(":", 1)[1] for g in groups if g.startswith("city:")},
+                        key=lambda x: -sum(len(r["products"]) for r in regions if r["prov"] == x))
+    order = ["guide"] + ["city:" + p for p in prov_order]
     blocks = []
-    section_title = {"guide": "选套餐、比价格、看运营商"}
     for g in order:
         if g not in groups:
             continue
         if g == "guide":
-            head = section_title["guide"]
+            head = "选套餐、比价格、看运营商"
         else:
-            head = "%s各地宽带办理（按城查价）" % short_region(g.split(":", 1)[1])
+            head = "%s宽带办理（按实际放号范围核对）" % short_region(g.split(":", 1)[1])
         items = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t)) for s, t in groups[g])
         blocks.append('<div class="news-block"><h2>%s</h2><ul class="news-list">%s</ul></div>' % (head, items))
 
@@ -448,7 +602,7 @@ def main():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宽带资讯：资费、套餐对比与各地办理指南 - 优乐林宽带优选网</title>
-<meta name="description" content="宽带资费与办理指南合集：套餐价格表、千兆与300M包年价、三大运营商比价、单宽带与融合宽带对比，以及各城市宽带办理说明。">
+<meta name="description" content="宽带资费与办理指南合集：套餐价格表、千兆与300M包年价、三大运营商比价、单宽带与融合宽带对比，以及各省市按实际放号范围核对的办理说明。">
 <link rel="canonical" href="{SITE}/news/index.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
@@ -461,7 +615,7 @@ def main():
     <p class="crumb"><a href="/index.html">首页</a> / 宽带资讯</p>
     <h1>宽带资讯：资费、套餐对比与各地办理指南</h1>
     <p class="meta">共 {len(pages)} 篇 · 更新于 {TODAY}</p>
-    <p>这里按主题整理宽带相关的实用文章：先看价格怎么算，再看你所在城市能办什么。所有数字来自本站收录的 119 款在售宽带，按月更新。</p>
+    <p>这里按主题整理宽带相关的实用文章：先看价格怎么算，再看你所在城市实际能办什么。各地办理页均按套餐发货范围逐一核对，同一放号范围的城市已合并，避免看到「套城市名」的重复内容。所有数字来自本站收录的 119 款在售宽带，按月更新。</p>
     {"".join(blocks)}
     <p class="notice">※ 资费随运营商政策调整，下单前以办理页面当期说明为准。</p>
   </div>
@@ -472,7 +626,7 @@ def main():
 """
     open(os.path.join(ROOT, "news", "index.html"), "w", encoding="utf-8", newline="\n").write(list_doc)
 
-    # 4. sitemap
+    # 5. sitemap（只收录正式页面，不含跳转页）
     base = [("/", "1.0", "daily"), ("/guide.html", "0.8", "weekly"),
             ("/process.html", "0.8", "weekly"), ("/about.html", "0.5", "monthly"),
             ("/news/index.html", "0.9", "daily")]
@@ -488,8 +642,9 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + items + art_items + "</urlset>\n")
 
-    print("articles:", len(arts), "cities:", len(city_done), "total pages:", len(pages))
-    print("sitemap urls:", len(base) + len(pages))
+    print("articles:", len(arts), "regions:", len(regions), "redirects:", len(redirects),
+          "sitemap urls:", len(base) + len(pages))
+    print("article inbound:", dict(sorted(inbound.items(), key=lambda x: x[1])))
 
 
 if __name__ == "__main__":

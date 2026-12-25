@@ -9,6 +9,8 @@ import html
 import re
 from collections import defaultdict
 
+from region_logic import build_regions, short_region
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://y60.cn"
 SIZE_FILE = os.path.join(ROOT, "data", "img_sizes.json")
@@ -160,10 +162,17 @@ def main():
 
     cards = "\n".join(card_html(p, i) for i, p in enumerate(products))
 
-    # 地区聚合
+    # 地区聚合 + 区域页内链（按真实放号范围分组，与 build_articles.py 共用规则）
     by_prov = defaultdict(list)
     for p in products:
         by_prov[p["region"] or "其他"].append(p)
+    regions, _ = build_regions()
+    regions_by_prov = defaultdict(list)
+    for r in regions:
+        regions_by_prov[r["prov"]].append(r)
+    prov_page = {prov: max(rs, key=lambda x: len(x["products"]))["slug"]
+                 for prov, rs in regions_by_prov.items()}
+
     prov_rows = []
     prov_opts = []
     for prov, items in sorted(by_prov.items(), key=lambda kv: -len(kv[1])):
@@ -174,11 +183,44 @@ def main():
         isps = sorted({i["isp"] for i in items if i["isp"] != "其他"})
         speed_txt = " / ".join("%dM" % s for s in speeds) if speeds else "以页面为准"
         price_txt = ("%s 元" % num(avg_min)) if avg_min == avg_max else ("%s-%s 元" % (num(avg_min), num(avg_max)))
+        link = ('<a href="/news/%s.html"><strong>%s</strong></a>' % (prov_page[prov], html.escape(sr))
+                if prov in prov_page else "<strong>%s</strong>" % html.escape(sr))
         prov_rows.append(
-            "            <tr><td><strong>%s</strong></td><td>%d 款</td><td>%s</td><td>%s</td><td><strong>%s</strong></td></tr>"
-            % (html.escape(sr), len(items), "、".join(isps) or "—", speed_txt, price_txt)
+            "            <tr><td>%s</td><td>%d 款</td><td>%s</td><td>%s</td><td><strong>%s</strong></td></tr>"
+            % (link, len(items), "、".join(isps) or "—", speed_txt, price_txt)
         )
         prov_opts.append('            <option value="%s">%s（%d 款）</option>' % (html.escape(prov), html.escape(sr), len(items)))
+
+    # 按省市分组的区域页入口（全部 23 个正式区域页，首页直链）
+    area_blocks = []
+    for prov in sorted(regions_by_prov, key=lambda p: -sum(len(x["products"]) for x in regions_by_prov[p])):
+        rs = sorted(regions_by_prov[prov], key=lambda x: -len(x["products"]))
+        head = ("%s各地宽带办理（按实际放号范围）" % short_region(prov)) if len(rs) > 1 else ("%s宽带办理" % short_region(prov))
+        def area_label(x):
+            if x["kind"] == "city":
+                return "%s宽带办理" % x["name"]
+            return "%s（%s）宽带办理" % (short_region(x["prov"]), "、".join(
+                c[:-1] if c.endswith("市") else c for c in x["cities"]))
+        lis = "".join('<li><a href="/news/%s.html">%s：%d 款在售套餐</a></li>'
+                      % (r["slug"], html.escape(area_label(r)), len(r["products"])) for r in rs)
+        area_blocks.append('<div class="news-block"><h2>%s</h2><ul class="news-list">%s</ul></div>'
+                           % (html.escape(head), lis))
+
+    # 首页直链全部主题文章
+    art_links = []
+    art_dir = os.path.join(ROOT, "content")
+    for fn in sorted(os.listdir(art_dir)):
+        if not fn.endswith(".md"):
+            continue
+        raw = open(os.path.join(art_dir, fn), encoding="utf-8").read()
+        m = re.match(r"^---\n(.*?)\n---", raw, re.S)
+        meta = dict((k.strip(), v.strip()) for k, v in
+                    (line.split(":", 1) for line in m.group(1).split("\n") if ":" in line))
+        if meta.get("slug"):
+            art_links.append('<li><a href="/news/%s.html">%s</a></li>'
+                             % (html.escape(meta["slug"]), html.escape(meta.get("title", meta["slug"]))))
+    article_block = '<div class="news-block"><ul class="news-list">%s</ul></div>' % "".join(art_links)
+
 
     # 结构化数据：数量与清单一致，价格与页面展示的实付金额一致（不得用折算月租冒充售价）
     elements = []
@@ -212,6 +254,8 @@ def main():
         tpl.replace("{{CARDS}}", cards)
         .replace("{{REGIONROWS}}", "\n".join(prov_rows))
         .replace("{{REGIONOPTIONS}}", "\n".join(prov_opts))
+        .replace("{{AREABLOCKS}}", "\n".join(area_blocks))
+        .replace("{{ARTICLEBLOCK}}", article_block)
         .replace("{{COUNT}}", str(len(products)))
         .replace("{{PROVCOUNT}}", str(len(by_prov)))
         .replace("{{MINAVG}}", num(min(p["avg"] for p in products if p["avg"])))

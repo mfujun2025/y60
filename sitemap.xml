@@ -103,7 +103,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/chongqing-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/shanghai-kuandai-banli.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/yunnan-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -115,25 +121,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/tianjin-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/shanghai-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://y60.cn/news/chengdu-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/mianyang-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -145,49 +133,31 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://y60.cn/news/mianyang-kuandai-banli.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://y60.cn/news/yibin-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/jinan-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/tianjin-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/qingdao-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/anhui-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/yantai-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/changsha-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/zhuzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/hengyang-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/guangzhou-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/shandong-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -199,7 +169,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/dongguan-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/guangdong-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -211,115 +181,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/hangzhou-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/guangxi-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/ningbo-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/jiangxi-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/wenzhou-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/henan-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/nanchang-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/zhejiang-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/ganzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/nanning-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/guilin-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/liuzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/fuzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/xiamen-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/quanzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/haikou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/sanya-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/hefei-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/wuhu-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/kunming-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/qujing-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/zhengzhou-kuandai-banli.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://y60.cn/news/luoyang-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/hainan-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -331,13 +217,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/xianning-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/hubei-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://y60.cn/news/yichang-kuandai-banli.html</loc>
+    <loc>https://y60.cn/news/hunan-kuandai-banli.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/fujian-kuandai-banli.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/chongqing-kuandai-banli.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
