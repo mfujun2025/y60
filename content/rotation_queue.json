@@ -1,0 +1,177 @@
+{
+  "daily_count": 3,
+  "cursor": 3,
+  "round": 1,
+  "created": "2026-12-25",
+  "items": [
+    {
+      "kw": "XX宽带办理",
+      "slug": "kuandai-banli",
+      "category": "general",
+      "type": "pattern",
+      "last_run": "2026-12-25",
+      "rounds": 1
+    },
+    {
+      "kw": "XX宽带多少钱",
+      "slug": "kuandai-duoshao-qian",
+      "category": "general",
+      "type": "pattern",
+      "last_run": "2026-12-25",
+      "rounds": 1
+    },
+    {
+      "kw": "宽带套餐价格表",
+      "slug": "taocan-jiagebiao",
+      "category": "general",
+      "type": "exact",
+      "last_run": "2026-12-25",
+      "rounds": 1
+    },
+    {
+      "kw": "千兆宽带包年多少钱",
+      "slug": "qianzhao-baonian",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "300M宽带一年多少钱",
+      "slug": "300m-yinian",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "电信联通移动宽带哪个便宜",
+      "slug": "sanjia-bijia",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "全国宽带哪家便宜",
+      "slug": "quanguo-najia-pianyi",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "单宽带和融合宽带哪个划算",
+      "slug": "dan-vs-ronghe",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "广电宽带怎么样",
+      "slug": "guangdian-kuandai",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "长城宽带怎么样",
+      "slug": "changcheng-kuandai",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "宽带套餐怎么选",
+      "slug": "taocan-zenme-xuan",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "宽带月费一般多少",
+      "slug": "yuefei-yiban-duoshao",
+      "category": "general",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "企业宽带怎么办理",
+      "slug": "qiye-kuandai-banli",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "企业宽带多少钱一年",
+      "slug": "qiye-kuandai-duoshao",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "固定IP宽带多少钱",
+      "slug": "guding-ip-kuandai",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "公网IP怎么申请",
+      "slug": "gongwang-ip-shenqing",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "宽带和专线有什么区别",
+      "slug": "kuandai-vs-zhuanxian",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "企业专线多少钱",
+      "slug": "qiye-zhuanxian-duoshao",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "商铺宽带安装",
+      "slug": "shangpu-kuandai-anzhuang",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "监控回传用宽带还是专线",
+      "slug": "jiankong-huichuan",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    },
+    {
+      "kw": "酒店宾馆宽带接入",
+      "slug": "jiudian-kuandai-jieru",
+      "category": "business",
+      "type": "exact",
+      "last_run": null,
+      "rounds": 0
+    }
+  ],
+  "updated": "2026-12-25"
+}
