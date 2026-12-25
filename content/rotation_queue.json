@@ -1,6 +1,6 @@
 {
   "daily_count": 3,
-  "cursor": 6,
+  "cursor": 9,
   "round": 1,
   "created": "2026-12-25",
   "items": [
@@ -57,24 +57,24 @@
       "slug": "quanguo-najia-pianyi",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "单宽带和融合宽带哪个划算",
       "slug": "dan-vs-ronghe",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "广电宽带怎么样",
       "slug": "guangdian-kuandai",
       "category": "general",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-26",
+      "rounds": 1
     },
     {
       "kw": "长城宽带怎么样",
