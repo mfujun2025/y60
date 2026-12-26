@@ -701,7 +701,7 @@ def recent_updates_block(arts):
     if not days:
         return ""
     titles = {m["slug"]: m["title"] for m, _ in arts}
-    out = ['<div class="update-log"><h2>最近更新 <small>每日 3 篇长尾词 · 按日期可核对</small></h2>']
+    out = ['<div class="update-log"><h2>最近更新</h2>']
     for i, rec in enumerate(days):
         lis = []
         for it in rec["items"]:
