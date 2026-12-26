@@ -3,10 +3,11 @@
 """优乐林宽带优选网 文章与区域页构建
 用法：python build_articles.py
 输入：content/*.md、data/products.json、data/regions.json、region_logic.py
-输出：news/*.html、news/index.html、sitemap.xml
+输出：news/*.html、news/index.html、news/index-N.html、sitemap.xml
 """
 import html
 import json
+import math
 import os
 import re
 from collections import defaultdict
@@ -720,6 +721,67 @@ def recent_updates_block(arts):
     return "\n".join(out)
 
 
+def paginate_blocks(blocks, per_page=16, max_items=24):
+    """按整组均衡分配到若干页，保持分组顺序且不把一组拆散。"""
+    counts = [b[1] for b in blocks]
+    total = sum(counts)
+    n_pages = max(1, math.ceil(total / per_page))
+    if n_pages == 1:
+        return [blocks]
+    target = total / n_pages
+    n = len(blocks)
+    inf = float("inf")
+    dp = [[inf] * (n_pages + 1) for _ in range(n + 1)]
+    par = [[-1] * (n_pages + 1) for _ in range(n + 1)]
+    dp[0][0] = 0
+    for p in range(1, n_pages + 1):
+        for j in range(1, n + 1):
+            s = 0
+            for i in range(j, 0, -1):
+                s += counts[i - 1]
+                if s > max_items:
+                    break
+                if dp[i - 1][p - 1] < inf:
+                    cost = dp[i - 1][p - 1] + (s - target) ** 2
+                    if cost < dp[j][p]:
+                        dp[j][p] = cost
+                        par[j][p] = i - 1
+    if dp[n][n_pages] == inf:
+        return [blocks]
+    out = []
+    j, p = n, n_pages
+    while p > 0:
+        i = par[j][p]
+        out.append(blocks[i:j])
+        j, p = i, p - 1
+    return list(reversed(out))
+
+
+def list_url(page):
+    return "/news/index.html" if page == 1 else "/news/index-%d.html" % page
+
+
+def pagination_nav(page, n_pages):
+    if n_pages <= 1:
+        return ""
+    parts = ['<nav class="pagination" aria-label="资讯列表分页">']
+    if page > 1:
+        parts.append('<a class="pg-step" href="%s" rel="prev">上一页</a>' % list_url(page - 1))
+    else:
+        parts.append('<span class="pg-step disabled">上一页</span>')
+    for p in range(1, n_pages + 1):
+        if p == page:
+            parts.append('<span class="pg-num current" aria-current="page">%d</span>' % p)
+        else:
+            parts.append('<a class="pg-num" href="%s">%d</a>' % (list_url(p), p))
+    if page < n_pages:
+        parts.append('<a class="pg-step" href="%s" rel="next">下一页</a>' % list_url(page + 1))
+    else:
+        parts.append('<span class="pg-step disabled">下一页</span>')
+    parts.append("</nav>")
+    return "\n".join(parts)
+
+
 def ranking_box(ranking_pages, slugs):
     by_slug = {m["slug"]: m["title"] for m, _, _ in ranking_pages}
     lis = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(by_slug[s]))
@@ -919,16 +981,31 @@ def main():
         else:
             head = "%s宽带办理（按实际放号范围核对）" % short_region(g.split(":", 1)[1])
         items = "".join('<li><a href="/news/%s.html">%s</a></li>' % (s, html.escape(t)) for s, t in groups[g])
-        blocks.append('<div class="news-block"><h2>%s</h2><ul class="news-list">%s</ul></div>' % (head, items))
+        blocks.append(('<div class="news-block"><h2>%s</h2><ul class="news-list">%s</ul></div>' % (head, items),
+                       len(groups[g])))
 
-    list_doc = f"""<!DOCTYPE html>
+    paged = paginate_blocks(blocks, per_page=16)
+    n_pages = len(paged)
+    for page, page_blocks in enumerate(paged, 1):
+        url = list_url(page)
+        page_title = ("宽带资讯：资费、套餐对比与各地办理指南 - 优乐林宽带优选网"
+                      if page == 1 else
+                      "宽带资讯（第%d页）：资费与各地办理指南 - 优乐林宽带优选网" % page)
+        page_desc = ("宽带资费与办理指南合集：套餐价格表、千兆与300M包年价、三大运营商比价、单宽带与融合宽带对比，以及各省市按实际放号范围核对的办理说明。"
+                     if page == 1 else
+                     "宽带资讯列表第%d页：按主题与省市分组整理的资费对比、套餐选择与各地按实际放号范围核对的宽带办理指南，共 %d 篇。" % (page, len(pages)))
+        intro = ("这里按主题整理宽带相关的实用文章：先看价格怎么算，再看你所在城市实际能办什么。各地办理页均按套餐发货范围逐一核对，同一放号范围的城市已合并，避免看到「套城市名」的重复内容。所有数字来自本站收录的 119 款在售宽带，按月更新。"
+                 if page == 1 else
+                 '本页继续展示宽带资讯列表（第 %d / %d 页），按省市分组列出办理页与价格页，均按套餐实际放号范围核对。可返回<a href="%s">第一页</a>查看最新更新与主题指南。'
+                 % (page, n_pages, list_url(1)))
+        list_doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>宽带资讯：资费、套餐对比与各地办理指南 - 优乐林宽带优选网</title>
-<meta name="description" content="宽带资费与办理指南合集：套餐价格表、千兆与300M包年价、三大运营商比价、单宽带与融合宽带对比，以及各省市按实际放号范围核对的办理说明。">
-<link rel="canonical" href="{SITE}/news/index.html">
+<title>{page_title}</title>
+<meta name="description" content="{page_desc}">
+<link rel="canonical" href="{SITE}{url}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/extra.css">
@@ -937,12 +1014,13 @@ def main():
 {HEADER}
 <main class="page">
   <div class="container prose">
-    <p class="crumb"><a href="/index.html">首页</a> / 宽带资讯</p>
+    <p class="crumb"><a href="/index.html">首页</a> / <a href="/news/index.html">宽带资讯</a>{"" if page == 1 else " / 第%d页" % page}</p>
     <h1>宽带资讯：资费、套餐对比与各地办理指南</h1>
-    <p class="meta">共 {len(pages)} 篇 · 更新于 {TODAY}</p>
-    <p>这里按主题整理宽带相关的实用文章：先看价格怎么算，再看你所在城市实际能办什么。各地办理页均按套餐发货范围逐一核对，同一放号范围的城市已合并，避免看到「套城市名」的重复内容。所有数字来自本站收录的 119 款在售宽带，按月更新。</p>
-    {recent_updates_block(arts)}
-    {"".join(blocks)}
+    <p class="meta">共 {len(pages)} 篇 · 第 {page} / {n_pages} 页 · 更新于 {TODAY}</p>
+    <p>{intro}</p>
+    {recent_updates_block(arts) if page == 1 else ""}
+    {"".join(b for b, _ in page_blocks)}
+    {pagination_nav(page, n_pages)}
     <p class="notice">※ 资费随运营商政策调整，下单前以办理页面当期说明为准。</p>
   </div>
 </main>
@@ -950,12 +1028,18 @@ def main():
 </body>
 </html>
 """
-    open(os.path.join(ROOT, "news", "index.html"), "w", encoding="utf-8", newline="\n").write(list_doc)
+        open(os.path.join(ROOT, "news", os.path.basename(url)), "w", encoding="utf-8", newline="\n").write(list_doc)
+
+    # 清理分页减少后遗留的旧分页文件
+    for fn in os.listdir(os.path.join(ROOT, "news")):
+        if re.fullmatch(r"index-\d+\.html", fn) and fn not in {"index-%d.html" % p for p in range(2, n_pages + 1)}:
+            os.remove(os.path.join(ROOT, "news", fn))
 
     # 5. sitemap（只收录正式页面，不含跳转页）
     base = [("/", "1.0", "daily"), ("/guide.html", "0.8", "weekly"),
             ("/process.html", "0.8", "weekly"), ("/about.html", "0.5", "monthly"),
             ("/news/index.html", "0.9", "daily")]
+    base += [("/news/index-%d.html" % p, "0.8", "daily") for p in range(2, n_pages + 1)]
     items = "".join(
         '  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n'
         % (SITE, loc, TODAY, freq, prio) for loc, prio, freq in base

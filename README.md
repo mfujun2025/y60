@@ -27,7 +27,7 @@
 | `assets/main.js` | 筛选 / 排序 / 分页加载 / 移动端菜单 |
 | `templates/home.html` | 首页模板（含 `{{CARDS}}` 等占位符） |
 | `build.py` | 渲染 `index.html` 与基础 `sitemap.xml`（含全量 ItemList 结构化数据、首屏图片优先加载、区域页与榜单页内链） |
-| `build_articles.py` | 渲染 `content/*.md` → `news/*.html`、区域页、数据榜单页、旧城市页跳转页、`news/index.html`，并重写完整 sitemap |
+| `build_articles.py` | 渲染 `content/*.md` → `news/*.html`、区域页、价格页、数据榜单页、旧城市页跳转页、分页列表 `news/index.html` 与 `news/index-N.html`，并重写完整 sitemap |
 | `region_logic.py` | 按套餐发货范围过滤城市可办套餐，并合并可办清单一致的城市（首页与文章共用） |
 | `rankings.py` | 由 `data/products.json` 自动生成 3 个年度最低价数据榜单页（含 Dataset schema） |
 | `verify_p1.py` | 发布前量化验收：相似度、内链分布、结构化数据、sitemap、跳转页 |
@@ -89,7 +89,7 @@ git add 具体文件 && git commit -m "更新宽带数据/新增文章" && git p
    ```
 
 2. 正文规则：全文只有一个 `##` 以下的层级（H1 由模板生成，取自 title）；每节回答一个问题；首段 100 字内出现主关键词；主关键词密度 1%-2%；数字以 `data/products.json` 实算为准。
-3. 跑 `python build_articles.py`，页面输出到 `news/<slug>.html`，并自动进 `news/index.html` 与 sitemap。
+3. 跑 `python build_articles.py`，页面输出到 `news/<slug>.html`，并自动按分组均衡分配进 `news/index.html`（第 1 页，含「最近更新」）与 `news/index-N.html`，每页独立 canonical、上下页导航并纳入 sitemap。
 4. 在 `content/y60-SEO词库.csv` 里把对应词的「状态」改为 `已发布`，填上 slug 与 URL。
 
 ## 区域页与数据榜单

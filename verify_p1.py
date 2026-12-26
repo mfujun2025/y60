@@ -21,7 +21,8 @@ reg_slugs = {r["slug"] for r in regions}
 art_slugs = {os.path.basename(f)[:-3] for f in glob.glob("content/*.md")}
 red_slugs = {r["from_slug"] for r in redirects}
 rank_slugs = {m["slug"] for m, _, _ in rankings.build_rankings()}
-formal = reg_slugs | art_slugs | rank_slugs
+price_slugs = {os.path.basename(f)[:-5] for f in glob.glob("news/*-kuandai-duoshao.html")}
+formal = reg_slugs | art_slugs | rank_slugs | price_slugs
 
 # 1) 区域页正文相似度（去掉表格数字和地区名后按文本 token 比较，同时给出去地区名版本）
 def clean_text(path):
@@ -87,7 +88,7 @@ print("schema: Article %d, BreadcrumbList %d, FAQPage %d, Dataset %d" % (art_n, 
 tree = ET.parse("sitemap.xml")
 locs = [e.text for e in tree.getroot().iter() if e.tag.endswith("loc")]
 sm_slugs = {u.rsplit("/", 1)[-1][:-5] for u in locs
-            if "/news/" in u and u.endswith(".html") and not u.endswith("/index.html")}
+            if "/news/" in u and u.endswith(".html") and not re.search(r"/index(?:-\d+)?\.html$", u)}
 print("sitemap", len(locs), "正式 news 页", len(formal),
       "缺失", sorted(formal - sm_slugs),
       "多余", sorted(sm_slugs - formal))

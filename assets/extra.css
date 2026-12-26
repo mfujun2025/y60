@@ -135,3 +135,14 @@
   .update-day{flex-direction:column;gap:6px}
   .update-date{flex:none}
 }
+
+/* 资讯列表分页 */
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 32px}
+.pagination a,.pagination span{display:inline-block;min-width:36px;text-align:center;padding:7px 12px;font-size:14px;border:1px solid #dce7fb;border-radius:8px;background:#fff;color:#31465f;text-decoration:none;line-height:1.4}
+.pagination a:hover{color:var(--brand);border-color:var(--brand)}
+.pagination .current{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.pagination .disabled{opacity:.45;cursor:default}
+@media (max-width:760px){
+  .pagination{gap:6px}
+  .pagination a,.pagination span{min-width:32px;padding:6px 9px;font-size:13px}
+}
