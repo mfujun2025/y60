@@ -937,9 +937,10 @@ def main():
         pages.append((meta["slug"], meta["title"], "city:" + r["prov"], meta["kw"]))
         price_slugs.add(meta["slug"])
 
-    # 清理已不再生成的价格页，避免孤儿文件
+    # 清理已不再生成的价格页，避免孤儿文件（排除同名后缀的主题文章）
+    art_slugs = {m["slug"] for m, _ in arts}
     for fn in os.listdir(os.path.join(ROOT, "news")):
-        if fn.endswith("-kuandai-duoshao.html") and fn[:-5] not in price_slugs:
+        if fn.endswith("-kuandai-duoshao.html") and fn[:-5] not in price_slugs and fn[:-5] not in art_slugs:
             os.remove(os.path.join(ROOT, "news", fn))
 
     # 2b. 数据榜单页（随 data/products.json 自动更新，带 Dataset schema）
