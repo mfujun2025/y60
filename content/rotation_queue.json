@@ -1,6 +1,6 @@
 {
   "daily_count": 3,
-  "cursor": 12,
+  "cursor": 15,
   "round": 1,
   "created": "2026-12-25",
   "items": [
@@ -105,24 +105,24 @@
       "slug": "qiye-kuandai-banli",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-28",
+      "rounds": 1
     },
     {
       "kw": "企业宽带多少钱一年",
       "slug": "qiye-kuandai-duoshao",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-28",
+      "rounds": 1
     },
     {
       "kw": "固定IP宽带多少钱",
       "slug": "guding-ip-kuandai",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-28",
+      "rounds": 1
     },
     {
       "kw": "公网IP怎么申请",
@@ -173,5 +173,5 @@
       "rounds": 0
     }
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }

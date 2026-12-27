@@ -74,5 +74,24 @@
         "slug": "yuefei-yiban-duoshao"
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "round": 1,
+    "cursor": 12,
+    "items": [
+      {
+        "kw": "企业宽带怎么办理",
+        "slug": "qiye-kuandai-banli"
+      },
+      {
+        "kw": "企业宽带多少钱一年",
+        "slug": "qiye-kuandai-duoshao"
+      },
+      {
+        "kw": "固定IP宽带多少钱",
+        "slug": "guding-ip-kuandai"
+      }
+    ]
   }
 ]
