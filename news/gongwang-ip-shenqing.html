@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公网IP怎么申请：动态与静态公网地址获取流程</title>
+<meta name="description" content="公网IP分动态与静态两类，家用宽带多为动态甚至内网地址。本文说明如何自查IP类型、向运营商申请公网IP的条件、材料与端口备案注意事项。">
+<meta name="keywords" content="公网IP怎么申请">
+<link rel="canonical" href="https://y60.cn/news/gongwang-ip-shenqing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="优乐林宽带优选网">
+<meta property="og:title" content="公网IP怎么申请：动态与静态公网地址获取流程">
+<meta property="og:description" content="公网IP分动态与静态两类，家用宽带多为动态甚至内网地址。本文说明如何自查IP类型、向运营商申请公网IP的条件、材料与端口备案注意事项。">
+<meta property="og:url" content="https://y60.cn/news/gongwang-ip-shenqing.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/extra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","headline":"公网IP怎么申请：动态与静态公网地址获取流程","description":"公网IP分动态与静态两类，家用宽带多为动态甚至内网地址。本文说明如何自查IP类型、向运营商申请公网IP的条件、材料与端口备案注意事项。","datePublished":"2026-12-25","dateModified":"2026-12-29","author":{"@type":"Organization","name":"优乐林宽带优选网"},"publisher":{"@type":"Organization","name":"优乐林宽带优选网"},"mainEntityOfPage":"https://y60.cn/news/gongwang-ip-shenqing.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://y60.cn/"},{"@type":"ListItem","position":2,"name":"宽带资讯","item":"https://y60.cn/news/index.html"},{"@type":"ListItem","position":3,"name":"公网IP怎么申请","item":"https://y60.cn/news/gongwang-ip-shenqing.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"申请公网 IP 要额外收费吗？","acceptedAnswer":{"@type":"Answer","text":"动态公网 IP 在多数地区不单独收费（政策因省市而异，以运营商当期口径为准）；静态公网 IP 通常按月按个计费，并绑定政企或专线套餐。"}},{"@type":"Question","name":"有公网 IP 为什么还是连不上？","acceptedAnswer":{"@type":"Answer","text":"常见原因有三：光猫处于路由模式未做桥接或端口映射、运营商封堵了目标端口、本机防火墙拦截。先排查链路再判断是否要申请端口解封或改线路类型。"}},{"@type":"Question","name":"企业宽带报价单必须写清哪几项？","acceptedAnswer":{"@type":"Answer","text":"至少写清：下行/上行速率、是否独享、静态公网 IP 个数与费用、一次性安装调测费、设备买断或押金、含税口径与票种、SLA 故障响应与赔付、合约期与提前退网条款。只给一个「月租数字」无法比价。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="/index.html"><span class="logo-mark">优</span><span>优乐林宽带优选网<small>Y60.CN</small></span></a>
+    <button class="nav-toggle" aria-label="展开菜单">☰</button>
+    <nav class="nav-links">
+      <a href="/index.html">首页</a>
+      <a href="/index.html#packages">宽带套餐</a>
+      <a href="/news/index.html">宽带资讯</a>
+      <a href="/guide.html">怎么选宽带</a>
+      <a href="/process.html">办理流程</a>
+      <a href="/about.html">关于我们</a>
+      <a class="nav-cta" href="/index.html#packages">立即办理</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="container prose">
+    <p class="crumb"><a href="/index.html">首页</a> / <a href="/news/index.html">宽带资讯</a> / 公网IP怎么申请</p>
+    <h1>公网IP怎么申请：动态与静态公网地址获取流程</h1>
+    <p class="meta">更新于 2026-12-29 · 数据口径：本站 119 款在售宽带，按实际发货范围核对</p>
+<p>先分清一个常见误会：<strong>公网 IP 不是「申请一个固定地址」这么简单</strong>。它分「动态公网 IP」和「静态公网 IP」两种，前者通常可申请开通，后者需要政企线路或专线资源。搞错目标，会白跑一趟营业厅。</p>
+<h2>第一步：自查当前是不是公网 IP</h2>
+<ul><li>在路由器后台看 WAN 口获取的地址，与浏览器搜索「IP 地址」看到的出口地址比对：一致则大概率是公网 IP；若路由器 WAN 口是 10.x、172.16-31.x、192.168.x、100.64-127.x 或 169.254.x，就是内网地址（CGNAT）。</li><li>注意：部分家用宽带虽显示公网 IP，但 80、443、21 等端口被默认封堵，实际仍无法对外建站。</li></ul>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>地址是否变化</th><th>常见获取方式</th><th>适合用途</th></tr></thead><tbody><tr><td>内网 IP（CGNAT）</td><td>无关</td><td>默认分配</td><td>普通上网、云中转监控</td></tr><tr><td>动态公网 IP</td><td>重拨后可能变</td><td>向运营商客服/政企渠道申请开通</td><td>远程桌面、NAS、DDNS 访问</td></tr><tr><td>静态公网 IP</td><td>长期固定</td><td>政企宽带或专线套餐配给</td><td>官网、VPN、监控平台、对外服务</td></tr></tbody></table></div>
+<h2>动态公网 IP 怎么申请</h2>
+<ol><li><strong>确认所在运营商是否开放</strong>：不同省市策略不同，部分运营商已对家用宽带收紧公网 IP 发放，需先致电客服或政企客户经理核实。</li><li><strong>说明真实用途</strong>：常见受理理由是远程访问 NAS、家庭监控、自用水电/环境数据采集等；涉及经营性对外服务，一般会被引导到政企套餐。</li><li><strong>实名与合规承诺</strong>：机主身份核验、禁止搭建未备案网站或违规服务，部分区域需要签署使用承诺书。</li><li><strong>生效与验证</strong>：开通后重启光猫与路由器重新拨号，再核对 WAN 口地址与出口地址是否一致。</li></ol>
+<h2>静态公网 IP 怎么申请</h2>
+<p>静态 IP 随政企宽带或专线办理，不能单独在个人宽带上购买。材料、合同口径与费用构成见<a href="https://y60.cn/news/guding-ip-kuandai.html">固定IP宽带多少钱</a>与<a href="https://y60.cn/news/qiye-kuandai-banli.html">企业宽带怎么办理</a>。申请时需明确 IP 数量、是否支持域名备案、是否开放所需端口。</p>
+<h2>本期在售数据核对</h2>
+<p>截至 2026-12-29（数据样本采集于 2026-12-25），本站收录 <strong>119 款</strong>在售宽带、覆盖 <strong>17 个省市</strong>，折算月租 10-139.3 元/月。最低一档为「重庆广电单宽带360元包3年100M」（实付 360 元包 3 年，折合 10 元/月）；按速率看最低折算月租：100M 10 元、200M 15 元、300M 20 元、500M 25 元、1000M 30 元。以上为家用/共享带宽口径，企业宽带、固定 IP 与专线的实际报价以运营商政企渠道当期书面报价为准。</p>
+<h2>拿到公网 IP 之后要做的三件事</h2>
+<ol><li><strong>改掉弱口令</strong>：公网暴露后，路由器管理后台、NAS、摄像头默认密码是最大风险，务必改强密码并关闭不必要的管理端口外网访问。</li><li><strong>配防火墙与白名单</strong>：只放行业务必需端口，远程管理优先用 VPN 或白名单，别直接暴露 3389、22 等端口。</li><li><strong>域名与备案</strong>：在中国大陆用域名对外提供 Web 服务需完成 ICP 备案；动态 IP 可配 DDNS，但要接受重拨后的短暂不可达。</li></ol>
+<h2>常见问题</h2>
+<h3>申请公网 IP 要额外收费吗？</h3>
+<p>动态公网 IP 在多数地区不单独收费（政策因省市而异，以运营商当期口径为准）；静态公网 IP 通常按月按个计费，并绑定政企或专线套餐。</p>
+<h3>有公网 IP 为什么还是连不上？</h3>
+<p>常见原因有三：光猫处于路由模式未做桥接或端口映射、运营商封堵了目标端口、本机防火墙拦截。先排查链路再判断是否要申请端口解封或改线路类型。</p>
+<h3>企业宽带报价单必须写清哪几项？</h3>
+<p>至少写清：下行/上行速率、是否独享、静态公网 IP 个数与费用、一次性安装调测费、设备买断或押金、含税口径与票种、SLA 故障响应与赔付、合约期与提前退网条款。只给一个「月租数字」无法比价。</p>
+<h2>下一步</h2>
+<ul><li>固定 IP 费用与条件：<a href="https://y60.cn/news/guding-ip-kuandai.html">固定IP宽带多少钱</a></li><li>家用在售套餐速查：<a href="https://y60.cn/#packages">在售宽带列表</a></li><li>企业线路选型：<a href="https://y60.cn/news/kuandai-vs-zhuanxian.html">宽带和专线有什么区别</a></li></ul>
+<div class="related"><h2>继续阅读</h2><ul><li><a href="/news/qiye-kuandai-banli.html">企业宽带怎么办理：材料、流程与避坑清单</a></li><li><a href="/news/kuandai-vs-zhuanxian.html">宽带和专线有什么区别：带宽、SLA、IP与价格对照</a></li><li><a href="/news/kuandai-banli.html">宽带办理全流程：怎么选、在哪下单、多久装好</a></li></ul></div><div class="related"><h2>按地区查在售套餐</h2><ul><li><a href="/news/chongqing-kuandai-banli.html">重庆宽带办理：23 款在售套餐</a></li><li><a href="/news/beijing-kuandai-banli.html">北京宽带办理：13 款在售套餐</a></li></ul></div><div class="related"><h2>2026 数据榜单（自动更新）</h2><ul><li><a href="/news/2026-kuandai-zuijia-top10.html">2026 全国最便宜宽带 TOP10：119 款折算月租实测，最低 10 元/月</a></li><li><a href="/news/2026-kuandai-fenshengshi-zuijia.html">2026 17 省市宽带最低价对照：各省最便宜套餐与折算月租</a></li></ul></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>优乐林宽带优选网</h4>
+        <p>整理各地在售的单宽带与融合宽带，把折算月租、调试费、合约期和光猫归属写清楚，帮你下单前少踩坑。</p>
+        <p class="small">域名：y60.cn · 数据更新于 2026-12-25</p>
+      </div>
+      <div>
+        <h4>热门阅读</h4>
+        <ul>
+          <li><a href="/news/quanguo-najia-pianyi.html">全国宽带哪家便宜</a></li>
+          <li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表</a></li>
+          <li><a href="/news/kuandai-duoshao-qian.html">宽带多少钱一个月</a></li>
+          <li><a href="/news/sanjia-bijia.html">电信联通移动宽带比价</a></li>
+          <li><a href="/news/dan-vs-ronghe.html">单宽带和融合宽带哪个划算</a></li>
+          <li><a href="/news/taocan-zenme-xuan.html">宽带套餐怎么选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="/index.html#packages">在售宽带列表</a></li>
+          <li><a href="/news/index.html">宽带资讯与各地办理</a></li>
+          <li><a href="/process.html">办理流程</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 优乐林宽带优选网 · 数据更新于 2026-12-25</span>
+      <span>本站仅提供套餐信息展示，宽带业务由对应运营商受理与安装</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" aria-label="回到顶部">↑</button>
+<script src="/assets/main.js"></script>
+</body>
+</html>
