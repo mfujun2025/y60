@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒店宾馆宽带接入：客房WiFi覆盖与组网方案</title>
+<meta name="description" content="酒店宽带要同时兼顾客房WiFi覆盖、多终端并发、收银与监控隔离以及公网出口管理。本文对比光纤+AC/AP、FTTR与分线入户方案，附施工与验收要点。">
+<meta name="keywords" content="酒店宾馆宽带接入">
+<link rel="canonical" href="https://y60.cn/news/jiudian-kuandai-jieru.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="优乐林宽带优选网">
+<meta property="og:title" content="酒店宾馆宽带接入：客房WiFi覆盖与组网方案">
+<meta property="og:description" content="酒店宽带要同时兼顾客房WiFi覆盖、多终端并发、收银与监控隔离以及公网出口管理。本文对比光纤+AC/AP、FTTR与分线入户方案，附施工与验收要点。">
+<meta property="og:url" content="https://y60.cn/news/jiudian-kuandai-jieru.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/extra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Article","headline":"酒店宾馆宽带接入：客房WiFi覆盖与组网方案","description":"酒店宽带要同时兼顾客房WiFi覆盖、多终端并发、收银与监控隔离以及公网出口管理。本文对比光纤+AC/AP、FTTR与分线入户方案，附施工与验收要点。","datePublished":"2026-12-25","dateModified":"2026-12-30","author":{"@type":"Organization","name":"优乐林宽带优选网"},"publisher":{"@type":"Organization","name":"优乐林宽带优选网"},"mainEntityOfPage":"https://y60.cn/news/jiudian-kuandai-jieru.html","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://y60.cn/"},{"@type":"ListItem","position":2,"name":"宽带资讯","item":"https://y60.cn/news/index.html"},{"@type":"ListItem","position":3,"name":"酒店宾馆宽带接入","item":"https://y60.cn/news/jiudian-kuandai-jieru.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"酒店宽带按房间数买带宽够吗？","acceptedAnswer":{"@type":"Answer","text":"不够准确。应按「并发终端数 × 单终端速率」估算，并区分住客上网与酒店业务/监控的负载。住客网可适度超售，收银、门锁、监控网必须留足余量并做隔离。"}},{"@type":"Question","name":"住客网需要实名认证吗？","acceptedAnswer":{"@type":"Answer","text":"按各地公安机关对公共场所无线上网的安全管理要求，多数地区需要住客身份认证或房号/手机号认证并留存日志。上线前与当地运营商或属地管理要求确认具体实现方式。"}},{"@type":"Question","name":"SLA 里的可用性和赔付怎么理解？","acceptedAnswer":{"@type":"Answer","text":"可用性（如 99.5%、99.9%）按合同约定口径统计，通常扣除计划维护；赔付多为减免当月部分月租或服务时长，且常有上限。签之前把「响应时间」和「修复时间」分别写进条款。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="/index.html"><span class="logo-mark">优</span><span>优乐林宽带优选网<small>Y60.CN</small></span></a>
+    <button class="nav-toggle" aria-label="展开菜单">☰</button>
+    <nav class="nav-links">
+      <a href="/index.html">首页</a>
+      <a href="/index.html#packages">宽带套餐</a>
+      <a href="/news/index.html">宽带资讯</a>
+      <a href="/guide.html">怎么选宽带</a>
+      <a href="/process.html">办理流程</a>
+      <a href="/about.html">关于我们</a>
+      <a class="nav-cta" href="/index.html#packages">立即办理</a>
+    </nav>
+  </div>
+</header>
+<main class="page">
+  <div class="container prose">
+    <p class="crumb"><a href="/index.html">首页</a> / <a href="/news/index.html">宽带资讯</a> / 酒店宾馆宽带接入</p>
+    <h1>酒店宾馆宽带接入：客房WiFi覆盖与组网方案</h1>
+    <p class="meta">更新于 2026-12-30 · 数据口径：本站 119 款在售宽带，按实际发货范围核对</p>
+<p>酒店和宾馆的宽带，难点不在「拉一条线」，而在<strong>几十上百间客房、每间 3-6 台设备同时在线，还要让收银、监控、办公与住客网络互不干扰</strong>。家用路由器堆在弱电间，基本撑不过入住高峰。</p>
+<h2>常见三种接入方案</h2>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>架构</th><th>优点</th><th>局限</th><th>适用规模</th></tr></thead><tbody><tr><td>光纤入户 + AC 控制器 + 面板 AP</td><td>一条企业宽带做出口，每层/每几间布 AP</td><td>统一 SSID、漫游切换、易管理</td><td>需预埋网线、前期布线成本高</td><td>20 间以上、新装或翻新</td></tr><tr><td>FTTR（光纤到房间）</td><td>光纤直达各房间从光猫</td><td>单间带宽高、衰减小</td><td>分光器与从设备成本、点位灵活性受限</td><td>中高端酒店、改造预算充足</td></tr><tr><td>分线/多宽带 + 独立路由</td><td>按楼层或区域各拉宽带</td><td>单区域故障不影响其他楼层</td><td>管理分散、无法统一漫游与计费</td><td>小型宾馆、老楼无法布线</td></tr></tbody></table></div>
+<p>无论哪种方案，<strong>出口带宽要按并发终端估算而不是按房间数</strong>：按每间 2-4 台活跃设备、每台 2-5Mbps 峰值估算，再留 30% 余量；同时重点关注上行，住客视频通话、云办公与监控回传都吃上行。</p>
+<h2>本期在售数据核对</h2>
+<p>截至 2026-12-30（数据样本采集于 2026-12-25），本站收录 <strong>119 款</strong>在售宽带、覆盖 <strong>17 个省市</strong>，折算月租 10-139.3 元/月。最低一档为「重庆广电单宽带360元包3年100M」（实付 360 元包 3 年，折合 10 元/月）；按速率看最低折算月租：100M 10 元、200M 15 元、300M 20 元、500M 25 元、1000M 30 元。以上为家用/共享带宽口径，企业宽带、固定 IP 与专线的实际报价以运营商政企渠道当期书面报价为准。</p>
+<h2>网络分段：必须先画好的四类网段</h2>
+<ol><li><strong>住客网</strong>：无线为主，做客户端隔离（AP 间隔离），禁止互相访问，限制对内网管理地址的访问。</li><li><strong>酒店业务网</strong>：PMS/收银、门锁、自助入住机，独立 VLAN，优先保障带宽，不与住客混跑。</li><li><strong>监控与设备网</strong>：摄像头、NVR、门禁、电话交换机，独立 VLAN，仅在需要时开放总部远程访问。</li><li><strong>管理网</strong>：AC、AP、交换机管理地址，仅限运维终端访问，改掉默认口令并开启日志。</li></ol>
+<p>一套「一条宽带到底」的网络，住客手机一旦感染病毒就可能横向扫到收银机，这是酒店网络最常见的安全事故来源。</p>
+<h2>施工与验收要点</h2>
+<ul><li><strong>布线前置</strong>：装修水电阶段把网线预埋到每间客房的 AP 点位，优先六类线；老楼改造走走廊桥架要做金属管保护与隐蔽美化。</li><li><strong>AP 点位</strong>：按墙体材质与房间面积布点，避免隔两堵承重墙仍共用一台 AP；电梯与楼梯间可单独补点。</li><li><strong>出口与固定 IP</strong>：官网、预订系统对接、监控总部回传需要稳定出口时，配企业宽带或政企线路 + 固定 IP，见<a href="https://y60.cn/news/guding-ip-kuandai.html">固定IP宽带多少钱</a>。</li><li><strong>验收测试</strong>：逐间测信号强度与漫游切换，高峰满住时测收银响应与视频通话，记录丢包与延迟；保留拓扑图与设备清单便于报障。</li></ul>
+<p>费用构成与合同核对见<a href="https://y60.cn/news/qiye-kuandai-duoshao.html">企业宽带多少钱一年</a>；办理材料见<a href="https://y60.cn/news/qiye-kuandai-banli.html">企业宽带怎么办理</a>。</p>
+<h2>常见问题</h2>
+<h3>酒店宽带按房间数买带宽够吗？</h3>
+<p>不够准确。应按「并发终端数 × 单终端速率」估算，并区分住客上网与酒店业务/监控的负载。住客网可适度超售，收银、门锁、监控网必须留足余量并做隔离。</p>
+<h3>住客网需要实名认证吗？</h3>
+<p>按各地公安机关对公共场所无线上网的安全管理要求，多数地区需要住客身份认证或房号/手机号认证并留存日志。上线前与当地运营商或属地管理要求确认具体实现方式。</p>
+<h3>SLA 里的可用性和赔付怎么理解？</h3>
+<p>可用性（如 99.5%、99.9%）按合同约定口径统计，通常扣除计划维护；赔付多为减免当月部分月租或服务时长，且常有上限。签之前把「响应时间」和「修复时间」分别写进条款。</p>
+<h2>下一步</h2>
+<ul><li>门店级装机参考：<a href="https://y60.cn/news/shangpu-kuandai-anzhuang.html">商铺宽带安装</a></li><li>监控回传到总部：<a href="https://y60.cn/news/jiankong-huichuan.html">监控回传用宽带还是专线</a></li><li>出口带宽与 SLA 升级：<a href="https://y60.cn/news/kuandai-vs-zhuanxian.html">宽带和专线有什么区别</a></li></ul>
+<div class="related"><h2>继续阅读</h2><ul><li><a href="/news/shangpu-kuandai-anzhuang.html">商铺宽带安装：选址核查、布线与开店避坑</a></li><li><a href="/news/kuandai-banli.html">宽带办理全流程：怎么选、在哪下单、多久装好</a></li><li><a href="/news/jiankong-huichuan.html">监控回传用宽带还是专线：按摄像头数量与用途判断</a></li></ul></div><div class="related"><h2>按地区查在售套餐</h2><ul><li><a href="/news/chongqing-kuandai-banli.html">重庆宽带办理：23 款在售套餐</a></li><li><a href="/news/beijing-kuandai-banli.html">北京宽带办理：13 款在售套餐</a></li></ul></div><div class="related"><h2>2026 数据榜单（自动更新）</h2><ul><li><a href="/news/2026-kuandai-zuijia-top10.html">2026 全国最便宜宽带 TOP10：119 款折算月租实测，最低 10 元/月</a></li><li><a href="/news/2026-kuandai-fenshengshi-zuijia.html">2026 17 省市宽带最低价对照：各省最便宜套餐与折算月租</a></li></ul></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>优乐林宽带优选网</h4>
+        <p>整理各地在售的单宽带与融合宽带，把折算月租、调试费、合约期和光猫归属写清楚，帮你下单前少踩坑。</p>
+        <p class="small">域名：y60.cn · 数据更新于 2026-12-25</p>
+      </div>
+      <div>
+        <h4>热门阅读</h4>
+        <ul>
+          <li><a href="/news/quanguo-najia-pianyi.html">全国宽带哪家便宜</a></li>
+          <li><a href="/news/taocan-jiagebiao.html">宽带套餐价格表</a></li>
+          <li><a href="/news/kuandai-duoshao-qian.html">宽带多少钱一个月</a></li>
+          <li><a href="/news/sanjia-bijia.html">电信联通移动宽带比价</a></li>
+          <li><a href="/news/dan-vs-ronghe.html">单宽带和融合宽带哪个划算</a></li>
+          <li><a href="/news/taocan-zenme-xuan.html">宽带套餐怎么选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="/index.html#packages">在售宽带列表</a></li>
+          <li><a href="/news/index.html">宽带资讯与各地办理</a></li>
+          <li><a href="/process.html">办理流程</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 优乐林宽带优选网 · 数据更新于 2026-12-25</span>
+      <span>本站仅提供套餐信息展示，宽带业务由对应运营商受理与安装</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" aria-label="回到顶部">↑</button>
+<script src="/assets/main.js"></script>
+</body>
+</html>

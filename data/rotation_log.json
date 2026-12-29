@@ -112,5 +112,24 @@
         "slug": "qiye-zhuanxian-duoshao"
       }
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "round": 2,
+    "cursor": 18,
+    "items": [
+      {
+        "kw": "商铺宽带安装",
+        "slug": "shangpu-kuandai-anzhuang"
+      },
+      {
+        "kw": "监控回传用宽带还是专线",
+        "slug": "jiankong-huichuan"
+      },
+      {
+        "kw": "酒店宾馆宽带接入",
+        "slug": "jiudian-kuandai-jieru"
+      }
+    ]
   }
 ]

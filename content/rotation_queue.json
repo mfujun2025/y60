@@ -1,7 +1,7 @@
 {
   "daily_count": 3,
-  "cursor": 18,
-  "round": 1,
+  "cursor": 0,
+  "round": 2,
   "created": "2026-12-25",
   "items": [
     {
@@ -153,25 +153,25 @@
       "slug": "shangpu-kuandai-anzhuang",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-30",
+      "rounds": 1
     },
     {
       "kw": "监控回传用宽带还是专线",
       "slug": "jiankong-huichuan",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-30",
+      "rounds": 1
     },
     {
       "kw": "酒店宾馆宽带接入",
       "slug": "jiudian-kuandai-jieru",
       "category": "business",
       "type": "exact",
-      "last_run": null,
-      "rounds": 0
+      "last_run": "2026-12-30",
+      "rounds": 1
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }
