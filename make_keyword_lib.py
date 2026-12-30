@@ -17,7 +17,7 @@ from collections import Counter
 from region_logic import build_regions, city_slug
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-TODAY = "2026-12-26"
+TODAY = "2026-12-31"
 
 GENERAL = [
     ("kuandai-banli", "宽带办理"),
@@ -48,13 +48,23 @@ BUSINESS = [
 
 PRICE_MIN_PRODUCTS = 6
 
+# 实务词：围绕安装、续费、退网、移机等办理环节的长尾疑问，手写发布
+SERVICE = [
+    ("kuandai-anzhuang-fei-duoshao", "宽带安装费多少钱"),
+    ("kuandai-xufei-duoshao", "宽带续费多少钱"),
+    ("zufang-kuandai-zenme-ban", "租房宽带怎么办理"),
+    ("kuandai-zhuxiao-liucheng", "宽带不用了怎么注销"),
+    ("kuandai-qianyi-zenme-ban", "宽带移机怎么办理"),
+    ("kuandai-weiyuejin-duoshao", "宽带违约金"),
+]
+
 
 def main():
     products = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))["products"]
     regions = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))
     live_provs = {p["region"] for p in products if p["region"]}
     orders = {"高": 0, "中": 1, "低": 2}
-    cat_order = {"通用词": 0, "商用词": 1, "区域词": 2, "城市词": 3}
+    cat_order = {"通用词": 0, "实务词": 1, "商用词": 2, "区域词": 3, "城市词": 4}
     rows = []
 
     for slug, kw in GENERAL:
@@ -65,6 +75,11 @@ def main():
         rows.append({"优先级": "中", "分类": "商用词", "关键词": kw, "城市": "", "省份": "",
                      "slug": slug, "URL": "/news/%s.html" % slug, "状态": "轮询发布",
                      "备注": "每日长尾词轮询队列（每天 3 篇、7 天一轮），由 daily_rotation.py 发布与刷新"})
+
+    for slug, kw in SERVICE:
+        rows.append({"优先级": "高", "分类": "实务词", "关键词": kw, "城市": "", "省份": "",
+                     "slug": slug, "URL": "/news/%s.html" % slug, "状态": "已发布",
+                     "备注": "安装/续费/退网/移机等办理环节，数字由 data/products.json 实算"})
 
     live_regions, _redirects = build_regions()
     region_by_city = {}

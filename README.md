@@ -4,7 +4,7 @@
 
 - 站点域名：https://y60.cn （CNAME 指向本仓库 GitHub Pages）
 - 数据源：`data/products.json`（119 款在售宽带，含运营商、地区、速率、合约期、总价、折算月租、调试费、办理链接）
-- 长尾词库：`content/y60-SEO词库.csv`（695 条：12 个通用词 + 9 个商用词 + 337 个地级市 × 2 类城市词，含优先级、slug、URL、发布状态）
+- 长尾词库：`content/y60-SEO词库.csv`（735 条：12 个通用词 + 6 个实务词 + 9 个商用词 + 区域词 + 337 个地级市 × 2 类城市词，含优先级、slug、URL、发布状态）
 - 每日轮转队列：`content/rotation_queue.json`（21 个重点长尾词，每天 3 篇、7 天一轮，由定时任务自动执行）
 
 ## 目录
@@ -72,6 +72,10 @@ git add 具体文件 && git commit -m "更新宽带数据/新增文章" && git p
 1. SSL/TLS → Edge Certificates → **Always Use HTTPS** 开启（`http://y60.cn/` 301 到 `https://y60.cn/`）。
 2. Rules → Redirect Rules：Hostname 等于 `www.y60.cn` 时 301 到 `https://y60.cn/`（已生效）。
 3. GitHub Pages 对 `guide.html` 会自动响应 `/guide` 200，已通过 canonical 指回 `/guide.html` 消除重复索引，无需额外处理。
+
+## 实务词（安装、续费、退网、移机）
+
+`content/` 里另有一组手写实务长尾词文章：宽带安装费多少钱、宽带续费多少钱、租房宽带怎么办理、宽带不用了怎么注销、宽带移机怎么办理、宽带违约金。写法同样是 front matter + Markdown，数字全部由 `data/products.json` 实算（例如调试费只有 0 元与 100 元两档、共 3 款收 100 元，月付型套餐共 13 款）。词库中分类为「实务词」、状态「已发布」。
 
 ## 发一篇新文章
 
