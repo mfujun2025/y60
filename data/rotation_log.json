@@ -131,5 +131,24 @@
         "slug": "jiudian-kuandai-jieru"
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "round": 2,
+    "cursor": 0,
+    "items": [
+      {
+        "kw": "宽带办理",
+        "slug": "kuandai-banli"
+      },
+      {
+        "kw": "宽带多少钱",
+        "slug": "kuandai-duoshao-qian"
+      },
+      {
+        "kw": "宽带套餐价格表",
+        "slug": "taocan-jiagebiao"
+      }
+    ]
   }
 ]
