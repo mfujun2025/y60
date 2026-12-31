@@ -121,6 +121,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://y60.cn/news/kuandai-daoqi-buxufei.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://y60.cn/news/kuandai-duoshao-qian.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -128,6 +134,12 @@
   </url>
   <url>
     <loc>https://y60.cn/news/kuandai-qianyi-zenme-ban.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/kuandai-tisu-zenme-ban.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -146,6 +158,12 @@
   </url>
   <url>
     <loc>https://y60.cn/news/kuandai-zhuxiao-liucheng.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://y60.cn/news/laoxiaoju-qianzhao-kuandai.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

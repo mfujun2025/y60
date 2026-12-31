@@ -171,6 +171,27 @@
       "type": "exact",
       "last_run": "2026-12-30",
       "rounds": 1
+    },
+    {
+      "kw": "宽带到期不续费会怎样",
+      "slug": "kuandai-daoqi-buxufei",
+      "category": "general",
+      "rounds": 1,
+      "last_run": "2027-01-01"
+    },
+    {
+      "kw": "宽带提速怎么办理",
+      "slug": "kuandai-tisu-zenme-ban",
+      "category": "general",
+      "rounds": 1,
+      "last_run": "2027-01-01"
+    },
+    {
+      "kw": "老小区能装千兆宽带吗",
+      "slug": "laoxiaoju-qianzhao-kuandai",
+      "category": "general",
+      "rounds": 1,
+      "last_run": "2027-01-01"
     }
   ],
   "updated": "2027-01-01"
