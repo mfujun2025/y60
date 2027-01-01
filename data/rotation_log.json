@@ -188,5 +188,24 @@
         "slug": "guangdian-kuandai"
       }
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "round": 2,
+    "cursor": 9,
+    "items": [
+      {
+        "kw": "长城宽带怎么样",
+        "slug": "changcheng-kuandai"
+      },
+      {
+        "kw": "宽带套餐怎么选",
+        "slug": "taocan-zenme-xuan"
+      },
+      {
+        "kw": "宽带月费一般多少",
+        "slug": "yuefei-yiban-duoshao"
+      }
+    ]
   }
 ]

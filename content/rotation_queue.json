@@ -1,6 +1,6 @@
 {
   "daily_count": 3,
-  "cursor": 9,
+  "cursor": 12,
   "round": 2,
   "created": "2026-12-25",
   "items": [
@@ -81,24 +81,24 @@
       "slug": "changcheng-kuandai",
       "category": "general",
       "type": "exact",
-      "last_run": "2026-12-27",
-      "rounds": 1
+      "last_run": "2027-01-02",
+      "rounds": 2
     },
     {
       "kw": "宽带套餐怎么选",
       "slug": "taocan-zenme-xuan",
       "category": "general",
       "type": "exact",
-      "last_run": "2026-12-27",
-      "rounds": 1
+      "last_run": "2027-01-02",
+      "rounds": 2
     },
     {
       "kw": "宽带月费一般多少",
       "slug": "yuefei-yiban-duoshao",
       "category": "general",
       "type": "exact",
-      "last_run": "2026-12-27",
-      "rounds": 1
+      "last_run": "2027-01-02",
+      "rounds": 2
     },
     {
       "kw": "企业宽带怎么办理",
@@ -194,5 +194,5 @@
       "last_run": "2027-01-01"
     }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
