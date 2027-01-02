@@ -192,6 +192,46 @@
       "category": "general",
       "rounds": 1,
       "last_run": "2027-01-01"
+    },
+    {
+      "slug": "kuandai-guohu-zenme-ban",
+      "kw": "宽带过户怎么办理",
+      "category": "general",
+      "rounds": 0,
+      "last_run": "2027-01-02",
+      "note": "户主变更、租房过户、合约是否重算"
+    },
+    {
+      "slug": "kuandai-baoting-zenme-ban",
+      "kw": "宽带可以报停吗",
+      "category": "general",
+      "rounds": 0,
+      "last_run": "2027-01-02",
+      "note": "停机保号/暂停/销户三种口径与费用"
+    },
+    {
+      "slug": "kuandai-cesu-budabiao",
+      "kw": "宽带测速不达标",
+      "category": "general",
+      "rounds": 0,
+      "last_run": "2027-01-02",
+      "note": "测速方法、达标判断、报障话术"
+    },
+    {
+      "slug": "guangmao-yajin-tiaoshifei",
+      "kw": "光猫押金",
+      "category": "general",
+      "rounds": 0,
+      "last_run": "2027-01-02",
+      "note": "调试费与光猫押金结构、退网归还"
+    },
+    {
+      "slug": "1000m-kuandai-jige-ren",
+      "kw": "1000兆宽带几个人够用",
+      "category": "general",
+      "rounds": 0,
+      "last_run": "2027-01-02",
+      "note": "并发占用模型与千兆瓶颈"
     }
   ],
   "updated": "2027-01-02"
